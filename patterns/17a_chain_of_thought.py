@@ -46,7 +46,7 @@ def main():
     
     # Get LLM
     llm = get_llm()
-    print(f"Using: {llm.provider}")
+    print(f"Using: {llm.provider} / {llm.model}")
     
     # Test problems
     test_problems = [

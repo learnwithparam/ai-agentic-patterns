@@ -142,7 +142,7 @@ def main():
     
     # Initialize evaluator
     evaluator = ResponseEvaluator()
-    print(f"Using LLM: {evaluator.llm.provider}")
+    print(f"Using LLM: {evaluator.llm.provider} / {evaluator.llm.model}")
     
     # Test cases
     test_cases = [

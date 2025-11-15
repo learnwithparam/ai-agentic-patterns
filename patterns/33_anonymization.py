@@ -291,6 +291,7 @@ def main():
     
     # Initialize pipeline
     pipeline = AnonymizationPipeline()
+    print(f"Using: {pipeline.anonymizer.llm.provider} / {pipeline.anonymizer.llm.model}")
     
     # Test documents with PII
     test_documents = [

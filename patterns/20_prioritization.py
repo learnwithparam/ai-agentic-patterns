@@ -210,7 +210,7 @@ def main():
     
     # Initialize workload manager
     manager = WorkloadManager()
-    print(f"Using LLM: {manager.prioritizer.llm.provider}")
+    print(f"Using LLM: {manager.prioritizer.llm.provider} / {manager.prioritizer.llm.model}")
     
     # Create sample tasks
     tasks = [

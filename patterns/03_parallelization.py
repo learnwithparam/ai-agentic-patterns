@@ -30,9 +30,9 @@ def main():
     print("⚡ Parallelization Pattern")
     print("=" * 40)
     
-    # Get LLM
+    # Get LLM (provider-agnostic via litellm)
     llm = get_llm()
-    print(f"Using: {llm.provider}")
+    print(f"Using: {llm.provider} / {llm.model}")
     
     # Topics to analyze
     topics = ["Python", "AI", "Machine Learning"]

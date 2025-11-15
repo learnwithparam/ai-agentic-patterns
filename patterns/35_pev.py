@@ -315,7 +315,7 @@ def main():
     
     # Get LLM
     llm = get_llm()
-    print(f"Using: {llm.provider}")
+    print(f"Using: {llm.provider} / {llm.model}")
     
     # Create PEV agent
     agent = PEVAgent(llm)

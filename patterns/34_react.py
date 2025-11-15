@@ -25,6 +25,7 @@ from dotenv import load_dotenv
 # Add parent directory to path
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from utils.llm_provider import get_llm
+from utils.rest_countries import get_country_info_summary, get_country_by_code, search_countries_by_capital
 
 # Load environment variables
 load_dotenv()
@@ -38,7 +39,9 @@ class ReActAgent:
         self.tools = {
             "search": self._search_tool,
             "calculate": self._calculate_tool,
-            "get_fact": self._get_fact_tool
+            "get_country_info": self._get_country_info_tool,
+            "get_country_by_code": self._get_country_by_code_tool,
+            "search_country_by_capital": self._search_country_by_capital_tool
         }
     
     def _search_tool(self, query: str) -> str:
@@ -69,19 +72,33 @@ class ReActAgent:
         except Exception as e:
             return f"Error: {str(e)}"
     
-    def _get_fact_tool(self, topic: str) -> str:
-        """Mock fact retrieval tool."""
-        facts = {
-            "apple": "Apple Inc. is an American multinational technology company",
-            "iphone": "iPhone is a line of smartphones designed and marketed by Apple",
-            "ceo": "CEO stands for Chief Executive Officer",
-            "tim cook": "Tim Cook is the current CEO of Apple Inc."
-        }
-        topic_lower = topic.lower()
-        for key, value in facts.items():
-            if key in topic_lower:
-                return value
-        return f"No facts available for: {topic}"
+    def _get_country_info_tool(self, country_name: str) -> str:
+        """Get country information using REST Countries API."""
+        try:
+            return get_country_info_summary(country_name)
+        except Exception as e:
+            return f"Error getting country info: {str(e)}"
+    
+    def _get_country_by_code_tool(self, code: str) -> str:
+        """Get country information by ISO code using REST Countries API."""
+        try:
+            country = get_country_by_code(code)
+            if country:
+                return get_country_info_summary(country.get("name", {}).get("common", code))
+            return f"Country with code '{code}' not found."
+        except Exception as e:
+            return f"Error: {str(e)}"
+    
+    def _search_country_by_capital_tool(self, capital: str) -> str:
+        """Search for countries by capital city using REST Countries API."""
+        try:
+            countries = search_countries_by_capital(capital)
+            if countries:
+                country_names = [c.get("name", {}).get("common", "Unknown") for c in countries]
+                return f"Countries with capital '{capital}': {', '.join(country_names)}"
+            return f"No countries found with capital '{capital}'."
+        except Exception as e:
+            return f"Error: {str(e)}"
     
     def _parse_thought(self, response: str) -> Optional[str]:
         """Extract thought from response."""
@@ -149,7 +166,12 @@ class ReActAgent:
             {context}
             
             You are a helpful assistant solving this question step by step.
-            Available tools: search(query), calculate(expression), get_fact(topic)
+            Available tools: 
+            - search(query): Search for information
+            - calculate(expression): Calculate mathematical expressions
+            - get_country_info(country_name): Get detailed information about a country (uses REST Countries API)
+            - get_country_by_code(code): Get country information by ISO code (e.g., 'US', 'FR')
+            - search_country_by_capital(capital): Find countries by capital city name
             
             Think about what you need to do next, then take an action.
             Format your response as:
@@ -210,16 +232,17 @@ def main():
     
     # Get LLM
     llm = get_llm()
-    print(f"Using: {llm.provider}")
+    print(f"Using: {llm.provider} / {llm.model}")
     
     # Create ReAct agent
     agent = ReActAgent(llm)
     
-    # Test questions
+    # Test questions (including real API examples)
     questions = [
-        "Who is the CEO of the company that makes the iPhone?",
         "What is 15 * 23 + 45?",
-        "What is machine learning and who invented it?"
+        "Tell me about France - what's its capital, population, and currency?",
+        "What country has the capital Paris?",
+        "Get information about the country with code 'US'"
     ]
     
     for question in questions:

@@ -357,6 +357,10 @@ def main():
     print("🔄 Recursive Agents Pattern")
     print("=" * 50)
     
+    # Create a test agent to show provider info
+    test_agent = RecursiveAgent()
+    print(f"Using: {test_agent.llm.provider} / {test_agent.llm.model}")
+    
     # Test recursive problem solving
     print(f"\n--- Recursive Problem Solving ---")
     recursive_agent = RecursiveAgent(max_depth=3)

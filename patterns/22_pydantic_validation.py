@@ -261,7 +261,7 @@ def main():
     
     # Initialize validation agent
     agent = ValidationAgent()
-    print(f"Using LLM: {agent.llm.provider}")
+    print(f"Using LLM: {agent.llm.provider} / {agent.llm.model}")
     print(f"Pydantic Available: {'✅ Yes' if PYDANTIC_AVAILABLE else '❌ No'}")
     
     # Test user profile validation

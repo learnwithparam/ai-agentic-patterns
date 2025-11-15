@@ -272,6 +272,7 @@ def main():
     
     # Initialize processor
     processor = DataProcessor()
+    print(f"Using: {processor.cleaner.llm.provider} / {processor.cleaner.llm.model}")
     
     # Sample documents to process
     sample_documents = [

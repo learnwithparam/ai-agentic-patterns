@@ -130,6 +130,7 @@ def main():
     
     # Initialize goal tracker
     tracker = GoalTracker()
+    print(f"Using: {tracker.llm.provider} / {tracker.llm.model}")
     
     # Add some example goals
     tracker.add_goal(

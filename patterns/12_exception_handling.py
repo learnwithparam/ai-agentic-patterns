@@ -138,6 +138,7 @@ def main():
     
     # Initialize exception handler
     handler = ExceptionHandler()
+    print(f"Using: {handler.llm.provider} / {handler.llm.model}")
     
     # Test queries
     queries = [

@@ -296,6 +296,7 @@ def main():
     
     # Initialize executor
     executor = PlanExecutor()
+    print(f"Using: {executor.llm.provider} / {executor.llm.model}")
     
     # Test plans
     test_plans = [

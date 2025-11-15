@@ -71,7 +71,7 @@ def main():
     
     # Get LLM
     llm = get_llm()
-    print(f"Using: {llm.provider}")
+    print(f"Using: {llm.provider} / {llm.model}")
     
     # Example task
     task = "Write a comprehensive guide on how to learn Python programming for beginners"

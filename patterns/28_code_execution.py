@@ -246,9 +246,12 @@ def main():
     print("💻 Code Execution Pattern")
     print("=" * 50)
     
+    # Create executor and show provider info
+    executor = CodeExecutor()
+    print(f"Using: {executor.llm.provider} / {executor.llm.model}")
+    
     # Test code execution
     print(f"\n--- Code Execution Tests ---")
-    executor = CodeExecutor()
     
     test_tasks = [
         "Calculate the factorial of 5",

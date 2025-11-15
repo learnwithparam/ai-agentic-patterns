@@ -339,7 +339,7 @@ def main():
     
     # Get LLM
     llm = get_llm()
-    print(f"Using: {llm.provider}")
+    print(f"Using: {llm.provider} / {llm.model}")
     
     # Create Tree of Thoughts
     tot = TreeOfThoughts(llm, max_depth=3, branching_factor=2)

@@ -185,6 +185,10 @@ def main():
     
     # Initialize communication hub
     hub = CommunicationHub()
+    # Get provider info from first agent's LLM
+    if hub.agents:
+        first_agent = list(hub.agents.values())[0]
+        print(f"Using: {first_agent.llm.provider} / {first_agent.llm.model}")
     
     # Create specialized agents
     agents = [

@@ -218,6 +218,7 @@ def main():
     
     # Initialize RAG system
     rag = RAGSystem()
+    print(f"Using: {rag.llm.provider} / {rag.llm.model}")
     
     print(f"Knowledge base initialized with {len(rag.list_knowledge())} items")
     

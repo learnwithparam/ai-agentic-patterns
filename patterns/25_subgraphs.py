@@ -321,6 +321,10 @@ def main():
     
     # Initialize orchestrator
     orchestrator = SubgraphOrchestrator()
+    # Get provider info from first subgraph's LLM
+    if orchestrator.subgraphs:
+        first_subgraph = list(orchestrator.subgraphs.values())[0]
+        print(f"Using: {first_subgraph.llm.provider} / {first_subgraph.llm.model}")
     
     # Create and register subgraphs
     data_processor = DataProcessingSubgraph()

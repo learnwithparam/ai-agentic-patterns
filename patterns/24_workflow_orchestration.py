@@ -253,7 +253,7 @@ def main():
     # Create and execute sample workflow
     workflow = create_sample_workflow()
     
-    print(f"Using LLM: {workflow.llm.provider}")
+    print(f"Using LLM: {workflow.llm.provider} / {workflow.llm.model}")
     
     # Execute workflow
     start_time = time.time()

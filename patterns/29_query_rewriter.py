@@ -233,6 +233,7 @@ def main():
     
     # Initialize pipeline
     pipeline = QueryRewriterPipeline()
+    print(f"Using: {pipeline.rewriter.llm.provider} / {pipeline.rewriter.llm.model}")
     
     # Test queries
     test_queries = [

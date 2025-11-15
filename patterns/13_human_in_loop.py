@@ -214,6 +214,7 @@ def main():
     
     # Initialize human-in-the-loop system
     hitl = HumanInTheLoop()
+    print(f"Using: {hitl.llm.provider} / {hitl.llm.model}")
     
     # Test requests with different complexity levels
     test_requests = [

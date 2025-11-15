@@ -222,7 +222,7 @@ def main():
     
     # Initialize agentic RAG system
     rag_system = AgenticRAG()
-    print(f"Using LLM: {rag_system.llm.provider}")
+    print(f"Using LLM: {rag_system.llm.provider} / {rag_system.llm.model}")
     
     # Test queries
     test_queries = [

@@ -209,6 +209,7 @@ def main():
     
     # Initialize resource optimizer
     optimizer = ResourceOptimizer()
+    print(f"Using: {optimizer.llm.provider} / {optimizer.llm.model}")
     
     # Test tasks with different complexity levels
     test_tasks = [

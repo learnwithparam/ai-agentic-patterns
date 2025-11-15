@@ -255,6 +255,7 @@ def main():
     
     # Initialize pipeline
     pipeline = RelevancyPipeline()
+    print(f"Using: {pipeline.checker.llm.provider} / {pipeline.checker.llm.model}")
     
     # Add some knowledge for verification
     pipeline.add_knowledge("Python is a programming language")

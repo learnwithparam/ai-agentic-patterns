@@ -254,7 +254,7 @@ def main():
     
     # Initialize monitor
     monitor = AgentMonitor()
-    print(f"Using LLM: {monitor.llm.provider}")
+    print(f"Using LLM: {monitor.llm.provider} / {monitor.llm.model}")
     
     # Test queries
     test_queries = [

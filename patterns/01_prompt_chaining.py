@@ -23,9 +23,9 @@ def main():
     print("🔗 Prompt Chaining Pattern")
     print("=" * 40)
     
-    # Get LLM (auto-detects provider from your API keys)
+    # Get LLM (provider-agnostic via litellm)
     llm = get_llm()
-    print(f"Using: {llm.provider}")
+    print(f"Using: {llm.provider} / {llm.model}")
     
     # Input text
     text = "The laptop has an Intel i7 processor, 16GB RAM, and 512GB SSD."

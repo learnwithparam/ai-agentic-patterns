@@ -273,9 +273,13 @@ def main():
     print("🔄 State Machines Pattern")
     print("=" * 50)
     
+    # Create a test state machine to show provider info
+    test_machine = StateMachine(AgentState.IDLE)
+    print(f"Using: {test_machine.llm.provider} / {test_machine.llm.model}")
+    
     # Test basic state machine
     print(f"\n--- Basic State Machine Test ---")
-    sm = StateMachine(AgentState.IDLE)
+    sm = test_machine
     
     # Simulate a conversation flow
     test_events = [

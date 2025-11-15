@@ -253,7 +253,7 @@ def main():
     
     # Initialize exploration agent
     agent = ExplorationAgent()
-    print(f"Using LLM: {agent.llm.provider}")
+    print(f"Using LLM: {agent.llm.provider} / {agent.llm.model}")
     
     # Test topics for exploration
     test_topics = [

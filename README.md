@@ -1,6 +1,6 @@
 # AI Agentic Patterns
 
-**AI Agent Patterns** for bootcamp students. Each pattern is a single, focused file demonstrating core agentic AI concepts. Works with OpenAI, Gemini, Claude, Fireworks AI, Mistral, and Ollama.
+**AI Agent Patterns** for bootcamp students. Each pattern is a single, focused file demonstrating core agentic AI concepts. **Provider-agnostic** - works with 100+ LLM providers via litellm (Ollama, OpenAI, Gemini, Claude, Mistral, and more). Switch providers with a single environment variable - no code changes needed!
 
 ## 🚀 Ready to Build Production AI Systems?
 
@@ -25,9 +25,10 @@ These patterns are just the beginning. If you want to master **production-ready 
 # 1. Setup
 make setup
 
-# 2. Add API key (or use Ollama locally)
+# 2. Configure LLM provider (or use Ollama locally - no API key needed)
 cp env.example .env
-# Edit .env and add your API key
+# Edit .env and set LITELLM_MODEL (e.g., 'ollama/llama3.2' or 'openai/gpt-4')
+# Add API keys for cloud providers if needed
 
 # 3. Run all patterns
 make run
@@ -53,9 +54,10 @@ python patterns/03_parallelization.py
 - **04_reflection.py** - Use reflection to improve code/output quality
   - *Autonomous code reviewer that generates code → reviews it for style/performance → regenerates improved version*
   - *Blog summarizer that re-evaluates tone ("too formal?" → "rewrite in friendlier tone")*
-- **05_tool_calling.py** - Use tools with LLMs
+- **05_tool_calling.py** - Use tools with LLMs (Native Function Calling)
   - *Smart operations assistant that can fetch Jira tickets, query database metrics, and trigger Slack updates via tool APIs*
   - *Calendar assistant that uses a "schedule" tool to book meetings from natural text*
+  - *Real-world example: REST Countries API integration for country information*
 - **06_planning.py** - Break down complex tasks into plans
   - *Marketing campaign planner that creates multi-step plan with timelines and assets needed for "launch new product" goal*
   - *Travel planner that turns "3 days in Rome" into structured itinerary*
@@ -67,9 +69,10 @@ python patterns/03_parallelization.py
   - *Customer chatbot that remembers user preferences (size, brand, last order)*
 
 ### 🔧 Advanced Patterns (10-16)
-- **10_mcp.py** - Use external tools via Model Context Protocol
+- **10_mcp.py** - Use external tools via Model Context Protocol (Real MCP Servers)
   - *Enterprise assistant that interacts with CRM, internal wiki, and file servers securely via standardized protocol*
   - *AI that can query Notion, Jira, and Google Drive seamlessly using MCP connectors*
+  - *Real examples: Filesystem MCP server, Git MCP server*
 - **11_goal_setting.py** - Set goals and monitor progress
   - *Sales enablement AI that sets quarterly sales targets, tracks progress, and suggests next best actions*
   - *Habit tracker AI that checks daily progress and adjusts reminders dynamically*
@@ -200,18 +203,63 @@ python patterns/03_parallelization.py
   - *Medical assistant AI that measures its confidence per diagnosis and automatically escalates uncertain cases to human experts*
   - *Customer service bot that knows when it's unsure or stuck and requests clarification or human takeover*
 
-## 🔧 API Keys
+## 🔧 Provider Configuration
 
-Add at least one to your `.env` file:
+### Provider-Agnostic Design
 
-```bash
-OPENAI_API_KEY=your_key_here      # Most common
-GOOGLE_API_KEY=your_key_here      # Free tier available
-ANTHROPIC_API_KEY=your_key_here   # Claude models
-FIREWORKS_API_KEY=your_key_here   # Fast inference
-MISTRAL_API_KEY=your_key_here     # European models
-# Ollama: No API key needed (local)
-```
+All patterns use **litellm** as a unified abstraction layer. **Switch providers with a single environment variable** - no code changes needed!
+
+### Quick Setup
+
+1. **Ollama (Recommended for local testing - No API key needed)**:
+   ```bash
+   # Install Ollama: https://ollama.ai
+   ollama pull llama3.2
+   ollama serve
+   
+   # In .env:
+   LITELLM_MODEL=ollama/llama3.2
+   ```
+
+2. **OpenAI**:
+   ```bash
+   # In .env:
+   LITELLM_MODEL=openai/gpt-4
+   OPENAI_API_KEY=your_key_here
+   ```
+
+3. **Google Gemini (Free tier available)**:
+   ```bash
+   # In .env:
+   LITELLM_MODEL=gemini/gemini-1.5-flash
+   GOOGLE_API_KEY=your_key_here
+   ```
+
+4. **Other Providers**:
+   ```bash
+   # Mistral
+   LITELLM_MODEL=mistral/mistral-small
+   MISTRAL_API_KEY=your_key_here
+   
+   # Anthropic Claude
+   LITELLM_MODEL=anthropic/claude-3-sonnet-20240229
+   ANTHROPIC_API_KEY=your_key_here
+   
+   # Fireworks AI
+   LITELLM_MODEL=fireworks/accounts/fireworks/models/llama-v3p1-8b-instruct
+   FIREWORKS_API_KEY=your_key_here
+   ```
+
+### Switching Providers
+
+**To switch providers, just change `LITELLM_MODEL` in your `.env` file:**
+- `LITELLM_MODEL=ollama/llama3.2` → Use Ollama
+- `LITELLM_MODEL=openai/gpt-4` → Use OpenAI
+- `LITELLM_MODEL=gemini/gemini-1.5-flash` → Use Gemini
+
+**No code changes needed!** All patterns work identically across all providers.
+
+See `env.example` for complete configuration options.
 
 ## 💡 What You'll Learn
 
@@ -279,16 +327,19 @@ MISTRAL_API_KEY=your_key_here     # European models
 45. **Cellular Automata** - Emergent behavior systems
 46. **Reflexive Metacognitive** - Self-aware AI systems
 
-## 🎯 Supported Providers
+## 🎯 Supported Providers (100+ via litellm)
 
-- **OpenAI** - GPT models (most common)
-- **Google Gemini** - Free tier available
-- **Anthropic Claude** - Advanced reasoning
-- **Fireworks AI** - Fast inference
-- **Mistral** - European models
-- **Ollama** - Local models (no API key needed)
+**All providers work identically** - same code, same interface, just change `LITELLM_MODEL`:
 
-The system auto-detects available providers and works offline with Ollama!
+- **Ollama** - Local models (no API key needed) - Recommended for testing
+- **OpenAI** - GPT-4, GPT-3.5-turbo, and more
+- **Google Gemini** - Free tier available (gemini-1.5-flash, gemini-1.5-pro)
+- **Anthropic Claude** - Claude 3 Sonnet, Opus, and more
+- **Mistral** - European models (mistral-small, mistral-large)
+- **Fireworks AI** - Fast inference models
+- **And 100+ more** - See [litellm providers](https://docs.litellm.ai/docs/providers)
+
+**Provider-agnostic design**: Switch providers with one environment variable. No code changes needed!
 
 ## 📚 Learning Approach
 
@@ -299,6 +350,31 @@ The system auto-detects available providers and works offline with Ollama!
 - ✅ **Simple & clear** - Easy to understand and modify
 - ✅ **Progressive complexity** - Build from basics to advanced
 - ✅ **Real examples** - Working code you can run immediately
+- ✅ **Provider-agnostic** - Works with any LLM via litellm
+- ✅ **Real APIs** - REST Countries API, MCP servers, and more
+
+## 🔌 Function Calling & MCP
+
+### Native Function Calling
+
+Patterns 05 (Tool Calling) and 34 (ReAct) demonstrate **native function calling** using litellm's unified interface. Works identically across all providers:
+
+- Define functions with JSON schemas
+- LLM automatically chooses when to call functions
+- Execute functions and inject results
+- Works with Ollama, OpenAI, Gemini, and more
+
+**Example**: `patterns/05_tool_calling.py` uses REST Countries API for real-world function calling.
+
+### MCP (Model Context Protocol)
+
+Pattern 10 demonstrates **real MCP server integration**:
+
+- **Filesystem MCP Server**: List, read, write files
+- **Git MCP Server**: Check git status, view commit logs
+- Standardized protocol for external tool integration
+
+**Example**: `patterns/10_mcp.py` shows real MCP server usage (not mocks).
 
 ## 🎯 Perfect For
 
