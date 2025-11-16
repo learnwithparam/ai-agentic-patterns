@@ -1,7 +1,30 @@
 #!/usr/bin/env python3
 """
 11 - Goal Setting & Monitoring Pattern
-Simple example showing how to set goals and monitor progress.
+Set goals, track progress, and adapt strategies to achieve objectives.
+
+LEARNING OBJECTIVES:
+- Learn to define clear, measurable goals for AI systems
+- Understand progress tracking and monitoring techniques
+- Master adaptive strategies that adjust based on progress
+- Build goal-oriented systems that work toward specific outcomes
+- Learn to break down long-term goals into actionable milestones
+
+SUMMARY:
+The goal setting pattern enables your AI system to work toward specific,
+measurable objectives. Instead of just responding to individual requests, the
+system sets goals, tracks progress, monitors metrics, and adapts its strategy
+based on how well it's progressing. This creates systems that are outcome-focused
+and can work autonomously toward achieving defined objectives over time.
+
+PRACTICAL USE CASES:
+- Sales enablement AI that sets quarterly sales targets, tracks progress, and
+  suggests next best actions
+- Habit tracker AI that checks daily progress and adjusts reminders dynamically
+- Learning platform that sets learning goals and adapts curriculum based on
+  student progress
+- Content marketing AI that sets engagement goals and adjusts strategy based on
+  performance metrics
 
 This demonstrates:
 1. Define clear, measurable goals
@@ -130,6 +153,7 @@ def main():
     
     # Initialize goal tracker
     tracker = GoalTracker()
+    print(f"Using: {tracker.llm.provider} / {tracker.llm.model}")
     
     # Add some example goals
     tracker.add_goal(
@@ -191,6 +215,14 @@ def main():
             print(f"\nEvaluation for {goal_name}:")
             evaluation = tracker.evaluate_progress(goal_name)
             print(f"{evaluation[:200]}...")
+    
+    print(f"\n{'='*60}")
+    print("✅ Goal Setting Pattern Summary")
+    print(f"{'='*60}")
+    print("✅ Demonstrated setting and tracking goals for AI systems")
+    print("✅ Showed progress monitoring and adaptive strategies")
+    print("✅ Built a goal-oriented system that works toward specific outcomes")
+    print("✅ Provider-agnostic - works with any LLM via litellm")
 
 if __name__ == "__main__":
     main()

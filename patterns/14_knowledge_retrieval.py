@@ -1,7 +1,31 @@
 #!/usr/bin/env python3
 """
 14 - Knowledge Retrieval (RAG) Pattern
-Simple example showing how to retrieve and use knowledge for better responses.
+Retrieve relevant knowledge from external sources to enhance LLM responses.
+
+LEARNING OBJECTIVES:
+- Understand Retrieval-Augmented Generation (RAG) fundamentals
+- Learn to store and index knowledge for efficient retrieval
+- Master semantic search and relevance matching
+- Build systems that combine LLM generation with external knowledge
+- Learn to enhance responses with contextually relevant information
+
+SUMMARY:
+Knowledge retrieval (RAG) enables your AI system to access external knowledge
+beyond what's in the LLM's training data. Instead of relying solely on the
+model's parametric memory, the system retrieves relevant information from
+knowledge bases, documents, or databases, then uses that context to generate more
+accurate, up-to-date responses. This is essential for domain-specific
+applications, real-time information, and proprietary knowledge.
+
+PRACTICAL USE CASES:
+- Customer success AI that answers queries using company-specific knowledge base +
+  recent case studies
+- AI that looks up specific product specs or FAQ answers before replying
+- Research assistant that retrieves relevant papers and citations before
+  answering questions
+- Internal documentation assistant that searches company wikis and docs to answer
+  employee questions
 
 This demonstrates:
 1. Store knowledge in a simple format
@@ -218,6 +242,7 @@ def main():
     
     # Initialize RAG system
     rag = RAGSystem()
+    print(f"Using: {rag.llm.provider} / {rag.llm.model}")
     
     print(f"Knowledge base initialized with {len(rag.list_knowledge())} items")
     
@@ -253,6 +278,14 @@ def main():
     result = rag.query("What is Docker?")
     print(f"Answer: {result['answer']}")
     print(f"Knowledge used: {result['knowledge_used']} items")
+    
+    print(f"\n{'='*60}")
+    print("✅ Knowledge Retrieval (RAG) Pattern Summary")
+    print(f"{'='*60}")
+    print("✅ Demonstrated Retrieval-Augmented Generation (RAG) fundamentals")
+    print("✅ Showed how to retrieve relevant knowledge to enhance responses")
+    print("✅ Built a system that combines LLM generation with external knowledge")
+    print("✅ Provider-agnostic - works with any LLM via litellm")
 
 if __name__ == "__main__":
     main()

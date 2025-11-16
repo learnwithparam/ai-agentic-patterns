@@ -1,7 +1,29 @@
 #!/usr/bin/env python3
 """
 18 - Guardrails & Safety Pattern
-Simple example showing how to implement safety guardrails for AI systems.
+Implement content filters and safety checks to ensure responsible AI behavior.
+
+LEARNING OBJECTIVES:
+- Learn to implement input validation and content filtering
+- Understand output safety checks and content moderation
+- Master policy enforcement and guardrail implementation
+- Build systems that prevent harmful, biased, or inappropriate content
+- Learn to monitor and log safety violations for continuous improvement
+
+SUMMARY:
+Guardrails are essential safety mechanisms that filter and validate content to
+ensure your AI system behaves responsibly. Instead of trusting the LLM to always
+produce appropriate output, you implement layers of checks: input validation to
+filter problematic requests, content safety checks during generation, and output
+validation before delivery. This protects users, prevents misuse, and ensures
+your system adheres to policies and ethical guidelines.
+
+PRACTICAL USE CASES:
+- AI writing assistant that filters confidential data, PII, or bias-inducing
+  terms before output
+- Prevents profanity or misinformation in AI-generated tweets
+- Customer service bot that filters sensitive information and prevents data leaks
+- Content generation system that enforces brand guidelines and tone policies
 
 This demonstrates:
 1. Input validation and filtering
@@ -249,6 +271,15 @@ def main():
         print(f"Input: {log['input'][:50]}...")
         print(f"Safe: {log['result']['is_safe']}, Risk: {log['result']['risk_level']}")
         print()
+
+    print(f"\n{'='*60}")
+    print("✅ Guardrails & Safety Pattern Summary")
+    print(f"{'='*60}")
+    print("✅ Demonstrated content filtering and safety checks")
+    print("✅ Showed input validation and content moderation")
+    print("✅ Implemented output safety checks and content moderation")
+    print("✅ Built a system that prevents harmful, biased, or inappropriate content")
+    print("✅ Provider-agnostic - works with any LLM via litellm")
 
 if __name__ == "__main__":
     main()

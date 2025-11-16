@@ -3,11 +3,27 @@
 43 - Dry-Run Harness Pattern
 Safety-critical pattern with simulation and approval before execution.
 
+LEARNING OBJECTIVES:
+- Understand dry-run simulation for safe action planning
+- Learn to implement approval workflows for safety-critical systems
+- Master simulation-based validation before real-world execution
+- Build systems that prevent mistakes through pre-execution validation
+- Learn to create safety harnesses for production AI deployments
+
+SUMMARY:
 The Dry-Run Harness pattern implements a safety-critical workflow where an agent's
 proposed action is first simulated (dry run) and must be approved (by a human or
 automated checker) before live execution. This is essential for production agent
 deployment, debugging, and any domain where actions have significant consequences
 and need to be validated before execution.
+
+PRACTICAL USE CASES:
+- Financial AI that simulates trades or investment decisions and requires approval
+  before live execution
+- Operations assistant that runs workflow simulations to validate downstream
+  safety before deployment
+- System configuration tool that simulates changes before applying them
+- Content publishing system that previews changes before going live
 
 This demonstrates:
 1. Simulate actions before execution
@@ -499,7 +515,7 @@ def main():
     
     # Get LLM
     llm = get_llm()
-    print(f"Using: {llm.provider}")
+    print(f"Using: {llm.provider} / {llm.model}")
     
     # Create dry run harness
     harness = DryRunHarness(llm)
@@ -554,6 +570,14 @@ def main():
     print(f"  - Executed: {status['executed_actions']}")
     print(f"  - Rejected: {status['rejected_actions']}")
     print(f"  - Success rate: {status['success_rate']:.1%}")
+    
+    print(f"\n{'='*60}")
+    print("✅ Dry-Run Pattern Summary")
+    print(f"{'='*60}")
+    print("✅ Demonstrated simulation and approval workflow before execution")
+    print("✅ Showed safety checks and validation for critical actions")
+    print("✅ Built a safety-critical system that prevents mistakes")
+    print("✅ Provider-agnostic - works with any LLM via litellm")
 
 if __name__ == "__main__":
     main()

@@ -1,7 +1,30 @@
 #!/usr/bin/env python3
 """
 27 - Recursive Agents Pattern
-Simple example showing how to implement recursive AI agents that can call themselves.
+Build agents that can recursively call themselves to solve complex problems.
+
+LEARNING OBJECTIVES:
+- Learn to implement self-referencing agent architectures
+- Understand recursive problem decomposition and task delegation
+- Master dynamic depth control and termination conditions
+- Build systems that solve problems by breaking them into smaller sub-problems
+- Learn to prevent infinite recursion and manage recursive execution safely
+
+SUMMARY:
+Recursive agents enable your AI system to solve complex problems by breaking them
+into smaller sub-problems and delegating those to itself. Instead of a fixed
+workflow, the agent can call itself recursively, each time working on a smaller
+piece of the problem. This is powerful for hierarchical problems, tree-like
+structures, and tasks that naturally decompose into similar sub-tasks. Careful
+depth control and termination conditions prevent infinite recursion.
+
+PRACTICAL USE CASES:
+- Research planner AI that recursively delegates subtasks like literature review →
+  summarization → synthesis
+- Debugging AI that recursively investigates root causes in logs
+- Document analysis system that recursively processes sections, paragraphs, and
+  sentences
+- Code analysis agent that recursively analyzes functions, classes, and modules
 
 This demonstrates:
 1. Self-referencing agent architecture
@@ -356,6 +379,10 @@ class RecursiveTaskExecutor:
 def main():
     print("🔄 Recursive Agents Pattern")
     print("=" * 50)
+    
+    # Create a test agent to show provider info
+    test_agent = RecursiveAgent()
+    print(f"Using: {test_agent.llm.provider} / {test_agent.llm.model}")
     
     # Test recursive problem solving
     print(f"\n--- Recursive Problem Solving ---")

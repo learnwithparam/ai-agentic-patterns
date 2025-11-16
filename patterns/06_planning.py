@@ -1,7 +1,30 @@
 #!/usr/bin/env python3
 """
 06 - Planning Pattern
-Simple example showing how to break down complex tasks into plans.
+Break down complex tasks into structured, executable plans.
+
+LEARNING OBJECTIVES:
+- Learn to decompose complex tasks into actionable steps
+- Understand how to create structured plans with dependencies
+- Master plan generation, execution, and monitoring
+- Build systems that can tackle multi-step goals systematically
+
+SUMMARY:
+The planning pattern enables your AI system to break down complex, high-level
+goals into structured, executable plans. Instead of trying to solve everything at
+once, the system first creates a detailed plan with clear steps, dependencies,
+and timelines. Then it executes the plan step-by-step, monitoring progress and
+adjusting as needed. This makes it possible to handle ambitious goals that
+require multiple coordinated actions.
+
+PRACTICAL USE CASES:
+- Marketing campaign planner that creates multi-step plan with timelines and assets
+  needed for "launch new product" goal
+- Travel planner that turns "3 days in Rome" into structured itinerary
+- Project management AI that breaks down "build a website" into design, development,
+  testing, and deployment phases
+- Research assistant that creates a plan for literature review, data collection,
+  and analysis
 
 This demonstrates:
 1. Analyze the main task
@@ -71,7 +94,7 @@ def main():
     
     # Get LLM
     llm = get_llm()
-    print(f"Using: {llm.provider}")
+    print(f"Using: {llm.provider} / {llm.model}")
     
     # Example task
     task = "Write a comprehensive guide on how to learn Python programming for beginners"
@@ -101,6 +124,14 @@ def main():
     print(f"\n🎯 Final Output:")
     print("=" * 40)
     print(final_output)
+    
+    print(f"\n{'='*60}")
+    print("✅ Planning Pattern Summary")
+    print(f"{'='*60}")
+    print("✅ Demonstrated breaking complex tasks into structured plans")
+    print("✅ Showed step-by-step plan execution with monitoring")
+    print("✅ Built a system that tackles multi-step goals systematically")
+    print("✅ Provider-agnostic - works with any LLM via litellm")
 
 if __name__ == "__main__":
     main()

@@ -1,7 +1,29 @@
 #!/usr/bin/env python3
 """
 26 - State Machines Pattern
-Simple example showing how to implement state machines for AI agents.
+Implement finite state machines to manage agent behavior and workflows.
+
+LEARNING OBJECTIVES:
+- Learn to implement finite state machines for AI agents
+- Understand state transitions, conditions, and event-driven behavior
+- Master hierarchical state management and nested states
+- Build systems with clear state-based logic and predictable behavior
+- Learn to model complex workflows as state machines
+
+SUMMARY:
+State machines provide a structured way to manage agent behavior and workflows.
+Instead of ad-hoc logic, you define states (like "idle", "processing", "waiting")
+and transitions between them based on events or conditions. This makes agent
+behavior predictable, debuggable, and easier to reason about. State machines are
+especially useful for conversational agents, workflow management, and systems
+with clear phases or stages.
+
+PRACTICAL USE CASES:
+- Loan processing system that transitions between "application submitted → under
+  review → approved → funded"
+- Conversational flow that tracks user from greeting → query → solution → feedback
+- Order processing system: received → validated → processing → shipped → delivered
+- Onboarding workflow: signup → verification → setup → active
 
 This demonstrates:
 1. Finite state machine implementation
@@ -273,9 +295,13 @@ def main():
     print("🔄 State Machines Pattern")
     print("=" * 50)
     
+    # Create a test state machine to show provider info
+    test_machine = StateMachine(AgentState.IDLE)
+    print(f"Using: {test_machine.llm.provider} / {test_machine.llm.model}")
+    
     # Test basic state machine
     print(f"\n--- Basic State Machine Test ---")
-    sm = StateMachine(AgentState.IDLE)
+    sm = test_machine
     
     # Simulate a conversation flow
     test_events = [

@@ -3,12 +3,29 @@
 39 - Mental Loop (Simulator) Pattern
 Agent tests actions in internal simulation before real-world execution.
 
+LEARNING OBJECTIVES:
+- Understand the mental simulation pattern for safe action planning
+- Learn to build internal models that predict action outcomes
+- Master risk assessment and scenario exploration before execution
+- Build systems that "think before acting" to avoid costly mistakes
+- Learn to implement simulation-based decision making for safety-critical systems
+
+SUMMARY:
 The Mental Loop pattern enables agents to test their actions in an internal
 "mental model" or simulator to predict outcomes and assess risk before acting
 in the real world. This is particularly valuable for safety-critical systems,
 robotics, financial trading, and any domain where actions have significant
 consequences. The agent can explore different scenarios and choose the best
 course of action based on simulated outcomes.
+
+PRACTICAL USE CASES:
+- Robot controller that simulates movements or actions internally before committing
+  to real-world execution
+- Financial decision engine that runs "mental" dry-runs of portfolio changes
+  before actual trades
+- Autonomous vehicle that simulates maneuvers before executing them
+- System configuration tool that simulates changes before applying them to
+  production
 
 This demonstrates:
 1. Internal simulation of actions before execution
@@ -523,7 +540,7 @@ def main():
     
     # Get LLM
     llm = get_llm()
-    print(f"Using: {llm.provider}")
+    print(f"Using: {llm.provider} / {llm.model}")
     
     # Create mental loop agent
     agent = MentalLoopAgent(llm)
@@ -563,6 +580,14 @@ def main():
     print(f"  - Successful actions: {summary['successful_actions']}")
     print(f"  - Success rate: {summary['success_rate']:.1%}")
     print(f"  - Simulations run: {summary['simulation_count']}")
+    
+    print(f"\n{'='*60}")
+    print("✅ Mental Loop Pattern Summary")
+    print(f"{'='*60}")
+    print("✅ Demonstrated internal simulation before real-world execution")
+    print("✅ Showed outcome prediction and risk assessment")
+    print("✅ Built a system that thinks before acting to avoid mistakes")
+    print("✅ Provider-agnostic - works with any LLM via litellm")
 
 if __name__ == "__main__":
     main()

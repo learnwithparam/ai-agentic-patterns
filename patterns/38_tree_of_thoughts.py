@@ -3,11 +3,28 @@
 38 - Tree of Thoughts (ToT) Pattern
 Systematic exploration of multiple reasoning paths to find optimal solutions.
 
+LEARNING OBJECTIVES:
+- Understand the Tree of Thoughts approach to problem solving
+- Learn to generate and explore multiple reasoning paths systematically
+- Master branch evaluation, scoring, and pruning techniques
+- Build systems that explore solution space systematically before committing
+- Learn to balance exploration breadth with computational resources
+
+SUMMARY:
 The Tree of Thoughts pattern enables agents to solve complex problems by exploring
 multiple reasoning paths in a tree structure, evaluating and pruning branches to
 systematically find the optimal solution. This approach is particularly effective
 for problems that require systematic exploration, such as logic puzzles, constrained
 planning, and multi-step reasoning tasks where the solution path is not immediately obvious.
+
+PRACTICAL USE CASES:
+- Strategic planner that explores multiple reasoning paths for a problem (e.g.,
+  marketing strategies) and picks the most optimal route
+- Problem-solver that branches reasoning alternatives, evaluates partial outcomes,
+  and merges best insights
+- Game-playing AI that explores multiple move sequences and evaluates outcomes
+- Planning system that explores different approaches to complex problems before
+  selecting the best
 
 This demonstrates:
 1. Generate multiple thought branches from current state
@@ -339,7 +356,7 @@ def main():
     
     # Get LLM
     llm = get_llm()
-    print(f"Using: {llm.provider}")
+    print(f"Using: {llm.provider} / {llm.model}")
     
     # Create Tree of Thoughts
     tot = TreeOfThoughts(llm, max_depth=3, branching_factor=2)
@@ -362,6 +379,14 @@ def main():
         
         print(f"\n📊 Tree Structure:")
         tot.print_tree()
+    
+    print(f"\n{'='*60}")
+    print("✅ Tree of Thoughts Pattern Summary")
+    print(f"{'='*60}")
+    print("✅ Demonstrated systematic exploration of multiple reasoning paths")
+    print("✅ Showed branch evaluation, scoring, and pruning techniques")
+    print("✅ Built a system that explores solution space systematically")
+    print("✅ Provider-agnostic - works with any LLM via litellm")
 
 if __name__ == "__main__":
     main()

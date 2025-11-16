@@ -1,7 +1,30 @@
 #!/usr/bin/env python3
 """
 08 - Memory Management Pattern
-Simple example showing how to manage conversation memory and context.
+Manage conversation memory and context to create personalized, context-aware experiences.
+
+LEARNING OBJECTIVES:
+- Learn to store and retrieve conversation history effectively
+- Understand different memory types: short-term (session) vs long-term (persistent)
+- Master context window management and memory summarization
+- Build systems that remember user preferences, past interactions, and context
+- Learn techniques for efficient memory storage and retrieval
+
+SUMMARY:
+Memory management is crucial for building AI systems that feel intelligent and
+personalized. Instead of treating each interaction as isolated, the system
+remembers past conversations, user preferences, and context. This enables
+personalized responses, continuity across sessions, and the ability to build on
+previous interactions. Effective memory management balances storing enough context
+to be helpful while managing token limits and storage costs.
+
+PRACTICAL USE CASES:
+- AI career coach that remembers user's goals, prior feedback, and performance over
+  time to offer context-aware coaching
+- Customer chatbot that remembers user preferences (size, brand, last order)
+- Personal assistant that remembers birthdays, preferences, and past conversations
+- Learning platform that tracks student progress and adapts based on memory of
+  past lessons
 
 This demonstrates:
 1. Store conversation history
@@ -122,7 +145,7 @@ def main():
     
     # Get LLM
     llm = get_llm()
-    print(f"Using: {llm.provider}")
+    print(f"Using: {llm.provider} / {llm.model}")
     
     # Initialize memory
     memory = ConversationMemory()
@@ -166,6 +189,14 @@ def main():
     
     print(f"\nRecent context:")
     print(memory.get_recent_context(3))
+    
+    print(f"\n{'='*60}")
+    print("✅ Memory Management Pattern Summary")
+    print(f"{'='*60}")
+    print("✅ Demonstrated conversation memory and context management")
+    print("✅ Showed how to store and retrieve user preferences")
+    print("✅ Built a system that remembers past interactions")
+    print("✅ Provider-agnostic - works with any LLM via litellm")
 
 if __name__ == "__main__":
     main()

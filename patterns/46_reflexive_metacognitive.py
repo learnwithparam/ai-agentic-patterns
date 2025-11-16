@@ -3,11 +3,28 @@
 46 - Reflexive Metacognitive Pattern
 Agent with self-awareness that reasons about its own capabilities and limitations.
 
+LEARNING OBJECTIVES:
+- Understand metacognitive reasoning in AI systems
+- Learn to implement self-models that assess capabilities and limitations
+- Master capability-based decision making (act, use tool, or escalate)
+- Build self-aware systems that know when they're uncertain or need help
+- Learn to create safe, responsible AI that understands its own limitations
+
+SUMMARY:
 The Reflexive Metacognitive pattern implements an agent with a "self-model" that
 reasons about its own capabilities and limitations, choosing to act, use a tool,
 or escalate to a human to ensure safety and effectiveness. This is particularly
 valuable for high-stakes advisory roles in medical, legal, finance, and other
 domains where understanding one's own limitations is crucial.
+
+PRACTICAL USE CASES:
+- Medical assistant AI that measures its confidence per diagnosis and automatically
+  escalates uncertain cases to human experts
+- Customer service bot that knows when it's unsure or stuck and requests
+  clarification or human takeover
+- Legal advisor that assesses its confidence and escalates complex cases
+- Financial advisor that recognizes when it needs more information or human
+  judgment
 
 This demonstrates:
 1. Self-model and capability assessment
@@ -386,7 +403,7 @@ def main():
     
     # Get LLM
     llm = get_llm()
-    print(f"Using: {llm.provider}")
+    print(f"Using: {llm.provider} / {llm.model}")
     
     # Create reflexive metacognitive agent
     agent = ReflexiveMetacognitiveAgent(llm)
@@ -421,6 +438,14 @@ def main():
             print(f"  - Escalation reason: {result['result']['reason'][:100]}...")
         elif result['result']['type'] == 'refusal':
             print(f"  - Refusal reason: {result['result']['reason'][:100]}...")
+    
+    print(f"\n{'='*60}")
+    print("✅ Reflexive Metacognitive Pattern Summary")
+    print(f"{'='*60}")
+    print("✅ Demonstrated self-awareness and capability assessment")
+    print("✅ Showed metacognitive reasoning about own abilities")
+    print("✅ Built a self-aware system that knows when it needs help")
+    print("✅ Provider-agnostic - works with any LLM via litellm")
 
 if __name__ == "__main__":
     main()

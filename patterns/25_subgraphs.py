@@ -1,7 +1,31 @@
 #!/usr/bin/env python3
 """
 25 - Subgraphs Pattern
-Simple example showing how to use subgraphs for modular AI workflows.
+Build modular, reusable AI components that can be composed into complex systems.
+
+LEARNING OBJECTIVES:
+- Learn to create reusable subgraph components for AI workflows
+- Understand how to compose complex workflows from modular subgraphs
+- Master state management between parent and child graphs
+- Build hierarchical agent systems with nested components
+- Learn to design reusable AI building blocks for different use cases
+
+SUMMARY:
+The subgraphs pattern enables you to build modular, reusable AI components that
+can be composed into complex systems. Instead of monolithic workflows, you create
+smaller subgraphs (like functions or modules) that handle specific tasks. These
+subgraphs can be reused across different workflows, making your system more
+maintainable, testable, and scalable. This pattern is essential for building
+production AI systems with clean architecture.
+
+PRACTICAL USE CASES:
+- AI architecture library with reusable subgraphs for parsing input, enriching
+  context, and output formatting
+- Plug-in LLM component that handles summarization across different workflows
+- Modular content generation system with reusable subgraphs for research, writing,
+  and editing
+- Enterprise AI platform with shared subgraphs for authentication, logging, and
+  error handling
 
 This demonstrates:
 1. Creating reusable subgraph components
@@ -321,6 +345,10 @@ def main():
     
     # Initialize orchestrator
     orchestrator = SubgraphOrchestrator()
+    # Get provider info from first subgraph's LLM
+    if orchestrator.subgraphs:
+        first_subgraph = list(orchestrator.subgraphs.values())[0]
+        print(f"Using: {first_subgraph.llm.provider} / {first_subgraph.llm.model}")
     
     # Create and register subgraphs
     data_processor = DataProcessingSubgraph()

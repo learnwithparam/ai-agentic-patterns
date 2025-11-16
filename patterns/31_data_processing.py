@@ -1,7 +1,28 @@
 #!/usr/bin/env python3
 """
 31 - Data Processing Pattern
-Simple example showing how to process and structure data for RAG systems.
+Process and structure data to prepare it for effective retrieval in RAG systems.
+
+LEARNING OBJECTIVES:
+- Learn to clean and preprocess data for RAG systems
+- Understand data restructuring and formatting for optimal retrieval
+- Master data validation and quality checks before indexing
+- Build pipelines that transform raw data into searchable, structured formats
+- Learn chunking, embedding, and indexing strategies for different data types
+
+SUMMARY:
+Data processing is the foundation of effective RAG systems. Raw data needs to be
+cleaned, structured, chunked, and formatted before it can be effectively
+retrieved. This pattern demonstrates how to process various data types (text,
+PDFs, structured data) into formats optimized for retrieval. Proper data
+processing ensures your knowledge base is searchable, relevant, and produces
+high-quality results when queried.
+
+PRACTICAL USE CASES:
+- Document processor that cleans, chunks, and structures PDFs for knowledge base
+- Data pipeline that transforms raw text into searchable, categorized content
+- Knowledge base builder that processes multiple document types into unified format
+- Content indexing system that structures unstructured data for semantic search
 
 This demonstrates:
 1. Data cleaning and preprocessing
@@ -272,6 +293,7 @@ def main():
     
     # Initialize processor
     processor = DataProcessor()
+    print(f"Using: {processor.cleaner.llm.provider} / {processor.cleaner.llm.model}")
     
     # Sample documents to process
     sample_documents = [

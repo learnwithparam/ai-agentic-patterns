@@ -3,11 +3,28 @@
 42 - Ensemble Pattern
 Multiple independent agents analyze problems from different perspectives.
 
+LEARNING OBJECTIVES:
+- Understand ensemble approaches for improved AI reliability
+- Learn to coordinate multiple agents with different perspectives
+- Master aggregation techniques that synthesize diverse outputs
+- Build systems that reduce bias through diverse viewpoints
+- Learn to create more robust solutions through ensemble consensus
+
+SUMMARY:
 The Ensemble pattern implements multiple independent agents that analyze the same
 problem from different perspectives, with a final aggregator agent that synthesizes
 their outputs for a more robust, less biased conclusion. This approach is particularly
 effective for high-stakes decision support, fact-checking, and any domain where
 diverse perspectives can lead to better outcomes.
+
+PRACTICAL USE CASES:
+- Content generator that combines outputs from multiple expert AIs (tone, grammar,
+  SEO) before final synthesis
+- Decision engine that aggregates recommendations from several models and selects
+  the most consistent result
+- Fact-checking system that uses multiple agents to verify claims from different
+  angles
+- Investment advisor that combines analyses from multiple financial expert agents
 
 This demonstrates:
 1. Multiple specialized agents with different viewpoints
@@ -422,7 +439,7 @@ def main():
     
     # Get LLM
     llm = get_llm()
-    print(f"Using: {llm.provider}")
+    print(f"Using: {llm.provider} / {llm.model}")
     
     # Create ensemble system
     ensemble = EnsembleSystem(llm)
@@ -447,6 +464,14 @@ def main():
         
         print(f"\n🎯 Integrated Analysis:")
         print(result['aggregated_result']['executive_summary'][:300] + "...")
+    
+    print(f"\n{'='*60}")
+    print("✅ Ensemble Pattern Summary")
+    print(f"{'='*60}")
+    print("✅ Demonstrated multiple agents analyzing problems from different perspectives")
+    print("✅ Showed aggregation techniques that synthesize diverse outputs")
+    print("✅ Built a system that reduces bias through diverse viewpoints")
+    print("✅ Provider-agnostic - works with any LLM via litellm")
 
 if __name__ == "__main__":
     main()
