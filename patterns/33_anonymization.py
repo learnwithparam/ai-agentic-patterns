@@ -1,7 +1,29 @@
 #!/usr/bin/env python3
 """
 33 - Anonymization Pattern
-Simple example showing how to anonymize and de-anonymize data for privacy protection.
+Anonymize sensitive data for privacy while maintaining reversibility when needed.
+
+LEARNING OBJECTIVES:
+- Learn to implement data anonymization techniques for privacy protection
+- Understand privacy-preserving data processing and PII removal
+- Master reversible anonymization for authorized access
+- Build systems that protect user privacy while maintaining data utility
+- Learn privacy risk assessment and compliance techniques
+
+SUMMARY:
+Anonymization enables you to process sensitive data while protecting privacy.
+Instead of exposing personal information, the system anonymizes it by removing
+or masking identifiers, while maintaining the ability to reverse the process when
+authorized. This is essential for handling healthcare data, customer information,
+or any sensitive data in AI systems. Proper anonymization protects users while
+allowing the system to work with the data effectively.
+
+PRACTICAL USE CASES:
+- Healthcare system that removes patient names while preserving medical data
+- Customer data processor that anonymizes PII for analytics while maintaining
+  reversibility
+- Research platform that anonymizes participant data for analysis
+- Compliance system that anonymizes data to meet GDPR and privacy regulations
 
 This demonstrates:
 1. Data anonymization techniques

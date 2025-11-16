@@ -1,7 +1,30 @@
 #!/usr/bin/env python3
 """
 10 - MCP (Model Context Protocol) Pattern
-Example showing how to use external tools via MCP with real MCP servers.
+Connect to external tools and services via the standardized Model Context Protocol.
+
+LEARNING OBJECTIVES:
+- Understand the Model Context Protocol (MCP) standard for tool integration
+- Learn to connect to real MCP servers (filesystem, git, databases, etc.)
+- Master tool discovery, execution, and result handling via MCP
+- Build systems that integrate with external services through standardized protocol
+- Learn provider-agnostic tool integration that works with any LLM
+
+SUMMARY:
+MCP (Model Context Protocol) is a standardized protocol for connecting AI systems
+to external tools and services. Instead of custom integrations for each tool, MCP
+provides a unified interface. This pattern demonstrates real MCP server
+integration, showing how to discover available tools, execute them, and
+handle results. MCP enables your AI to interact with filesystems, version control,
+databases, APIs, and more through a consistent interface.
+
+PRACTICAL USE CASES:
+- Enterprise assistant that interacts with CRM, internal wiki, and file servers
+  securely via standardized protocol
+- AI that can query Notion, Jira, and Google Drive seamlessly using MCP connectors
+- Real examples: Filesystem MCP server, Git MCP server
+- Development assistant that can read code, check git status, and manage files
+- Data analyst that connects to databases, cloud storage, and analytics tools via MCP
 
 This demonstrates:
 1. Real MCP server integration (filesystem, git)

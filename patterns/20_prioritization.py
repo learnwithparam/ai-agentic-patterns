@@ -1,7 +1,30 @@
 #!/usr/bin/env python3
 """
 20 - Prioritization Pattern
-Simple example showing how to prioritize tasks and manage workload.
+Intelligently prioritize tasks and manage workload based on urgency and importance.
+
+LEARNING OBJECTIVES:
+- Learn to implement task prioritization algorithms
+- Understand workload management and resource allocation
+- Master priority-based scheduling and queue management
+- Build systems that automatically prioritize tasks based on multiple factors
+- Learn to balance urgency, importance, dependencies, and resource constraints
+
+SUMMARY:
+Prioritization enables your AI system to manage multiple tasks intelligently by
+determining which tasks should be handled first. Instead of processing requests
+in order, the system analyzes each task's urgency, importance, dependencies,
+and resource requirements, then schedules them accordingly. This ensures critical
+tasks are handled promptly while efficiently managing overall workload and
+resource utilization.
+
+PRACTICAL USE CASES:
+- AI ops scheduler that prioritizes background jobs based on urgency, dependency,
+  and ROI
+- Email assistant that prioritizes unread emails by importance (CEO > newsletter)
+- Task management system that prioritizes work items based on deadlines and
+  dependencies
+- Customer support queue that prioritizes tickets by severity and customer tier
 
 This demonstrates:
 1. Task prioritization algorithms

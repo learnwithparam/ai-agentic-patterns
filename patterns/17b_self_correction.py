@@ -1,7 +1,29 @@
 #!/usr/bin/env python3
 """
 17b - Self-Correction Pattern
-Simple example showing self-correction and validation for better reasoning.
+Enable AI systems to review, identify errors, and improve their own output.
+
+LEARNING OBJECTIVES:
+- Learn to implement self-review and error detection mechanisms
+- Understand how to use LLMs to validate and correct their own output
+- Master iterative improvement through self-correction loops
+- Build systems that automatically detect and fix errors
+- Learn validation techniques for verifying corrected solutions
+
+SUMMARY:
+The self-correction pattern enables your AI system to review its own output,
+identify errors or issues, and automatically improve it. Instead of accepting the
+first response, the system generates an initial solution, then uses the LLM to
+review it, identify problems, and generate a corrected version. This creates a
+self-improving loop that leads to higher quality outputs and better error
+detection. The system can validate its corrections to ensure improvements.
+
+PRACTICAL USE CASES:
+- Codegen AI that generates script → runs unit test → debugs based on output
+  automatically
+- Text summarizer that re-checks if summary misses any key entity
+- Translation system that reviews translations for accuracy and corrects errors
+- Data processing pipeline that validates output and corrects formatting issues
 
 This demonstrates:
 1. Generate initial solution
@@ -77,6 +99,14 @@ def main():
         print(f"Initial Solution: {result['initial'][:200]}...")
         print(f"Corrected Solution: {result['corrected'][:200]}...")
         print("-" * 40)
+    
+    print(f"\n{'='*60}")
+    print("✅ Self-Correction Pattern Summary")
+    print(f"{'='*60}")
+    print("✅ Demonstrated self-review and error detection mechanisms")
+    print("✅ Showed iterative improvement through self-correction loops")
+    print("✅ Built a system that automatically detects and fixes errors")
+    print("✅ Provider-agnostic - works with any LLM via litellm")
 
 if __name__ == "__main__":
     main()

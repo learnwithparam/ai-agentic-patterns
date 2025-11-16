@@ -1,7 +1,30 @@
 #!/usr/bin/env python3
 """
 24 - Workflow Orchestration Pattern
-Simple example showing how to orchestrate complex AI workflows.
+Orchestrate complex multi-step AI workflows with dependencies and error handling.
+
+LEARNING OBJECTIVES:
+- Learn to define and execute complex AI workflows
+- Understand task dependencies, sequencing, and parallel execution
+- Master workflow orchestration with error handling and recovery
+- Build systems that coordinate multiple AI steps into cohesive workflows
+- Learn to manage state, retries, and rollbacks in workflows
+
+SUMMARY:
+Workflow orchestration enables you to coordinate complex multi-step AI processes
+into cohesive workflows. Instead of isolated AI calls, you define workflows with
+tasks, dependencies, sequencing rules, and error handling. The orchestrator
+manages execution order, handles failures, retries, and ensures the workflow
+completes successfully. This is essential for building production AI systems that
+handle complex, multi-step business processes.
+
+PRACTICAL USE CASES:
+- Automated video production system with script writer → voiceover → visual
+  generation → upload
+- Job application AI that drafts resume → tailors cover letter → applies
+  automatically
+- Content creation pipeline: research → write → edit → publish → promote
+- Data analysis workflow: extract → transform → analyze → visualize → report
 
 This demonstrates:
 1. Workflow definition and execution

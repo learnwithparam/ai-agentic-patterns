@@ -1,7 +1,29 @@
 #!/usr/bin/env python3
 """
 30 - Relevancy Check Pattern
-Simple example showing how to check and filter relevant information.
+Filter and score retrieved information for relevance and quality.
+
+LEARNING OBJECTIVES:
+- Learn to implement relevancy scoring for retrieved content
+- Understand information filtering and quality assessment techniques
+- Master fact grounding and verification for retrieved information
+- Build systems that filter irrelevant or low-quality content
+- Learn to ensure retrieved information is actually relevant to the query
+
+SUMMARY:
+Relevancy checking ensures that retrieved information is actually relevant and
+useful for answering the query. Instead of using all retrieved documents, the
+system scores them for relevance, filters out irrelevant content, verifies facts,
+and assesses quality. This prevents the LLM from being misled by irrelevant
+information and improves response accuracy. Relevancy checking is a critical
+quality control step in RAG systems.
+
+PRACTICAL USE CASES:
+- Content moderation system that scores articles for relevance to user interests
+- Research assistant that filters academic papers by relevance to research topic
+- Customer support system that verifies retrieved documentation is relevant to
+  the issue
+- Knowledge base system that filters out outdated or irrelevant information
 
 This demonstrates:
 1. Content relevancy scoring

@@ -1,7 +1,31 @@
 #!/usr/bin/env python3
 """
 21 - Exploration & Discovery Pattern
-Simple example showing how AI agents can explore and discover new information.
+Enable AI agents to explore, discover, and surface new information autonomously.
+
+LEARNING OBJECTIVES:
+- Learn to implement information exploration and discovery strategies
+- Understand knowledge discovery and hypothesis generation techniques
+- Master research automation and information gathering
+- Build systems that actively explore and discover relevant information
+- Learn to surface insights and connections that weren't explicitly requested
+
+SUMMARY:
+The exploration and discovery pattern enables your AI system to actively explore
+and discover information beyond what's directly requested. Instead of only
+answering explicit questions, the system explores related topics, generates
+hypotheses, discovers connections, and surfaces relevant information that might
+not have been obvious. This is powerful for research, analysis, and knowledge
+discovery tasks where the goal is to find insights rather than just answer
+questions.
+
+PRACTICAL USE CASES:
+- R&D assistant that finds unexplored research areas and relevant citations
+  automatically
+- News summarizer that surfaces trending but underreported stories
+- Market research AI that explores competitor strategies and market trends
+- Scientific discovery system that generates hypotheses and explores research
+  directions
 
 This demonstrates:
 1. Information exploration strategies
@@ -287,12 +311,13 @@ def main():
     for i, area in enumerate(new_areas, 1):
         print(f"{i}. {area}")
     
-    print(f"\n--- Exploration & Discovery Summary ---")
-    print(f"✅ Demonstrated hypothesis generation")
-    print(f"✅ Showed research automation")
-    print(f"✅ Implemented knowledge discovery")
-    print(f"✅ Created exploration reporting")
-    print(f"✅ Generated new research directions")
+    print(f"\n{'='*60}")
+    print("✅ Exploration & Discovery Pattern Summary")
+    print(f"{'='*60}")
+    print("✅ Demonstrated information exploration and discovery strategies")
+    print("✅ Showed hypothesis generation and research automation")
+    print("✅ Built a system that actively explores and discovers relevant information")
+    print("✅ Provider-agnostic - works with any LLM via litellm")
 
 if __name__ == "__main__":
     main()

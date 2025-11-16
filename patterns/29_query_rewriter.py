@@ -1,7 +1,30 @@
 #!/usr/bin/env python3
 """
 29 - Query Rewriter Pattern
-Simple example showing how to rewrite and optimize queries for better retrieval.
+Rewrite and optimize queries to improve retrieval quality and relevance.
+
+LEARNING OBJECTIVES:
+- Learn to analyze and understand user queries for better retrieval
+- Understand query expansion, refinement, and intent clarification techniques
+- Master context-aware query rewriting for improved search results
+- Build systems that transform vague queries into specific, searchable queries
+- Learn to optimize queries for different retrieval systems and knowledge bases
+
+SUMMARY:
+Query rewriting improves retrieval quality by transforming user queries into
+optimized versions that are more likely to match relevant documents. Instead of
+using queries as-is, the system analyzes them, expands keywords, clarifies
+intent, adds context, and refines them for better search results. This is
+especially important for RAG systems where retrieval quality directly impacts
+response quality. Query rewriting bridges the gap between how users ask
+questions and how information is stored.
+
+PRACTICAL USE CASES:
+- Search engine that rewrites user queries to improve results: "how to code" →
+  "Python programming tutorial for beginners"
+- Customer support that expands vague questions into specific, actionable queries
+- Research assistant that rewrites questions to match academic paper terminology
+- Internal knowledge base that optimizes queries for company-specific jargon
 
 This demonstrates:
 1. Query analysis and understanding

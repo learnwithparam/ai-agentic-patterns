@@ -1,7 +1,30 @@
 #!/usr/bin/env python3
 """
 28 - Code Execution Pattern
-Simple example showing how to safely execute code with AI agents.
+Safely execute dynamically generated code in controlled environments.
+
+LEARNING OBJECTIVES:
+- Learn to create safe code execution environments (sandboxes)
+- Understand code validation, sanitization, and security measures
+- Master dynamic code generation and execution with safety controls
+- Build systems that can generate and run code safely
+- Learn error handling and resource limits for code execution
+
+SUMMARY:
+Code execution enables your AI system to generate and execute code dynamically,
+opening up powerful capabilities like data analysis, calculations, and
+automation. However, executing arbitrary code is dangerous, so this pattern
+demonstrates how to do it safely: using sandboxed environments, validating code,
+limiting resources, and handling errors gracefully. This is essential for
+building AI systems that can write and run code as part of their operation.
+
+PRACTICAL USE CASES:
+- Data analyst copilot that generates code to compute KPIs, runs safely in
+  sandbox, and returns results
+- Spreadsheet assistant that writes & executes formulas based on user queries
+- Code generation tool that generates, validates, and tests code in isolated
+  environments
+- Automation agent that generates scripts and executes them with safety checks
 
 This demonstrates:
 1. Safe code execution environments

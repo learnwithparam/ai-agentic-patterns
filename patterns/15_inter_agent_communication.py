@@ -1,7 +1,32 @@
 #!/usr/bin/env python3
 """
 15 - Inter-Agent Communication Pattern
-Simple example showing how agents communicate with each other.
+Enable agents to communicate, coordinate, and collaborate effectively.
+
+LEARNING OBJECTIVES:
+- Learn to design communication protocols between agents
+- Understand message passing and coordination patterns
+- Master multi-agent workflows and handoffs
+- Build systems where agents collaborate through structured communication
+- Learn to handle agent-to-agent messaging, queues, and state sharing
+
+SUMMARY:
+Inter-agent communication enables multiple AI agents to work together by
+exchanging information, coordinating actions, and building on each other's work.
+Instead of isolated agents, you create a network where agents can send messages,
+request help, share results, and coordinate complex workflows. This pattern is
+essential for building sophisticated multi-agent systems where collaboration
+leads to better outcomes than any single agent could achieve.
+
+PRACTICAL USE CASES:
+- Smart factory system where maintenance agent reports sensor issues → logistics
+  agent orders parts → scheduler agent delays affected lines
+- Fitness coach AI coordinating with nutrition agent to align meal and workout
+  plans
+- Software development team where code agent → test agent → deploy agent
+  communicate through structured handoffs
+- Customer service system where routing agent → specialist agent → escalation
+  agent coordinate through messages
 
 This demonstrates:
 1. Define specialized agents
@@ -255,6 +280,14 @@ def main():
     recent_messages = hub.get_communication_log()[-5:]  # Last 5 messages
     for msg in recent_messages:
         print(f"{msg.sender} → {msg.recipient}: {msg.content[:50]}...")
+    
+    print(f"\n{'='*60}")
+    print("✅ Inter-Agent Communication Pattern Summary")
+    print(f"{'='*60}")
+    print("✅ Demonstrated communication protocols between agents")
+    print("✅ Showed message passing and coordination patterns")
+    print("✅ Built a system where agents collaborate through structured communication")
+    print("✅ Provider-agnostic - works with any LLM via litellm")
 
 if __name__ == "__main__":
     main()

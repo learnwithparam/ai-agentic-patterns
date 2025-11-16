@@ -1,7 +1,31 @@
 #!/usr/bin/env python3
 """
 19a - Evaluation Pattern
-Simple example showing how to evaluate AI agent responses and performance.
+Systematically evaluate AI responses for quality, accuracy, and safety.
+
+LEARNING OBJECTIVES:
+- Learn to implement comprehensive evaluation metrics for AI outputs
+- Understand LLM-as-a-judge evaluation techniques
+- Master quality assessment across multiple dimensions (accuracy, relevance, safety)
+- Build evaluation systems that provide actionable feedback
+- Learn to score and rank AI responses for continuous improvement
+
+SUMMARY:
+Evaluation is crucial for understanding and improving your AI system's
+performance. Instead of assuming outputs are good, you systematically evaluate
+them across multiple dimensions: accuracy, relevance, clarity, safety, and
+user satisfaction. This pattern demonstrates how to use LLMs as judges to
+evaluate other LLM outputs, creating automated quality assessment systems. The
+evaluation results guide improvements and help ensure consistent quality.
+
+PRACTICAL USE CASES:
+- AI tutor QA system that grades AI explanations based on clarity, correctness,
+  and engagement
+- Automated prompt evaluator scoring outputs for fluency and factuality
+- Content moderation system that evaluates generated content for policy
+  compliance
+- Customer service quality assurance that evaluates response helpfulness and
+  accuracy
 
 This demonstrates:
 1. Response quality evaluation

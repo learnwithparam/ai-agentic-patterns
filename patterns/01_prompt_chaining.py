@@ -1,7 +1,28 @@
 #!/usr/bin/env python3
 """
 01 - Prompt Chaining Pattern
-Simple example showing how to chain prompts together.
+Chain prompts together to break complex tasks into sequential steps.
+
+LEARNING OBJECTIVES:
+- Understand how to break complex tasks into sequential LLM calls
+- Learn to pass outputs from one prompt as input to the next
+- Master the art of decomposing multi-step workflows
+- Build pipelines where each step refines or transforms the previous output
+
+SUMMARY:
+Prompt chaining is a fundamental pattern where you break a complex task into
+multiple sequential steps, with each step using the output of the previous step
+as input. This allows you to build sophisticated workflows by composing simple
+LLM calls. Each step can focus on a specific transformation: extraction,
+summarization, formatting, or analysis.
+
+PRACTICAL USE CASES:
+- Automated RFP writer that extracts requirements from client brief → summarizes
+  key needs → generates full proposal draft with cover letter and deliverables
+- FAQ summarizer that extracts answers from docs → reformats → writes
+  human-friendly version
+- Content pipeline: extract data → structure it → format for different platforms
+- Document processor: parse text → extract entities → generate structured reports
 
 This demonstrates:
 1. Extract information from text
@@ -42,6 +63,14 @@ def main():
     json_prompt = f"Convert these specs to JSON: {specs}"
     result = llm.generate(json_prompt).content
     print(f"JSON: {result}")
+    
+    print(f"\n{'='*60}")
+    print("✅ Prompt Chaining Pattern Summary")
+    print(f"{'='*60}")
+    print("✅ Demonstrated breaking complex tasks into sequential steps")
+    print("✅ Showed how to pass outputs from one prompt as input to the next")
+    print("✅ Built a pipeline that extracts and transforms data")
+    print("✅ Provider-agnostic - works with any LLM via litellm")
 
 if __name__ == "__main__":
     main()

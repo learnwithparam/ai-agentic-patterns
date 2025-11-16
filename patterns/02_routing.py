@@ -1,7 +1,30 @@
 #!/usr/bin/env python3
 """
 02 - Routing Pattern
-Simple example showing how to route requests to different handlers.
+Route requests to different specialized handlers based on content analysis.
+
+LEARNING OBJECTIVES:
+- Learn to classify and categorize user requests using LLMs
+- Understand how to route requests to specialized handlers or agents
+- Master intelligent request delegation based on intent detection
+- Build systems that automatically select the right tool for each task
+
+SUMMARY:
+The routing pattern enables your system to intelligently analyze incoming requests
+and route them to the most appropriate handler. Instead of having one generic
+handler, you create specialized handlers for different types of requests. The LLM
+analyzes the request, determines its category or intent, and the system routes it
+to the appropriate specialized handler. This creates more focused, accurate
+responses and better user experiences.
+
+PRACTICAL USE CASES:
+- Customer service triage that routes incoming messages to "refunds", "shipping",
+  or "technical" LLM sub-agents for specialized responses
+- In-app chatbot that detects sentiment → routes angry users to human escalation
+  pipeline
+- Multi-domain assistant that routes queries to domain-specific experts
+- Content moderation system that routes different content types to appropriate
+  review processes
 
 This demonstrates:
 1. Analyze user request
@@ -85,6 +108,14 @@ def main():
             response = handle_help(request, llm)
         
         print(f"Response: {response}")
+    
+    print(f"\n{'='*60}")
+    print("✅ Routing Pattern Summary")
+    print(f"{'='*60}")
+    print("✅ Demonstrated intelligent request routing based on content analysis")
+    print("✅ Showed how to route requests to specialized handlers")
+    print("✅ Built a system that automatically selects the right handler for each task")
+    print("✅ Provider-agnostic - works with any LLM via litellm")
 
 if __name__ == "__main__":
     main()

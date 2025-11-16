@@ -1,7 +1,30 @@
 #!/usr/bin/env python3
 """
 23 - Agentic RAG Pattern
-Simple example showing how to build an agentic RAG system that decides when to retrieve.
+Build intelligent RAG systems where the AI decides when and what to retrieve.
+
+LEARNING OBJECTIVES:
+- Understand agentic RAG vs traditional RAG approaches
+- Learn to implement query analysis and intelligent retrieval decisions
+- Master dynamic retrieval strategies based on query complexity
+- Build systems that decide when retrieval is needed vs when to answer directly
+- Learn quality assessment and feedback loops for retrieval improvement
+
+SUMMARY:
+Agentic RAG enhances traditional RAG by making the retrieval process intelligent
+and adaptive. Instead of always retrieving documents, the AI analyzes the query
+and decides whether retrieval is needed, what to retrieve, and how to use the
+retrieved information. This creates more efficient systems that only retrieve
+when necessary, choose the most relevant sources, and adapt their retrieval
+strategy based on the query and context.
+
+PRACTICAL USE CASES:
+- Corporate knowledge AI that fetches from internal docs, emails, and dashboards,
+  then synthesizes actionable insight
+- AI that answers "What did we discuss last meeting?" by retrieving meeting notes
+- Research assistant that intelligently decides which papers to retrieve based on
+  query complexity
+- Customer support system that retrieves relevant documentation only when needed
 
 This demonstrates:
 1. Query analysis and routing

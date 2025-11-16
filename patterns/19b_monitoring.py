@@ -1,7 +1,30 @@
 #!/usr/bin/env python3
 """
 19b - Monitoring Pattern
-Simple example showing how to monitor AI agent performance and behavior.
+Monitor AI system performance, behavior, and health in real-time.
+
+LEARNING OBJECTIVES:
+- Learn to track key performance metrics for AI systems
+- Understand real-time monitoring and alerting mechanisms
+- Master performance reporting and analytics
+- Build monitoring dashboards that track system health
+- Learn to set up alerts for performance degradation or anomalies
+
+SUMMARY:
+Monitoring enables you to track your AI system's performance, behavior, and
+health over time. Instead of operating blindly, you collect metrics on response
+times, error rates, user satisfaction, costs, and other key indicators. This
+pattern demonstrates how to implement comprehensive monitoring with real-time
+tracking, alerting, and reporting. Monitoring helps you identify issues early,
+understand usage patterns, and make data-driven improvements.
+
+PRACTICAL USE CASES:
+- AI customer support dashboard that tracks response latency, satisfaction
+  scores, and escalation rates
+- Alerts when AI's error rate exceeds threshold or response time spikes
+- Cost monitoring system that tracks LLM usage and identifies optimization
+  opportunities
+- Quality monitoring that tracks output quality trends over time
 
 This demonstrates:
 1. Performance metrics tracking

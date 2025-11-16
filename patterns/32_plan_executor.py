@@ -1,7 +1,28 @@
 #!/usr/bin/env python3
 """
 32 - Plan Executor Pattern
-Simple example showing how to execute structured plans with monitoring and adaptation.
+Execute structured plans step-by-step with monitoring, adaptation, and error recovery.
+
+LEARNING OBJECTIVES:
+- Learn to parse, validate, and execute structured plans
+- Understand step-by-step execution with progress monitoring
+- Master dynamic plan adaptation based on execution results
+- Build systems that execute plans reliably with error handling
+- Learn to monitor progress and adjust plans when conditions change
+
+SUMMARY:
+The plan executor pattern enables your AI system to execute structured plans
+systematically, monitoring progress and adapting as needed. Instead of just
+generating a plan, the system executes it step-by-step, tracks progress,
+handles errors, and adjusts the plan when conditions change or obstacles arise.
+This creates reliable systems that can complete complex, multi-step goals even
+when things don't go exactly as planned.
+
+PRACTICAL USE CASES:
+- Project management AI that breaks down tasks into steps and tracks progress
+- Workflow automation that executes complex business processes step-by-step
+- Research assistant that executes research plans and adapts based on findings
+- Deployment system that executes deployment plans with rollback on failure
 
 This demonstrates:
 1. Plan parsing and validation

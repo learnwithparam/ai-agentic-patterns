@@ -1,7 +1,31 @@
 #!/usr/bin/env python3
 """
 05 - Tool Calling Pattern with Native Function Calling
-Example showing how to use tools with LLMs using litellm's native function calling.
+Enable LLMs to use external tools and APIs through native function calling.
+
+LEARNING OBJECTIVES:
+- Understand how to define tools with JSON schemas for LLMs
+- Learn to use litellm's unified function calling interface (works across all providers)
+- Master the tool execution loop: LLM chooses tool → execute → inject results
+- Build systems where LLMs can interact with external APIs and services
+- Learn provider-agnostic function calling that works with Ollama, OpenAI, Gemini, etc.
+
+SUMMARY:
+Tool calling (also called function calling) enables LLMs to interact with external
+tools, APIs, and services. Instead of just generating text, the LLM can decide
+when to call a function, what parameters to pass, and then use the results in its
+response. This pattern uses litellm's native function calling, which provides a
+unified interface that works identically across all LLM providers - no code
+changes needed when switching between Ollama, OpenAI, Gemini, or others.
+
+PRACTICAL USE CASES:
+- Smart operations assistant that can fetch Jira tickets, query database metrics,
+  and trigger Slack updates via tool APIs
+- Calendar assistant that uses a "schedule" tool to book meetings from natural text
+- Real-world example: REST Countries API integration for country information
+- E-commerce assistant that can check inventory, calculate shipping, and process
+  orders through tool calls
+- Data analyst that can query databases, generate charts, and send reports via tools
 
 This demonstrates:
 1. Define available tools with proper schemas

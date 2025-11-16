@@ -1,7 +1,31 @@
 #!/usr/bin/env python3
 """
 16 - Resource-Aware Optimization Pattern
-Simple example showing how to optimize resource usage based on task complexity.
+Optimize compute resources and costs by matching model size to task complexity.
+
+LEARNING OBJECTIVES:
+- Learn to analyze task complexity and resource requirements
+- Understand cost vs performance tradeoffs in LLM selection
+- Master dynamic resource allocation based on task needs
+- Build cost-effective systems that use the right model for each task
+- Learn to monitor and optimize resource usage over time
+
+SUMMARY:
+Resource optimization enables you to build cost-effective AI systems by matching
+compute resources to task complexity. Instead of always using the most powerful
+(and expensive) model, the system analyzes each task and selects the appropriate
+model size. Simple tasks use smaller, cheaper models; complex tasks use larger,
+more capable models. This dramatically reduces costs while maintaining quality,
+especially important for production systems at scale.
+
+PRACTICAL USE CASES:
+- Multi-tenant AI SaaS that dynamically adjusts LLM model size based on user tier
+  or query complexity
+- Chatbot that uses GPT-4 for "creative writing" and GPT-3.5 for "FAQ lookup"
+- Content generation system that uses smaller models for drafts and larger models
+  for final versions
+- Batch processing pipeline that routes simple tasks to fast/cheap models and
+  complex tasks to powerful models
 
 This demonstrates:
 1. Analyze task complexity
@@ -251,6 +275,14 @@ def main():
             print(f"💡 {suggestion}")
     else:
         print("✅ Current resource usage is well-optimized")
+    
+    print(f"\n{'='*60}")
+    print("✅ Resource Optimization Pattern Summary")
+    print(f"{'='*60}")
+    print("✅ Demonstrated dynamic resource allocation based on task complexity")
+    print("✅ Showed cost vs performance optimization strategies")
+    print("✅ Built a cost-effective system that uses the right model for each task")
+    print("✅ Provider-agnostic - works with any LLM via litellm")
 
 if __name__ == "__main__":
     main()
