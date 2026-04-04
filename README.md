@@ -6,23 +6,6 @@
 
 > Regional pricing is available for eligible learners, with discounts of up to 60% in supported regions. Start here: https://www.learnwithparam.com/ai-bootcamp
 
-## 🚀 Ready to Build Production AI Systems?
-
-These patterns are just the beginning. If you want to master **production-ready AI engineering** and build real applications that users love, check out my **AI Bootcamp for Software Engineers**.
-
-![AI Bootcamp for Software Engineers](https://www.learnwithparam.com/ai-bootcamp/opengraph-image)
-
-### 🎁 Regional pricing:
-Discounts of up to 60% are available for eligible learners in supported regions.
-
-**Next Cohort**: November 3rd, 2025
-
-[**Enroll Now with GITHUB300 Discount**](https://www.learnwithparam.com/ai-engineering-bootcamp)
-
----
-
-*This repository contains the foundational patterns you'll master in the bootcamp. Ready to go from demos to production? Join the next cohort!*
-
 ## 🚀 Quick Start
 
 ```bash
@@ -397,23 +380,3 @@ Pattern 10 demonstrates **real MCP server integration**:
 6. **Advanced Architectures** - Explore patterns 34-46 for cutting-edge agentic systems
 
 ## 🎓 Ready to Go Beyond Patterns?
-
-These patterns are just the foundation. To build **production-ready AI systems** that solve real business problems, join the **AI Bootcamp for Software Engineers**.
-
-### Why Join the Bootcamp?
-- **6 weeks** of hands-on learning with live sessions
-- **Production-ready AI projects** you'll build and deploy
-- **Expert support** from Param Harrison (15+ years engineering experience)
-- **Real applications** like voice assistants, research agents, and automated workflows
-- **Production focus** - not just demos, but systems that scale
-
-### 🎁 GitHub Community Special:
-**Use code `GITHUB300` for €300 off!**
-
-**Next Cohort**: November 3rd, 2025
-
-[**Enroll Now**](https://www.learnwithparam.com/ai-engineering-bootcamp) | [**Download Syllabus**](https://www.learnwithparam.com/ai-engineering-bootcamp)
-
----
-
-*Perfect for bootcamp students learning AI agent development. Ready to build production systems? Join the next cohort!*
