@@ -1,15 +1,19 @@
 # AI Agentic Patterns
 
+![AI Bootcamp Open Graph preview](https://www.learnwithparam.com/ai-bootcamp/opengraph-image)
+
 **AI Agent Patterns** for bootcamp students. Each pattern is a single, focused file demonstrating core agentic AI concepts. **Provider-agnostic** - works with 100+ LLM providers via litellm (Ollama, OpenAI, Gemini, Claude, Mistral, and more). Switch providers with a single environment variable - no code changes needed!
+
+> Regional pricing is available for eligible learners, with discounts of up to 60% in supported regions. Start here: https://www.learnwithparam.com/ai-bootcamp
 
 ## 🚀 Ready to Build Production AI Systems?
 
 These patterns are just the beginning. If you want to master **production-ready AI engineering** and build real applications that users love, check out my **AI Bootcamp for Software Engineers**.
 
-![AI Bootcamp for Software Engineers](https://learnwithparam.com/og-image.jpg)
+![AI Bootcamp for Software Engineers](https://www.learnwithparam.com/ai-bootcamp/opengraph-image)
 
-### 🎁 Special GitHub Discount:
-**Use code `GITHUB300` for €300 off** the AI Bootcamp for Software Engineers!
+### 🎁 Regional pricing:
+Discounts of up to 60% are available for eligible learners in supported regions.
 
 **Next Cohort**: November 3rd, 2025
 
