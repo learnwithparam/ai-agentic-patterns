@@ -1,6 +1,6 @@
 # AI Agentic Patterns
 
-**AI Agent Patterns** for bootcamp students. Each pattern is a single, focused file demonstrating core agentic AI concepts. **Provider-agnostic** - works with 100+ LLM providers via litellm (Ollama, OpenAI, Gemini, Claude, Mistral, and more). Switch providers with a single environment variable - no code changes needed!
+One agentic pattern per file, for bootcamp students. Provider-agnostic through litellm: the provider is an environment variable, so no example hardcodes one.
 
 **This is teaching material, not a product.** The bar is that a learner can clone it and run it.
 Optimise for a working first command and a clear error when something is missing, not for architecture.
