@@ -11,6 +11,9 @@ letter looks great. Some of its figures are wrong, and no one can tell by readin
 ## How it works
 
 <!-- canvas -->
+![Chain prompts through a code check.](../images/canvas/prompt-chaining.svg)
+
+Step through [Chain prompts through a code check](https://canvas.learnwithparam.com/case.html#patterns-foundations/1) one part at a time.
 <!-- /canvas -->
 
 The job is split into three steps. This is a prompt chain.
