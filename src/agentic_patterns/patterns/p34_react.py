@@ -11,18 +11,18 @@ STEPS = 10
 
 
 def naive(case: dict) -> str:
-    """Fetch what the model asks for in one go, then ask for the answer."""
+    """Act only: the same tool and step limit, with no reasons and no nudge."""
     record = case["records"][case["start"]]
     messages = [{"role": "user", "content": f"{question(case)}\nFirst record: {record}"}]
-    reply = chat(messages=messages, tools=TOOLS)
-    if not reply.tool_calls:
-        return reply.text
-    messages.append(reply.message)
-    for call in reply.tool_calls:
-        found = case["records"].get(call.args["record_id"], "no such record")
-        messages.append(tool_result(call, found))
-    messages.append({"role": "user", "content": "No more lookups. Give your answer now."})
-    return chat(messages=messages, tools=TOOLS).text
+    for _ in range(STEPS):
+        reply = chat(messages=messages, tools=TOOLS)
+        if not reply.tool_calls:
+            return reply.text
+        messages.append(reply.message)
+        for call in reply.tool_calls:
+            found = case["records"].get(call.args["record_id"], "no such record")
+            messages.append(tool_result(call, found))
+    return "no answer within the step limit"
 
 
 def pattern(case: dict) -> str:

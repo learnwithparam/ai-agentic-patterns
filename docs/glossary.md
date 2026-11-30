@@ -169,6 +169,12 @@ Each word is defined once, here. For example, every page that says gate means th
 <a id="c-reward"></a>
 **Reward.** A score that says how good a draft is.
 
+<a id="c-reward-model"></a>
+**Reward model.** A small model that learns to score drafts from picked pairs.
+
+<a id="c-policy"></a>
+**Policy.** The odds for each choice, which change as scores come in.
+
 <a id="c-source-quote"></a>
 **Source quote.** A line copied from your own data to back an answer.
 
@@ -276,3 +282,15 @@ Each word is defined once, here. For example, every page that says gate means th
 
 <a id="c-decomposition"></a>
 **Decomposition.** Splitting a big job into small parts.
+
+<a id="c-computer-use"></a>
+**Computer use.** The model works a program by looking at its screen and asking to click and type.
+
+<a id="c-screenshot"></a>
+**Screenshot.** A picture of what is on the screen right now.
+
+<a id="c-generative-ui"></a>
+**Generated screen.** A screen whose parts the model chooses for each request.
+
+<a id="c-typed-block"></a>
+**Typed block.** One part of a screen from a fixed list of kinds, which code knows how to draw.

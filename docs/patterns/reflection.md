@@ -20,6 +20,7 @@ This is reflection. The model checks its own draft, then writes it again.
 2. A second request only judges. It quotes the words, then says pass or fail for each rule.
 3. Code lists every rule that failed or was skipped. This list is the gate.
 4. The model rewrites the draft. This can happen two times.
+5. Every rewrite is judged, the last one too. The draft with the fewest failed rules wins.
 
 For example, a review may find an exclamation mark. The rewrite takes it out.
 
@@ -76,7 +77,7 @@ The test fails, because a draft with broken rules is now kept.
 ## Stuck points
 
 - A "no key found" message means the key file is missing. Copy the example file and paste your key.
-- If a rule still fails at the end, the two rounds ran out. Code does not hide this.
+- If a rule still fails at the end, the two rounds ran out. The last review shows which one.
 
 ## What to watch for
 

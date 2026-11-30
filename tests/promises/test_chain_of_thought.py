@@ -14,8 +14,4 @@ def test_working_without_a_total_line_is_asked_again():
 
 def test_no_total_line_means_no_price():
     with fake_model(park, says("about 500"), says("about 500")):
-        try:
-            park.price_step_by_step("12 adults")
-        except RuntimeError:
-            return
-    raise AssertionError("a price was quoted with no total line")
+        assert park.price_step_by_step("12 adults") is None

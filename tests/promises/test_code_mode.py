@@ -1,16 +1,30 @@
-"""The promise: the script only asks, and code refuses sends that must not happen."""
+"""The promise: the script only asks, and code refuses sends the rule does not allow."""
 
 from agentic_patterns.patterns import p51_code_mode as shop
 from agentic_patterns.testing import fake_model, says
 
 
-def test_disputed_repeat_and_unknown_sends_are_dropped():
-    case = shop.CASES[0]
-    disputed = next(k for k, v in case["invoices"].items() if v["disputed"])
-    fine = next(k for k, v in case["invoices"].items() if not v["disputed"])
-    code = "\n".join(
-        f"send_reminder({key!r}, 'firm')" for key in (disputed, fine, fine, "INV-999")
-    )
-    with fake_model(shop, says(data=shop.Script(code=code))):
-        made = shop.pattern(case)
-    assert made["sends"] == [[fine, "firm"]]
+def invoice(**changes):
+    return {"customer": "Ace Cafe", "amount": 90, "days_late": 20, "disputed": False} | changes
+
+
+CASE = {
+    "on_hold": ["Cobb Gym"],
+    "invoices": {
+        "fine": invoice(),
+        "disputed": invoice(disputed=True),
+        "held": invoice(customer="Cobb Gym"),
+        "early": invoice(days_late=14),
+        "small": invoice(amount=49),
+        "old": invoice(days_late=31),
+    },
+}
+
+
+def test_only_what_the_rule_allows_is_sent():
+    asked = ["fine", "fine", "disputed", "held", "early", "small", "INV-999"]
+    lines = [f"send_reminder({key!r}, 'friendly')" for key in asked]
+    lines.append("send_reminder('old', 'friendly')")
+    with fake_model(shop, says(data=shop.Script(code="\n".join(lines)))):
+        made = shop.pattern(CASE)
+    assert made["sends"] == [["fine", "friendly"]]

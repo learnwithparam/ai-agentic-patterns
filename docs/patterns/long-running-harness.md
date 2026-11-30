@@ -3,9 +3,9 @@
 ## The problem
 
 A museum has been given boxes of old photos. A model reads the note on the back of each one and
-writes a catalogue record. The job runs for a long time, and the power can cut out.
+writes a catalogue record. The job runs for a long time, and the process can be killed.
 
-The first try loops over the photos and saves the catalogue at the end. A cut near the end loses
+The first try loops over the photos and saves the catalogue at the end. A kill near the end loses
 every record. The run starts again, and you pay for the same photos twice.
 
 ## How it works
@@ -14,16 +14,17 @@ every record. The run starts again, and you pay for the same photos twice.
 ![Resume a long run after a crash.](../images/canvas/long-running-harness.svg)
 <!-- /canvas -->
 
-Plain code around the model keeps track of the work. This is a harness.
+Plain code around the model keeps track of the work. This is a harness. The work runs in its
+own process.
 
-1. At the start, the harness reads the progress file.
+1. At the start, the new process reads the progress file.
 2. It lists the photos that have no record yet.
 3. The model returns structured output for one photo.
 4. The record is saved before the next photo starts.
-5. After a restart, go back to step one.
+5. If the process is killed, the harness starts a new one at step one.
 
-For example, the power cuts out on the ninth photo. The first eight are on disk, so only four are
-left to do.
+For example, the process is killed on the ninth photo. The first eight are on disk, so only four
+are left to do.
 
 ### The flow
 
@@ -36,8 +37,8 @@ sequenceDiagram
     Disk-->>Harness: saved records
     Harness->>Model: catalogue one photo
     Model-->>Harness: record
-    alt the power fails before the save
-        Harness->>Disk: restart and read again
+    alt the process is killed before the save
+        Harness->>Disk: start a new process and read again
     else the record is safe
         Harness->>Disk: write a new file and swap it in
     end
@@ -56,11 +57,11 @@ uv run lab long-running-harness naive
 uv run lab long-running-harness
 ```
 
-Add `--case 2` for a box with two power cuts, or `--case 3` for a farm box.
+Add `--case 2` for a box with two kills, or `--case 3` for a farm box.
 
 ## Prove it
 
-There are three boxes of photos. Both versions get the same cuts at the same calls. Code counts
+There are three boxes of photos. Both versions are killed at the same calls. Code counts
 photos sent to the model twice, plus any left without a record. Lower is better.
 
 | Version | Paid for twice | All calls |
@@ -68,7 +69,7 @@ photos sent to the model twice, plus any left without a record. Lower is better.
 | Save at the end | 24<!-- from: docs/runs/long-running-harness.json#naive.value --> | 55<!-- from: docs/runs/long-running-harness.json#naive.calls --> |
 | Save after each photo | 4<!-- from: docs/runs/long-running-harness.json#pattern.value --> | 35<!-- from: docs/runs/long-running-harness.json#pattern.calls --> |
 
-The count is not zero with the fix. A cut can fall after the reply and before the save.
+The count is not zero with the fix. A kill can fall after the reply and before the save.
 
 Now break it. Open the pattern file and find `remaining`. Make it return every photo. Then run the
 test:
@@ -86,7 +87,8 @@ The test fails, because saved photos are sent to the model again.
 
 ## What to watch for
 
-The power cut here is pretend. It is an error raised in the code, not a killed process.
+The kill is real, but its timing is chosen, so runs can be compared. The lab needs macOS or
+Linux. The parent process pays for the calls, so its count survives the kill.
 
 Saving per item fits work that splits into separate items. If a step sends an email, saving is
 not enough. You also need to know whether it went out.

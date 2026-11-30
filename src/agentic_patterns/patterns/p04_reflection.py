@@ -31,13 +31,16 @@ def naive(case: dict) -> str:
 
 def pattern(case: dict) -> str:
     draft = chat(brief(case)).text
-    for round_number in range(1, ROUNDS + 1):
+    judged: list[tuple[int, str]] = []
+    for round_number in range(1, ROUNDS + 2):
         failed = to_fix(review(case, draft))
+        judged.append((len(failed), draft))
         show.step(f"review {round_number}, rules to fix", failed or "none")
-        if not failed:
+        if not failed or round_number > ROUNDS:
             break
         draft = rewrite(case, draft, failed)
-    return draft
+    # A rewrite can make things worse. Keep the draft with the fewest failed rules.
+    return min(reversed(judged), key=lambda pair: pair[0])[1]
 
 
 def review(case: dict, draft: str) -> Review:

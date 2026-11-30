@@ -71,8 +71,11 @@ agent only. Lower is better.
 | One agent reads all | 16333<!-- from: docs/runs/subagent-isolation.json#naive.value --> | 18934<!-- from: docs/runs/subagent-isolation.json#naive.tokens --> |
 | One subagent per quote | 5583<!-- from: docs/runs/subagent-isolation.json#pattern.value --> | 25767<!-- from: docs/runs/subagent-isolation.json#pattern.tokens --> |
 
-Read both columns. The main agent stays small. The total goes up, because the helpers read the
-quotes too.
+Read both columns. The main agent stays small. The total goes up. Each helper reads a quote
+and pays for its own instructions.
+
+For a job with one question, that extra cost does not come back. It can come back when the main
+agent has many steps left, since every step sends its history again.
 
 Now break it. Open the pattern file and find `short_record`. Make it return the whole report. Then
 run the test:

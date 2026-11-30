@@ -81,14 +81,23 @@ def prelude(case: dict) -> str:
 
 
 def allowed_sends(case: dict, sends: list) -> list:
-    """The guard: the script only asks. Code refuses unknown, disputed and repeat sends."""
+    """The guard: the model only asks. Code sends only what the written rule allows."""
     kept, seen = [], set()
     for invoice_id, tone in sends:
-        invoice = case["invoices"].get(invoice_id)
-        if invoice and not invoice["disputed"] and invoice_id not in seen:
+        if invoice_id not in seen and tone == tone_due(case, invoice_id):
             kept.append([invoice_id, tone])
             seen.add(invoice_id)
     return kept
+
+
+def tone_due(case: dict, invoice_id: str) -> str | None:
+    """The tone this invoice may get, or None when no reminder may go."""
+    invoice = case["invoices"].get(invoice_id)
+    if not invoice or invoice["disputed"] or invoice["customer"] in case["on_hold"]:
+        return None
+    if invoice["days_late"] <= 14 or invoice["amount"] < 50:
+        return None
+    return "friendly" if invoice["days_late"] <= 30 else "firm"
 
 
 def call_tool(case: dict, name: str, args: dict, sends: list):
@@ -107,12 +116,7 @@ def used_tokens() -> int:
 
 
 def due(case: dict) -> list:
-    return sorted(
-        [key, "friendly" if item["days_late"] <= 30 else "firm"]
-        for key, item in case["invoices"].items()
-        if item["days_late"] > 14 and item["amount"] >= 50 and not item["disputed"]
-        and item["customer"] not in case["on_hold"]
-    )
+    return sorted([key, tone] for key in case["invoices"] if (tone := tone_due(case, key)))
 
 
 def measure(case: dict, made: dict) -> int:

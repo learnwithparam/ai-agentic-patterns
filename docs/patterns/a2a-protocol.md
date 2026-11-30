@@ -14,8 +14,8 @@ status note with a rough rate. The shipper then plans with the wrong figure.
 ![Follow a partner task with A2A.](../images/canvas/a2a-protocol.svg)
 <!-- /canvas -->
 
-The two sides follow a small teaching version of the A2A shape. It is not the full
-protocol. The partner here is a local server on your machine.
+Both sides use the official A2A library. The partner is a real server on your own machine.
+What it answers is fixed for each case, so runs can be compared.
 
 1. Your code reads the partner's agent card.
 2. It sends the load and gets a task with a task state.
@@ -79,12 +79,13 @@ The test fails, because a status note is now treated as the final answer.
 ## Stuck points
 
 - A "no key found" message means the key file is missing. Copy the example file and paste your key.
-- A port error means your machine blocked the small local server.
+- A message that the server did not start means your machine blocked the local port.
 
 ## What to watch for
 
 The model answers the partner's yes or no question, so check what it may promise. A real
-partner needs sign in and longer waits between checks. This lab has neither.
+partner needs sign in and longer waits between checks. This lab has neither. It also
+does not use streams or push notices.
 
 ## Where to go next
 

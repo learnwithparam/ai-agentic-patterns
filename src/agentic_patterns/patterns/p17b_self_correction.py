@@ -33,13 +33,19 @@ def naive(case: dict) -> dict[int, dict]:
 def pattern(case: dict) -> dict[int, dict]:
     lines = dict(enumerate(case["lines"], 1))
     rows = clean(case["lines"], lines)
+    errors = failing(lines, rows)
     for round_number in range(1, ROUNDS + 1):
-        errors = {n: why for n, text in lines.items() if (why := row_error(rows.get(n), text))}
         show.step(f"check {round_number}, rows with errors", errors or "none")
         if not errors:
             break
         rows.update(clean(case["lines"], {n: lines[n] for n in errors}, errors))
-    return rows
+        errors = failing(lines, rows)
+    show.step("rows held for a person", sorted(errors) or "none")
+    return {n: rows[n] for n in lines if n not in errors}
+
+
+def failing(lines: dict[int, str], rows: dict) -> dict[int, str]:
+    return {n: why for n, text in lines.items() if (why := row_error(rows.get(n), text))}
 
 
 def clean(all_lines: list[str], wanted: dict[int, str], errors: dict | None = None) -> dict:

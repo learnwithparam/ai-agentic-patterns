@@ -18,7 +18,8 @@ This is self-correction. Code finds errors that can be proven without the answer
 1. The model cleans all the lines.
 2. Code checks each row. The price must be on the line, and the sums must agree.
 3. Only the failing rows go back, with the reason.
-4. This can happen three times.
+4. This can happen three times. The last rows are checked too.
+5. A row that still fails is held for a person. It is not returned.
 
 For example, packs times size gives a unit price that does not match. The row gets a retry.
 
@@ -36,6 +37,7 @@ sequenceDiagram
     else all rows add up
         Shop->>Shop: keep the rows
     end
+    Shop->>Shop: hold any row that still fails
 ```
 
 ### Concepts
@@ -73,7 +75,7 @@ The test fails, because a row with bad sums now passes.
 ## Stuck points
 
 - A "no key found" message means the key file is missing. Copy the example file and paste your key.
-- If a row fails each time, the line may be unclear. Show it to a person.
+- A missing row means it failed each time. The line may be unclear. Show it to a person.
 
 ## What to watch for
 

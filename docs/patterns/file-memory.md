@@ -17,9 +17,10 @@ question, so it must stay small. It fills up, and exact details fall out.
 The notes are split into many small files. Each one is a memory file.
 
 1. Each talk starts with only the memory index: file names and one line each.
-2. The model uses a tool call to read the file it needs.
-3. It writes the file back with the new facts.
+2. A new fact is added to the end of a file. Nothing needs to be read first.
+3. To change a fact, the model reads the file and writes it again.
 4. A gate refuses a bad file name or an oversized note. It also refuses to replace an unread file.
+5. A question gets one tool only: read a file.
 
 For example, the worktop changes from oak to quartz. The model reads the kitchen file, changes
 that line and saves it. The other files are not touched.

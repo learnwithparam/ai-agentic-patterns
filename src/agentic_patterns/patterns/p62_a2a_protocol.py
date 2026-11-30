@@ -1,12 +1,38 @@
 """Talk to another company's agent as a task with states, not as one question and answer."""
 
+import asyncio
 import json
+import socket
 import threading
-import uuid
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import time
 
-import requests
+import uvicorn
+from a2a.client import ClientConfig, create_client
+from a2a.helpers import (
+    get_data_parts,
+    get_message_text,
+    new_data_message,
+    new_task_from_user_message,
+)
+from a2a.server.agent_execution import AgentExecutor
+from a2a.server.request_handlers import DefaultRequestHandler
+from a2a.server.routes import create_agent_card_routes, create_jsonrpc_routes
+from a2a.server.tasks import InMemoryTaskStore, TaskUpdater
+from a2a.types import (
+    AgentCapabilities,
+    AgentCard,
+    AgentInterface,
+    AgentSkill,
+    GetTaskRequest,
+    Part,
+    SendMessageRequest,
+    Task,
+    TaskState,
+)
+from google.protobuf.json_format import MessageToDict, ParseDict
+from google.protobuf.struct_pb2 import Value
 from pydantic import BaseModel
+from starlette.applications import Starlette
 
 from agentic_patterns import show
 from agentic_patterns.llm import chat
@@ -15,7 +41,9 @@ MEASURE = "correct quotes"
 BETTER = "higher"
 GUARD = "finished"
 BROKEN = "return True"
-FINAL = {"TASK_STATE_COMPLETED", "TASK_STATE_REJECTED", "TASK_STATE_FAILED"}
+FINAL = {TaskState.TASK_STATE_COMPLETED, TaskState.TASK_STATE_REJECTED,
+         TaskState.TASK_STATE_FAILED}
+WAIT = 0.3  # how long the partner spends on each step, in seconds
 
 
 class Load(BaseModel):
@@ -33,7 +61,7 @@ def naive(case: dict) -> int:
     """Send the load, read the first reply, take the price from it."""
     load = read_load(case["order"])
     with partner(case) as url:
-        task = send(url, load.model_dump())
+        task = asyncio.run(first_reply(url, load))
     show.step("partner replied", task)
     return chat(
         f"A freight partner replied to our price request:\n{json.dumps(task)}\n\n"
@@ -45,47 +73,66 @@ def naive(case: dict) -> int:
 def pattern(case: dict) -> int:
     load = read_load(case["order"])
     with partner(case) as url:
-        card = requests.get(f"{url}/.well-known/agent-card.json", timeout=10).json()
-        show.step("agent card", f"{card['name']}: {card['skills'][0]['name']}")
-        task = send(url, load.model_dump())
-        for _ in range(5):
-            show.step("task state", task["status"]["state"])
+        return asyncio.run(follow_task(url, load, case["order"]))
+
+
+async def first_reply(url: str, load: Load) -> dict:
+    client = await connect(url)
+    try:
+        return MessageToDict(await send(client, load.model_dump()))
+    finally:
+        await client.close()
+
+
+async def follow_task(url: str, load: Load, order: str) -> int:
+    """Read the card, send the load, then follow the task until its state is final."""
+    client = await connect(url)
+    try:
+        task = await send(client, load.model_dump())
+        for _ in range(20):
+            state = task.status.state
+            show.step("task state", TaskState.Name(state))
             if finished(task):
                 return price_of(task)
-            task = move_on(url, task, case["order"])
+            if state == TaskState.TASK_STATE_INPUT_REQUIRED:
+                task = await answer(client, task, order)
+            else:
+                await asyncio.sleep(WAIT)
+                task = await client.get_task(GetTaskRequest(id=task.id))
+    finally:
+        await client.close()
     raise RuntimeError("the partner task never finished")
 
 
-def finished(task: dict) -> bool:
+def finished(task: Task) -> bool:
     """The guard: a task counts only when its state says it is over."""
-    return task["status"]["state"] in FINAL
+    return task.status.state in FINAL
 
 
-def move_on(url: str, task: dict, order: str) -> dict:
-    """Answer a question, or ask again while the partner is still working."""
-    if task["status"]["state"] == "TASK_STATE_INPUT_REQUIRED":
-        question = task["status"]["message"]["parts"][0]["text"]
-        answer = chat(f"Order:\n{order}\n\nAnswer yes or no only: {question}").text
-        show.step("our answer", answer)
-        return send(url, {"answer": answer.split()[0].strip(" .,!").lower()}, task_id=task["id"])
-    return requests.get(f"{url}/tasks/{task['id']}", headers=HEADERS, timeout=10).json()
+async def answer(client, task: Task, order: str) -> Task:
+    question = get_message_text(task.status.message)
+    reply = chat(f"Order:\n{order}\n\nAnswer yes or no only: {question}").text
+    show.step("our answer", reply)
+    return await send(client, {"answer": reply.split()[0].strip(" .,!").lower()}, task.id)
 
 
-def price_of(task: dict) -> int:
+def price_of(task: Task) -> int:
     """The price lives in the finished task's result, never in a status note."""
-    if task["status"]["state"] != "TASK_STATE_COMPLETED":
+    if task.status.state != TaskState.TASK_STATE_COMPLETED:
         return 0
-    return task["artifacts"][0]["parts"][0]["data"]["price_eur"]
+    return int(get_data_parts(task.artifacts[0].parts)[0]["price_eur"])
 
 
-def send(url: str, data: dict, task_id: str = "") -> dict:
-    message = {"messageId": str(uuid.uuid4()), "role": "ROLE_USER", "parts": [{"data": data}]}
-    if task_id:
-        message["taskId"] = task_id
-    reply = requests.post(
-        f"{url}/message:send", json={"message": message}, headers=HEADERS, timeout=10
-    )
-    return reply.json()["task"]
+async def connect(url: str):
+    """The client reads the agent card first. polling=True returns the task at once."""
+    return await create_client(url, ClientConfig(streaming=False, polling=True))
+
+
+async def send(client, data: dict, task_id: str = "") -> Task:
+    message = new_data_message(data, task_id=task_id or None, role=1)
+    async for response in client.send_message(SendMessageRequest(message=message)):
+        return response.task
+    raise RuntimeError("the partner sent no reply")
 
 
 def read_load(order: str) -> Load:
@@ -100,72 +147,84 @@ def measure(case: dict, price: int) -> int:
     return int(price == case["price"])
 
 
-# PART 2: the partner's agent, a small local server that follows the same shapes
-
-HEADERS = {"A2A-Version": "1.0"}
-CARD = {
-    "name": "Northline Freight agent",
-    "description": "Prices pallet loads between towns.",
-    "version": "1.0",
-    "skills": [{"id": "quote", "name": "Price a pallet load", "description": "", "tags": []}],
-}
+# PART 2: the partner's agent, a real A2A server on a local port
 
 
-def partner_task(case: dict, task: dict, data: dict) -> dict:
-    """Move the partner's task one step on. The script for each case is fixed."""
-    state, note = case["partner"][min(task["step"], len(case["partner"]) - 1)]
-    task["step"] += 1
-    reply = {"id": task["id"], "status": {"state": f"TASK_STATE_{state}"}}
-    if note:
-        reply["status"]["message"] = {"role": "ROLE_AGENT", "parts": [{"text": note}]}
-    if state == "COMPLETED":
-        wrong = data.get("answer") not in (None, case.get("answer"))
-        price = case["price"] + (95 if wrong else 0)
-        reply["artifacts"] = [{"artifactId": "quote", "parts": [{"data": {"price_eur": price}}]}]
-    return reply
+class Freight(AgentExecutor):
+    """The partner's side. What it does for each case is fixed, so runs can be compared."""
+
+    def __init__(self, case: dict):
+        self.case = case
+
+    async def execute(self, context, event_queue) -> None:
+        if context.current_task is None:
+            await event_queue.enqueue_event(new_task_from_user_message(context.message))
+        updater = TaskUpdater(event_queue, context.task_id, context.context_id)
+        data = get_data_parts(context.message.parts)[0]
+        steps = self.case["partner"]
+        if "answer" in data:
+            steps = steps[1:]
+        for state, note in steps:
+            message = updater.new_agent_message([Part(text=note)]) if note else None
+            if state == "REJECTED":
+                return await updater.reject(message)
+            if state == "INPUT_REQUIRED":
+                return await updater.requires_input(message)
+            if state == "WORKING":
+                await updater.start_work(message)
+                await asyncio.sleep(WAIT)
+        wrong = data.get("answer") not in (None, self.case.get("answer"))
+        price = self.case["price"] + (95 if wrong else 0)
+        await updater.add_artifact([Part(data=ParseDict({"price_eur": price}, Value()))])
+        await updater.complete()
+
+    async def cancel(self, context, event_queue) -> None:
+        await TaskUpdater(event_queue, context.task_id, context.context_id).cancel()
+
+
+def card(url: str) -> AgentCard:
+    return AgentCard(
+        name="Northline Freight agent",
+        description="Prices pallet loads between towns.",
+        version="1.0",
+        supported_interfaces=[
+            AgentInterface(url=url, protocol_binding="JSONRPC", protocol_version="1.0")
+        ],
+        capabilities=AgentCapabilities(),
+        default_input_modes=["application/json"],
+        default_output_modes=["application/json"],
+        skills=[AgentSkill(id="quote", name="Price a pallet load",
+                           description="One price in euros.", tags=["freight"])],
+    )
 
 
 class partner:
     """Run the partner's agent on a free local port while the block runs."""
 
     def __init__(self, case: dict):
-        tasks: dict = {}
-
-        class Handler(BaseHTTPRequestHandler):
-            def reply(self, body: dict):
-                payload = json.dumps(body).encode()
-                self.send_response(200)
-                self.send_header("Content-Type", "application/a2a+json")
-                self.send_header("Content-Length", str(len(payload)))
-                self.end_headers()
-                self.wfile.write(payload)
-
-            def do_GET(self):
-                if self.path == "/.well-known/agent-card.json":
-                    return self.reply(CARD)
-                task = tasks[self.path.rsplit("/", 1)[-1]]
-                self.reply(partner_task(case, task, task["data"]))
-
-            def do_POST(self):
-                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-                message = body["message"]
-                task_id = message.get("taskId") or str(uuid.uuid4())
-                task = tasks.setdefault(task_id, {"id": task_id, "step": 0})
-                task["data"] = message["parts"][0]["data"]
-                self.reply({"task": partner_task(case, task, task["data"])})
-
-            def log_message(self, *args):
-                pass
-
-        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.socket = socket.socket()
+        self.socket.bind(("127.0.0.1", 0))
+        self.url = f"http://127.0.0.1:{self.socket.getsockname()[1]}"
+        handler = DefaultRequestHandler(Freight(case), InMemoryTaskStore(), card(self.url))
+        app = Starlette(routes=[*create_agent_card_routes(card(self.url)),
+                                *create_jsonrpc_routes(handler, "/")])
+        self.server = uvicorn.Server(uvicorn.Config(app, log_level="critical"))
+        self.thread = threading.Thread(
+            target=self.server.run, kwargs={"sockets": [self.socket]}, daemon=True
+        )
 
     def __enter__(self) -> str:
-        threading.Thread(target=self.server.serve_forever, daemon=True).start()
-        return f"http://127.0.0.1:{self.server.server_port}"
+        self.thread.start()
+        deadline = time.monotonic() + 10
+        while not self.server.started:
+            if time.monotonic() > deadline:
+                raise RuntimeError("the partner server did not start")
+            time.sleep(0.02)
+        return self.url
 
     def __exit__(self, *error):
-        self.server.shutdown()
-        self.server.server_close()
+        self.server.should_exit = True
+        self.thread.join(timeout=10)
 
 
 CASES = [

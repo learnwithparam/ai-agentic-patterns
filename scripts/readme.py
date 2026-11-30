@@ -30,14 +30,6 @@ To measure every pattern again with a real model, run `uv run verify`. That one 
 ## The patterns
 """
 
-OUTRO = """
-## What is left out
-
-Computer use needs a virtual machine. Screens that the model draws need a web app.
-Neither fits a pattern you run in one file.
-"""
-
-
 def render() -> str:
     parts = [INTRO]
     for track in TRACKS:
@@ -46,7 +38,7 @@ def render() -> str:
             link = f"[{entry.title}]({page_path(entry).relative_to(ROOT)})"
             parts.append(f"| {link} | {entry.job} | `uv run lab {entry.slug}` |")
         parts.append("")
-    return "\n".join(parts) + OUTRO
+    return "\n".join(parts)
 
 
 def problems() -> list[str]:

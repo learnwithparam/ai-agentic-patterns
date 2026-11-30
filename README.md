@@ -79,6 +79,8 @@ To measure every pattern again with a real model, run `uv run verify`. That one 
 | [Build an MCP server](docs/patterns/mcp-server.md) | Share a bike shop's service records. | `uv run lab mcp-server` |
 | [Search a large tool set](docs/patterns/tool-search.md) | Serve a city help line. | `uv run lab tool-search` |
 | [Write code that calls tools](docs/patterns/code-mode.md) | Chase invoices for a print shop. | `uv run lab code-mode` |
+| [Use a computer by its screen](docs/patterns/computer-use.md) | Move bookings at a barber shop. | `uv run lab computer-use` |
+| [Generate screens from typed blocks](docs/patterns/generative-ui.md) | Show free campsite pitches. | `uv run lab generative-ui` |
 
 ### Many agents
 
@@ -132,8 +134,3 @@ To measure every pattern again with a real model, run `uv run verify`. That one 
 | [Cut model cost](docs/patterns/resource-optimization.md) | Triage insurance broker post. | `uv run lab resource-optimization` |
 | [Trace every call](docs/patterns/monitoring.md) | Watch a phone shop's chat helper. | `uv run lab monitoring` |
 | [Rank work by rules](docs/patterns/prioritization.md) | Order a plumber's jobs. | `uv run lab prioritization` |
-
-## What is left out
-
-Computer use needs a virtual machine. Screens that the model draws need a web app.
-Neither fits a pattern you run in one file.

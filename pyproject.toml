@@ -5,12 +5,15 @@ description = "Agentic AI patterns you can run: a naive version fails, the patte
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
 dependencies = [
+    "a2a-sdk[http-server]==1.3.1",
     "litellm==1.111.1",
     "mcp==2.3.0",
+    "pillow==13.0.0",
     "pydantic==2.14.4",
     "python-dotenv==1.2.4",
     "requests==2.34.2",
     "tenacity==9.2.1",
+    "uvicorn==0.55.0",
 ]
 
 [project.scripts]

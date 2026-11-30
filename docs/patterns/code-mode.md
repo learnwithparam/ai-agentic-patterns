@@ -18,7 +18,8 @@ The model writes one program that calls the tools. This is code mode.
 
 1. The model gets the tool names and writes a program.
 2. The sandbox runs it. A reminder is only written down there, not sent.
-3. A guard drops unknown, disputed and repeat reminders. Then they are sent.
+3. A guard holds the whole rule: age, amount, disputes, holds, tone and repeats.
+4. Only reminders that pass are sent.
 
 For example, the program loops over every bill without another model call.
 
@@ -35,7 +36,7 @@ sequenceDiagram
     Runner-->>Code: reminders it wants to send
     alt a reminder is allowed
         Code->>Code: send it
-    else it is disputed or a repeat
+    else the rule does not allow it
         Code->>Code: drop it
     end
 ```
@@ -58,8 +59,11 @@ Add `--case 2` or `--case 3` to try the other cases.
 
 ## Prove it
 
-There are three sets of bills. Code knows who should get a reminder and in which tone. A wrong
-set adds a penalty of 10000 to the tokens used. Lower is better. In the saved run the first try
+There are three sets of bills. Code knows who should get a reminder and in which tone.
+Both versions pass through the same guard, so a miss is the only way to be wrong. A wrong
+set adds a penalty of 10000 to the tokens used. Lower is better.
+
+In the saved run the first try
 got one set wrong, so its total holds one penalty.
 
 | Version | Tokens plus penalties |
@@ -73,17 +77,19 @@ Now break it. Open the pattern file and find `allowed_sends`. Make it return eve
 uv run pytest tests/promises/test_code_mode.py
 ```
 
-The test fails, because disputed and repeat reminders now go out.
+The test fails, because reminders the rule forbids now go out.
 
 ## Stuck points
 
 - A script error means the program guessed a field name. Give the exact shapes.
-- The guard does not check lateness. A wrong rule in the program still sends.
+- A wrong rule in the program cannot send. It can still miss a bill that is due.
 
 ## What to watch for
 
 You cannot see each step as it happens. Keep actions that change things out of the sandbox. Let
 code check them after, as this lab does.
+
+This rule is short enough for code alone. Use code mode when the steps need the model.
 
 ## Where to go next
 

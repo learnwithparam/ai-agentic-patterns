@@ -15,16 +15,18 @@ BROKEN = "return None"
 LIMIT = 700  # characters in one note. A note is read whole, so it stays small.
 
 FILE = {"type": "string", "description": "a plain name such as garden.md"}
-TOOLS = [
-    tool("read_file", "Read one memory file.", filename=FILE),
-    tool(
-        "write_file",
-        "Create a memory file, or replace all of it.",
-        filename=FILE,
-        about={"type": "string", "description": "one line saying what the file holds"},
-        text={"type": "string", "description": f"the notes, under {LIMIT} characters"},
-    ),
-]
+ABOUT = {"type": "string", "description": "one line saying what the file holds"}
+TEXT = {"type": "string", "description": f"the notes. A file holds under {LIMIT} characters"}
+READ = tool("read_file", "Read one memory file.", filename=FILE)
+
+
+def writer(name: str, description: str) -> dict:
+    return tool(name, description, filename=FILE, about=ABOUT, text=TEXT)
+
+
+TOOLS = [READ,
+    writer("add_notes", "Add facts to the end of a file, or start one. No need to read first."),
+    writer("write_file", "Replace all of a file. Use only to change a fact, after reading it.")]
 
 
 def naive(case: dict) -> dict[str, str]:
@@ -62,23 +64,23 @@ def pattern(case: dict) -> dict[str, str]:
             f"The owner says:\n{message}\n\nSave every decision and fact worth keeping. "
             "Use one file per room or topic, such as kitchen.md or money.md, not one big file. "
             "Keep exact codes, names and sizes. If something changed, replace the old fact.",
+            TOOLS,
         )
     show.step("the index after the last talk", index(folder))
-    return {
-        question: session(folder, f"{question} {SHORT}") for question, _ in case["questions"]
-    }
+    return {q: session(folder, f"{q} {SHORT}", [READ]) for q, _ in case["questions"]}
 
 
-def session(folder: Path, task: str) -> str:
+def session(folder: Path, task: str, tools: list) -> str:
     """One fresh talk. The model opens and writes files with tools."""
     system = (
         "You track a home renovation. You remember nothing between talks. "
+        "Make all the tool calls you can in one turn. "
         f"Your memory is these files:\n{index(folder) or '(no files yet)'}"
     )
     messages = [{"role": "user", "content": task}]
     read: set[str] = set()
     for _ in range(12):
-        reply = chat(messages=messages, system=system, tools=TOOLS)
+        reply = chat(messages=messages, system=system, tools=tools)
         if not reply.tool_calls:
             return reply.text
         messages.append(reply.message)
@@ -95,13 +97,19 @@ def use(folder: Path, request, read: set[str]) -> str:
             return "no such file"
         read.add(name)
         return path.read_text()
-    about, text = request.args["about"], request.args["text"]
-    refused = refuse_write(folder, name, text, read)
+    about, text = " ".join(request.args["about"].split()), request.args["text"]
+    seen = read
+    if request.name == "add_notes" and plain_name(name) and path.exists():
+        # Adding keeps every old line, so nothing unread can be lost.
+        about, old = path.read_text().split("\n", 1)
+        text, seen = f"{old}\n{text}", read | {name}
+    refused = refuse_write(folder, name, text, seen)
     if refused:
         show.step("write refused", f"{name}: {refused}")
         return f"Not saved: {refused}"
-    path.write_text(f"{' '.join(about.split())}\n{text}")
-    read.add(name)
+    if request.name == "write_file" or not path.exists():
+        read.add(name)  # it wrote all of the file, so it knows what is there
+    path.write_text(f"{about}\n{text}")
     return "saved"
 
 
@@ -114,16 +122,6 @@ def refuse_write(folder: Path, name: str, text: str, read: set[str]) -> str | No
     if (folder / name).exists() and name not in read:
         return "this file exists. Read it first, so you keep what it holds."
     return None
-
-
-def plain_name(name: str) -> bool:
-    return bool(re.fullmatch(r"[a-z0-9_-]+\.md", name))
-
-
-def index(folder: Path) -> str:
-    """Built from the first line of each file, so it can never drift from them."""
-    files = sorted(folder.glob("*.md"))
-    return "\n".join(f"{path.name}: {path.read_text().splitlines()[0]}" for path in files)
 
 
 def measure(case: dict, answers: dict[str, str]) -> int:
@@ -139,6 +137,16 @@ def measure(case: dict, answers: dict[str, str]) -> int:
 
 
 # PART 2: weeks of talks about two renovations, then questions
+
+def plain_name(name: str) -> bool:
+    return bool(re.fullmatch(r"[a-z0-9_-]+\.md", name))
+
+
+def index(folder: Path) -> str:
+    """Built from the first line of each file, so it can never drift from them."""
+    files = sorted(folder.glob("*.md"))
+    return "\n".join(f"{path.name}: {path.read_text().splitlines()[0]}" for path in files)
+
 
 SHORT = "Answer with the value only. Say unknown if you do not know."
 

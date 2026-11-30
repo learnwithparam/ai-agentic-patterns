@@ -14,6 +14,7 @@ BROKEN = "return 0"
 SIZE = 4
 BRANCHES = 5
 KEEP = 3
+TRIES = 2
 
 
 class Table(BaseModel):
@@ -37,11 +38,23 @@ def pattern(case: dict) -> list[list[str]]:
     """Fill one table at a time. Several partial plans stay alive."""
     plans: list[list[list[str]]] = [[]]
     for number in range(1, len(case["guests"]) // SIZE):
-        grown = [[*plan, table] for plan in plans for table in propose(case, plan)]
-        plans = sorted(grown, key=lambda plan: score(case, plan))[:KEEP] or plans
+        grown = grow(case, plans)
+        if not grown:
+            show.step(f"table {number}", "no usable choice, so these guests stay unseated")
+            return min(plans, key=lambda plan: score(case, plan))
+        plans = sorted(grown, key=lambda plan: score(case, plan))[:KEEP]
         show.step(f"table {number}, broken rules in kept plans", [score(case, p) for p in plans])
     finished = [[*plan, left(case, plan)] for plan in plans]
     return min(finished, key=lambda plan: score(case, plan))
+
+
+def grow(case: dict, plans: list) -> list:
+    """Add one table to every kept plan. Ask again if no choice was usable."""
+    for _ in range(TRIES):
+        grown = [[*plan, table] for plan in plans for table in propose(case, plan)]
+        if grown:
+            return grown
+    return []
 
 
 def propose(case: dict, plan: list) -> list[list[str]]:

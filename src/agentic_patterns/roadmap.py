@@ -61,6 +61,10 @@ _ROWS = {
         ("49", "mcp-server", "Build an MCP server", "Share a bike shop's service records."),
         ("50", "tool-search", "Search a large tool set", "Serve a city help line."),
         ("51", "code-mode", "Write code that calls tools", "Chase invoices for a print shop."),
+        ("63", "computer-use", "Use a computer by its screen",
+         "Move bookings at a barber shop."),
+        ("64", "generative-ui", "Generate screens from typed blocks",
+         "Show free campsite pitches."),
     ],
     "Many agents": [
         ("07", "multi-agent", "Split work across agents", "Produce a walking tour leaflet."),

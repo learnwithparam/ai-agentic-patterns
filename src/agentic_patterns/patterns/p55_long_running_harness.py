@@ -1,7 +1,11 @@
 """Save progress after every item, so a killed run picks up where it stopped."""
 
 import json
+import multiprocessing
+import os
+import signal
 import tempfile
+import warnings
 from collections.abc import Callable
 from pathlib import Path
 from typing import Literal
@@ -15,6 +19,8 @@ MEASURE = "photos paid for twice"
 BETTER = "lower"
 GUARD = "remaining"
 BROKEN = "return list(photos)"
+# A forked process starts as a copy of this one. It needs macOS or Linux.
+PROCESSES = multiprocessing.get_context("fork")
 
 
 class Record(BaseModel):
@@ -23,77 +29,88 @@ class Record(BaseModel):
     subject: Literal["people", "work", "street", "event", "building", "landscape"]
 
 
-class PowerCut(Exception):
-    pass
-
 
 class Machine:
-    """Calls the model. It loses power on the calls the case names."""
+    """The side that calls the model and pays. It lives on when the worker is killed."""
 
-    def __init__(self, power_cuts: list[int]):
-        self.power_cuts = power_cuts
+    def __init__(self):
         self.sent: list[str] = []
 
     def catalogue(self, photo: str, note: str) -> dict:
         self.sent.append(photo)
-        record = chat(
+        return chat(
             "Make a museum catalogue record for one donated photo. "
             f"The note on its back reads:\n{note}",
             schema=Record,
             max_tokens=300,
-        ).data
-        if len(self.sent) in self.power_cuts:
-            # The reply is paid for, and is lost before anything can save it.
-            raise PowerCut(f"power cut while working on {photo}")
-        return record.model_dump()
+        ).data.model_dump()
 
 
 def naive(case: dict) -> dict:
     """Loop over the photos and save the catalogue at the end."""
-    machine = Machine(case["power_cuts"])
-    folder = new_folder()
 
-    def worker() -> dict:
-        records = {}
-        for photo, note in case["photos"].items():
-            records[photo] = machine.catalogue(photo, note)
-        save(folder / "catalogue.json", records)
-        return records
+    def worker(ask: Callable[[str], dict], file: Path) -> None:
+        records = {photo: ask(photo) for photo in case["photos"]}
+        save(file, records)
 
-    return report(keep_restarting(worker), machine)
+    return keep_restarting(case, worker)
 
 
 def pattern(case: dict) -> dict:
     """A harness: one photo at a time, saved before the next one starts."""
-    machine = Machine(case["power_cuts"])
-    folder = new_folder()
-    progress = folder / "progress.json"
 
-    def worker() -> dict:
-        # Nothing is kept in memory between runs. The file is the only truth.
-        done = load(progress)
-        todo = remaining(case["photos"], done)
-        show.step("starting", f"{len(done)} saved, {len(todo)} to do")
-        for photo in todo:
-            done[photo] = machine.catalogue(photo, case["photos"][photo])
-            save(progress, done)
-        return done
+    def worker(ask: Callable[[str], dict], file: Path) -> None:
+        # A new process has no memory of the last one. The file is the only truth.
+        done = load(file)
+        for photo in remaining(case["photos"], done):
+            done[photo] = ask(photo)
+            save(file, done)
 
-    return report(keep_restarting(worker), machine)
+    return keep_restarting(case, worker)
 
 
-def report(records: dict, machine: Machine) -> dict:
-    lines = {photo: " | ".join(map(str, record.values())) for photo, record in records.items()}
+def keep_restarting(case: dict, worker: Callable) -> dict:
+    """Run the worker as its own process, and start a new one each time it is killed."""
+    machine = Machine()
+    file = Path(tempfile.mkdtemp(prefix="harness-")) / "catalogue.json"
+    while run_once(case, worker, file, machine):
+        show.step(f"worker killed on call {len(machine.sent)}", "starting a new one")
+    lines = {photo: " | ".join(map(str, record.values())) for photo, record in load(file).items()}
     return {"catalogue": lines, "photos sent": " ".join(machine.sent)}
 
 
-def keep_restarting(worker: Callable[[], dict]) -> dict:
-    """Plays the part of whoever switches the machine back on."""
-    while True:
+def run_once(case: dict, worker: Callable, file: Path, machine: Machine) -> bool:
+    """One life of the worker. True means it was killed and must be started again."""
+    here, there = PROCESSES.Pipe()
+
+    def life() -> None:
+        here.close()
+        worker(lambda photo: there.send(photo) or there.recv(), file)
+
+    process = PROCESSES.Process(target=life)
+    with warnings.catch_warnings():
+        # Python warns about forking a threaded program. This worker only uses files and a pipe.
+        warnings.simplefilter("ignore", DeprecationWarning)
+        process.start()
+    there.close()
+    killed = False
+    while not killed:
         try:
-            return worker()
-        except PowerCut as cut:
-            show.step(str(cut), "restarting")
+            photo = here.recv()
+        except EOFError:
+            break
+        record = machine.catalogue(photo, case["photos"][photo])
+        if len(machine.sent) in case["power_cuts"]:
+            # The reply is paid for. The worker dies before it ever gets it.
+            os.kill(process.pid, signal.SIGKILL)
+            killed = True
+        else:
+            here.send(record)
+    process.join()
+    here.close()
+    if not killed and process.exitcode:
+        raise RuntimeError(f"the worker failed with code {process.exitcode}")
+    return killed
 
 
 def remaining(photos: dict, done: dict) -> list[str]:
@@ -106,14 +123,10 @@ def load(path: Path) -> dict:
 
 
 def save(path: Path, records: dict) -> None:
-    """Write a new file, then swap it in. A cut can never leave half a file."""
+    """Write a new file, then swap it in. A kill can never leave half a file."""
     draft = path.with_suffix(".draft")
     draft.write_text(json.dumps(records, indent=1))
     draft.replace(path)
-
-
-def new_folder() -> Path:
-    return Path(tempfile.mkdtemp(prefix="harness-"))
 
 
 def measure(case: dict, made: dict) -> int:

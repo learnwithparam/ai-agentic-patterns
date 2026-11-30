@@ -3,8 +3,6 @@
 import math
 import re
 
-from pydantic import BaseModel
-
 from agentic_patterns import show
 from agentic_patterns.llm import chat
 
@@ -14,36 +12,37 @@ GUARD = "read_total"
 BROKEN = "return 0.0"
 
 
-class Quote(BaseModel):
-    total: float
+STEPS_FIRST = (
+    "Work through it step by step. Count who pays for what, then apply the rules in order, "
+    "showing each sum. "
+)
 
 
-def naive(case: dict) -> list[float]:
-    """Ask for the price as one number field, which is all the shop needs."""
-    return [
-        chat(f"{RULES}\n\nGroup: {group}\n\nGive the total price.", schema=Quote).data.total
-        for group, _ in case["groups"]
-    ]
+def naive(case: dict) -> list[float | None]:
+    """The fair first try: the same rules and answer line, with no word about steps."""
+    return [quote(group, "Give the total price. ") for group, _ in case["groups"]]
 
 
-def pattern(case: dict) -> list[float]:
+def pattern(case: dict) -> list[float | None]:
     return [price_step_by_step(group) for group, _ in case["groups"]]
 
 
-def price_step_by_step(group: str) -> float:
-    """The model writes each step out, then ends with one clear line."""
-    prompt = (
-        f"{RULES}\n\nGroup: {group}\n\nWork through it step by step. Count who pays for what, "
-        "then apply the rules in order, showing each sum. End with one line: TOTAL: <number>"
-    )
+def price_step_by_step(group: str) -> float | None:
+    """One change from the first try: ask for the working before the total."""
+    return quote(group, STEPS_FIRST)
+
+
+def quote(group: str, how: str) -> float | None:
+    prompt = f"{RULES}\n\nGroup: {group}\n\n{how}End with one line: TOTAL: <number>"
     for _ in range(2):
         text = chat(prompt).text
         total = read_total(text)
         if total is not None:
-            show.step("worked answer", text.strip().splitlines()[-1])
+            show.step("answer line", text.strip().splitlines()[-1])
             return total
         show.step("no total line, asking again")
-    raise RuntimeError("no total line, so no price is quoted")
+    show.step("still no total line, so no price is quoted")
+    return None
 
 
 def read_total(text: str) -> float | None:

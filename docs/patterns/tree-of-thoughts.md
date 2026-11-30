@@ -20,6 +20,7 @@ Grow a tree of choices. Each branch is one way to fill the next table.
 2. Code counts the broken rules in each partial plan. This count is the gate.
 3. Code keeps the best few and drops the rest. This is pruning.
 4. At the end, code picks the full plan with the fewest broken rules.
+5. If no choice is usable, code asks again. Then it stops and leaves guests unseated.
 
 For example, a choice seats two foes together. It scores worse and is dropped.
 
