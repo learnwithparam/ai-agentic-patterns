@@ -15,28 +15,11 @@ SETTINGS = Path(__file__).resolve().parents[2] / ".env"
 load_dotenv(SETTINGS)
 
 HAIKU = "anthropic/claude-haiku-5-5"
-SONNET = "anthropic/claude-sonnet-5-5"
-# The same two models, bought through OpenRouter.
-ROUTED_HAIKU = "openrouter/anthropic/claude-haiku-5.5"
-ROUTED_SONNET = "openrouter/anthropic/claude-sonnet-5.5"
-
-
-def default_model() -> str:
-    """Haiku, from whichever of the two keys is set."""
-    routed = os.getenv("OPENROUTER_API_KEY") and not os.getenv("ANTHROPIC_API_KEY")
-    return ROUTED_HAIKU if routed else HAIKU
-
-
-FAST = os.getenv("LITELLM_MODEL") or default_model()
-STRONG = ROUTED_SONNET if FAST.startswith("openrouter/") else SONNET
+FAST = os.getenv("LITELLM_MODEL") or HAIKU
+STRONG = "anthropic/claude-sonnet-5-5"
 
 # US dollars per million tokens (input, output). Used for an estimate, not a bill.
-PRICES = {
-    HAIKU: (0.10, 0.50),
-    ROUTED_HAIKU: (0.10, 0.50),
-    SONNET: (2.00, 10.00),
-    ROUTED_SONNET: (2.00, 10.00),
-}
+PRICES = {HAIKU: (0.10, 0.50), STRONG: (2.00, 10.00)}
 
 DEFAULT_CAP_USD = 1.00
 
@@ -108,8 +91,6 @@ def chat(
     if model == HAIKU:
         # Short answers, low cost. The other Claude models reject this setting.
         request["thinking"] = {"type": "disabled"}
-    if model == ROUTED_HAIKU:
-        request["extra_body"] = {"reasoning": {"enabled": False}}
     if tools:
         request["tools"] = tools
     if schema:
@@ -149,9 +130,7 @@ def tool_result(call: ToolCall, content: Any) -> dict:
 
 
 def _require_key(model: str) -> None:
-    needed = {"anthropic": "ANTHROPIC_API_KEY", "openrouter": "OPENROUTER_API_KEY"}
-    name = needed.get(model.split("/")[0])
-    if name and not os.getenv(name):
+    if model.startswith("anthropic/") and not os.getenv("ANTHROPIC_API_KEY"):
         raise SetupError("No key found. Run: cp env.example .env  then paste your key into it.")
 
 

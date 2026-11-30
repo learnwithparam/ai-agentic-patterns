@@ -12,14 +12,6 @@ def test_settings_come_from_this_folder_only():
     assert llm.SETTINGS.parent == Path(__file__).resolve().parents[1]
 
 
-def test_haiku_comes_from_whichever_key_is_set(monkeypatch):
-    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
-    monkeypatch.setenv("OPENROUTER_API_KEY", "x")
-    assert llm.default_model() == llm.ROUTED_HAIKU
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "x")
-    assert llm.default_model() == llm.HAIKU
-
-
 def test_a_model_the_provider_refuses_is_a_setup_error(monkeypatch):
     def refuse(**request):
         raise litellm.NotFoundError("no such model", model="old/model", llm_provider="old")
