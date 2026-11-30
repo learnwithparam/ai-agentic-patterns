@@ -1,0 +1,30 @@
+{
+  "slug": "code-execution",
+  "measure": "shares right to the cent",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "f6c075b2628ac35b",
+  "naive": {
+    "value": 5,
+    "per_case": [
+      1,
+      2,
+      2
+    ],
+    "calls": 3,
+    "tokens": 5056,
+    "cost_usd": 0.00225
+  },
+  "pattern": {
+    "value": 12,
+    "per_case": [
+      4,
+      4,
+      4
+    ],
+    "calls": 7,
+    "tokens": 9001,
+    "cost_usd": 0.00321
+  }
+}

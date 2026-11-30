@@ -1,0 +1,30 @@
+{
+  "slug": "episodic-semantic-memory",
+  "measure": "correct answers about the pet",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "024e96fbf689b30c",
+  "naive": {
+    "value": 4,
+    "per_case": [
+      1,
+      2,
+      1
+    ],
+    "calls": 6,
+    "tokens": 1630,
+    "cost_usd": 0.0002
+  },
+  "pattern": {
+    "value": 6,
+    "per_case": [
+      2,
+      2,
+      2
+    ],
+    "calls": 15,
+    "tokens": 9449,
+    "cost_usd": 0.00148
+  }
+}

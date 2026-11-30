@@ -1,0 +1,30 @@
+{
+  "slug": "graph-memory",
+  "measure": "right approvers",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "d8a9bab86ca3690c",
+  "naive": {
+    "value": 5,
+    "per_case": [
+      1,
+      2,
+      2
+    ],
+    "calls": 6,
+    "tokens": 5038,
+    "cost_usd": 0.00103
+  },
+  "pattern": {
+    "value": 6,
+    "per_case": [
+      2,
+      2,
+      2
+    ],
+    "calls": 3,
+    "tokens": 5517,
+    "cost_usd": 0.00156
+  }
+}

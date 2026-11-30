@@ -1,0 +1,30 @@
+{
+  "slug": "query-rewriter",
+  "measure": "right book listed first",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "ecde8c4fcf265d1d",
+  "naive": {
+    "value": 0,
+    "per_case": [
+      0,
+      0,
+      0
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "cost_usd": 0.0
+  },
+  "pattern": {
+    "value": 3,
+    "per_case": [
+      1,
+      1,
+      1
+    ],
+    "calls": 3,
+    "tokens": 1060,
+    "cost_usd": 0.00013
+  }
+}

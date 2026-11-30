@@ -1,0 +1,30 @@
+{
+  "slug": "knowledge-retrieval",
+  "measure": "correct answers from the policy",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "29602a42d7a0a455",
+  "naive": {
+    "value": 1,
+    "per_case": [
+      1,
+      0,
+      0
+    ],
+    "calls": 6,
+    "tokens": 4198,
+    "cost_usd": 0.00048
+  },
+  "pattern": {
+    "value": 6,
+    "per_case": [
+      2,
+      2,
+      2
+    ],
+    "calls": 6,
+    "tokens": 4415,
+    "cost_usd": 0.0005
+  }
+}

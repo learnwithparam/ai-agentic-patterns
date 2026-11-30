@@ -1,0 +1,30 @@
+{
+  "slug": "mcp-server",
+  "measure": "correct answers from the records",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "f2bad79033562132",
+  "naive": {
+    "value": 5,
+    "per_case": [
+      2,
+      2,
+      1
+    ],
+    "calls": 12,
+    "tokens": 36010,
+    "cost_usd": 0.0053
+  },
+  "pattern": {
+    "value": 6,
+    "per_case": [
+      2,
+      2,
+      2
+    ],
+    "calls": 12,
+    "tokens": 7567,
+    "cost_usd": 0.0012
+  }
+}

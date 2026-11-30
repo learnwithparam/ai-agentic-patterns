@@ -1,0 +1,30 @@
+{
+  "slug": "tool-search",
+  "measure": "tokens used (a wrong action adds 10000)",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "05b466eb34f6d44c",
+  "naive": {
+    "value": 15330,
+    "per_case": [
+      5114,
+      5080,
+      5136
+    ],
+    "calls": 3,
+    "tokens": 15330,
+    "cost_usd": 0.00169
+  },
+  "pattern": {
+    "value": 4869,
+    "per_case": [
+      1657,
+      1552,
+      1660
+    ],
+    "calls": 6,
+    "tokens": 4869,
+    "cost_usd": 0.00073
+  }
+}
