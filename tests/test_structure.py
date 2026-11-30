@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -60,3 +61,15 @@ def test_no_file_is_left_over():
     extra = [f.name for f in (runner.PACKAGE / "patterns").glob("*.py") if f.name not in modules]
     extra += [f.name for f in (ROOT / "docs" / "patterns").glob("*.md") if f.name not in pages]
     assert not extra, f"not in the roadmap: {extra}"
+
+
+def test_every_link_between_pages_resolves():
+    if ONLY:  # a page may link to a pattern someone else is still writing
+        return
+    broken = [
+        f"{page.relative_to(ROOT)}: {target}"
+        for page in [ROOT / "README.md", *(ROOT / "docs").rglob("*.md")]
+        for target in re.findall(r"\]\((?!https?:|#)([^)#\s]+)", page.read_text())
+        if "images/canvas" not in target and not (page.parent / target).exists()
+    ]
+    assert not broken, "\n".join(broken)

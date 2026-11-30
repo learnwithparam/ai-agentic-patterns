@@ -58,12 +58,12 @@ Add `--case 2` for a garden wedding, or `--case 3` for a school fair.
 ## Prove it
 
 The shop has three client messages. Each letter should hold four correct figures. Code counts the
-figures that match the true order.
+figures that match the true order, out of 12.
 
 | Version | Correct figures |
 | --- | --- |
-| One big prompt | 0<!-- from: docs/runs/prompt-chaining.json#naive.value --> |
-| Three steps | 0<!-- from: docs/runs/prompt-chaining.json#pattern.value --> |
+| One big prompt | 5<!-- from: docs/runs/prompt-chaining.json#naive.value --> |
+| Three steps | 12<!-- from: docs/runs/prompt-chaining.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `missing_figures`. Make it return an empty list. Then
 run the test:
