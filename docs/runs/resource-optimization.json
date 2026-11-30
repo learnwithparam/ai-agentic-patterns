@@ -1,0 +1,30 @@
+{
+  "slug": "resource-optimization",
+  "measure": "cost of each right letter in millionths of a dollar, added over trays",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "41f1bcb298c73e8f",
+  "naive": {
+    "value": 24643,
+    "per_case": [
+      8228,
+      8140,
+      8275
+    ],
+    "calls": 15,
+    "tokens": 59224,
+    "cost_usd": 0.12322
+  },
+  "pattern": {
+    "value": 2326,
+    "per_case": [
+      452,
+      988,
+      886
+    ],
+    "calls": 24,
+    "tokens": 95629,
+    "cost_usd": 0.01163
+  }
+}

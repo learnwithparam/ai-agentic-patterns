@@ -1,0 +1,28 @@
+{
+  "slug": "always-on-teammate",
+  "measure": "things that went wrong",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 2,
+  "input_hash": "04ceaf44fb94668f",
+  "naive": {
+    "value": 4,
+    "per_case": [
+      2,
+      2
+    ],
+    "calls": 14,
+    "tokens": 17381,
+    "cost_usd": 0.00312
+  },
+  "pattern": {
+    "value": 0,
+    "per_case": [
+      0,
+      0
+    ],
+    "calls": 16,
+    "tokens": 23318,
+    "cost_usd": 0.00354
+  }
+}

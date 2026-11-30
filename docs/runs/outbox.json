@@ -1,0 +1,28 @@
+{
+  "slug": "outbox",
+  "measure": "wrong or missing texts",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 2,
+  "input_hash": "fcda1d0af49d44ea",
+  "naive": {
+    "value": 6,
+    "per_case": [
+      3,
+      3
+    ],
+    "calls": 13,
+    "tokens": 6560,
+    "cost_usd": 0.00083
+  },
+  "pattern": {
+    "value": 0,
+    "per_case": [
+      0,
+      0
+    ],
+    "calls": 13,
+    "tokens": 6668,
+    "cost_usd": 0.00098
+  }
+}

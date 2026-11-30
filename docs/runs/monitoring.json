@@ -1,0 +1,30 @@
+{
+  "slug": "monitoring",
+  "measure": "chats judged right",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "5ce1d4eb308279c1",
+  "naive": {
+    "value": 9,
+    "per_case": [
+      4,
+      3,
+      2
+    ],
+    "calls": 20,
+    "tokens": 13932,
+    "cost_usd": 0.00183
+  },
+  "pattern": {
+    "value": 11,
+    "per_case": [
+      4,
+      4,
+      3
+    ],
+    "calls": 20,
+    "tokens": 13979,
+    "cost_usd": 0.00186
+  }
+}

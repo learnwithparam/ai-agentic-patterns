@@ -1,0 +1,30 @@
+{
+  "slug": "exception-handling",
+  "measure": "riders handled right",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "8b08427393feef73",
+  "naive": {
+    "value": 4,
+    "per_case": [
+      2,
+      1,
+      1
+    ],
+    "calls": 10,
+    "tokens": 4079,
+    "cost_usd": 0.00057
+  },
+  "pattern": {
+    "value": 10,
+    "per_case": [
+      4,
+      3,
+      3
+    ],
+    "calls": 10,
+    "tokens": 4073,
+    "cost_usd": 0.00057
+  }
+}

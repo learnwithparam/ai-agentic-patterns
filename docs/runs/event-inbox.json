@@ -1,0 +1,28 @@
+{
+  "slug": "event-inbox",
+  "measure": "wrong or missing messages",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 2,
+  "input_hash": "9b3728ab8ad50839",
+  "naive": {
+    "value": 4,
+    "per_case": [
+      1,
+      3
+    ],
+    "calls": 6,
+    "tokens": 2377,
+    "cost_usd": 0.00027
+  },
+  "pattern": {
+    "value": 0,
+    "per_case": [
+      0,
+      0
+    ],
+    "calls": 7,
+    "tokens": 2904,
+    "cost_usd": 0.00032
+  }
+}

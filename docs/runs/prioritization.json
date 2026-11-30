@@ -1,0 +1,28 @@
+{
+  "slug": "prioritization",
+  "measure": "pairs of jobs in the wrong order",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 2,
+  "input_hash": "6d8ebab33c922cae",
+  "naive": {
+    "value": 31,
+    "per_case": [
+      17,
+      14
+    ],
+    "calls": 2,
+    "tokens": 1438,
+    "cost_usd": 0.00019
+  },
+  "pattern": {
+    "value": 0,
+    "per_case": [
+      0,
+      0
+    ],
+    "calls": 2,
+    "tokens": 3560,
+    "cost_usd": 0.00103
+  }
+}

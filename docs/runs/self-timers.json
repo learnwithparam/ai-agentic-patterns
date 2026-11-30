@@ -1,0 +1,28 @@
+{
+  "slug": "self-timers",
+  "measure": "mistimed reminders",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 2,
+  "input_hash": "43cde83a2108aee4",
+  "naive": {
+    "value": 20,
+    "per_case": [
+      11,
+      9
+    ],
+    "calls": 28,
+    "tokens": 16272,
+    "cost_usd": 0.00177
+  },
+  "pattern": {
+    "value": 0,
+    "per_case": [
+      0,
+      0
+    ],
+    "calls": 8,
+    "tokens": 3054,
+    "cost_usd": 0.00033
+  }
+}
