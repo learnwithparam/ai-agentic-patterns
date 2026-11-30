@@ -16,14 +16,14 @@ question, so it must stay small. It fills up, and exact details fall out.
 
 The notes are split into many small files. Each one is a memory file.
 
-1. Each talk starts with only the memory index: file names and one line each.
-2. A new fact is added to the end of a file. Nothing needs to be read first.
-3. To change a fact, the model reads the file and writes it again.
-4. A gate refuses a bad file name or an oversized note. It also refuses to replace an unread file.
-5. A question gets one tool only: read a file.
+1. After each talk, one call sees the memory index: file names and one line each.
+2. The model sends back new facts, each with a file name.
+3. Code adds each fact to the end of its file. Old lines are never rewritten.
+4. A gate refuses a bad file name or an oversized file. A full file carries on in a new part.
+5. For a question, the model picks files from the index. Then it answers from those files only.
 
-For example, the worktop changes from oak to quartz. The model reads the kitchen file, changes
-that line and saves it. The other files are not touched.
+For example, the worktop changes from oak to quartz. A new line says so. The older line stays,
+and the later line wins.
 
 ### The flow
 
@@ -32,17 +32,17 @@ sequenceDiagram
     participant Owner
     participant Model
     participant Files as Your code and files
-    Owner->>Model: new facts or a question
+    Owner->>Model: new facts
     Files-->>Model: the index only
-    Model->>Files: read one file
-    Files-->>Model: its notes
-    Model->>Files: write the file
+    Model->>Files: lines to add
     alt the write is not allowed
-        Files-->>Model: refused, with the reason
-        Model->>Files: read, tidy or split, then write
+        Files-->>Files: refused and shown on screen
     else it is allowed
-        Files-->>Model: saved
+        Files-->>Files: added to the end
     end
+    Owner->>Model: a question
+    Model->>Files: names of files to open
+    Files-->>Model: those files only
     Model-->>Owner: answer
 ```
 
@@ -50,7 +50,7 @@ sequenceDiagram
 
 - Each topic has its own [memory file](../glossary.md#c-memory-file).
 - The list of files is the [memory index](../glossary.md#c-memory-index).
-- Reading and writing happen through a [gate](../glossary.md#c-gate).
+- Every write goes through a [gate](../glossary.md#c-gate).
 
 ## Run it
 
@@ -59,7 +59,7 @@ uv run lab file-memory naive
 uv run lab file-memory
 ```
 
-Add `--case 2` for a flat instead of a house. The screen shows each refused write.
+Add `--case 2` for a flat instead of a house. The screen shows the index and any refused write.
 
 ## Prove it
 
@@ -70,10 +70,11 @@ A long single note gets up to three requests to shorten it. Then code cuts the r
 
 | Version | Right answers | Tokens used |
 | --- | --- | --- |
-| One rewritten note | 19<!-- from: docs/runs/file-memory.json#naive.value --> | 63299<!-- from: docs/runs/file-memory.json#naive.tokens --> |
-| Files and an index | 30<!-- from: docs/runs/file-memory.json#pattern.value --> | 199913<!-- from: docs/runs/file-memory.json#pattern.tokens --> |
+| One rewritten note | 17<!-- from: docs/runs/file-memory.json#naive.value --> | 66019<!-- from: docs/runs/file-memory.json#naive.tokens --> |
+| Files and an index | 28<!-- from: docs/runs/file-memory.json#pattern.value --> | 31732<!-- from: docs/runs/file-memory.json#pattern.tokens --> |
 
-Memory files cost far more tokens here. You pay that to keep the details.
+The files answer more questions with fewer tokens. A question sends only a few small files. A
+talk is filed in one call, and no old note is rewritten.
 
 Now break it. Open the pattern file and find `refuse_write`. Make it return nothing. Then run the
 test:
@@ -86,15 +87,17 @@ The test fails, because the model can now write outside its folder.
 
 ## Stuck points
 
-- If the model puts all facts in one file, it hits the limit. The reply tells it to split.
 - A vague line in the index means the wrong file is opened. Ask for a clear one.
+- A reply that breaks the line format is skipped. Check the file list on screen.
 
 ## What to watch for
 
-The whole point is that files can hold more than one note. A bigger single note might also do
-well here. That was not measured. It would cost more on every talk as the job grows.
+A bigger single note might also do well here. That was not measured. It would cost more on every
+talk as the job grows.
 
-The gate cannot tell if a rewrite lost a fact. Keep a copy of old files if that matters.
+Old facts are never removed, so files only grow. A long running system needs a tidy step.
+
+Some answers are still missed. The fact may sit in a file the model did not pick.
 
 ## Where to go next
 

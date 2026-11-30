@@ -1,31 +1,31 @@
 {
   "slug": "subagent-isolation",
-  "measure": "tokens the lead agent read",
+  "measure": "tokens used by all agents",
   "better": "lower",
   "model": "anthropic/claude-haiku-5-5",
   "cases": 3,
   "repeats": 1,
-  "input_hash": "4aadfd17ac1c9071",
+  "input_hash": "9b62197182358e28",
   "naive": {
-    "value": 16333,
+    "value": 152280,
     "per_case": [
-      5444,
-      5437,
-      5452
+      51987,
+      48788,
+      51505
     ],
-    "calls": 6,
-    "tokens": 18934,
-    "cost_usd": 0.00293
+    "calls": 27,
+    "tokens": 152280,
+    "cost_usd": 0.01818
   },
   "pattern": {
-    "value": 5583,
+    "value": 81531,
     "per_case": [
-      1859,
-      1862,
-      1862
+      26204,
+      27115,
+      28212
     ],
-    "calls": 18,
-    "tokens": 25767,
-    "cost_usd": 0.00426
+    "calls": 39,
+    "tokens": 81531,
+    "cost_usd": 0.01204
   }
 }
