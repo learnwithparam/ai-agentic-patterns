@@ -5,7 +5,7 @@ from pydantic import BaseModel
 from agentic_patterns import llm, show
 from agentic_patterns.llm import chat, tool, tool_result
 
-MEASURE = "tokens the lead agent read"
+MEASURE = "tokens used by all agents"
 BETTER = "lower"
 GUARD = "short_record"
 BROKEN = "return report.model_dump()"
@@ -20,7 +20,17 @@ RECOMMEND = tool(
 )
 LEAD = (
     "You help a person pick a mover. Check every mover on the list, once each, then recommend "
-    "the one with the lowest full price for this move. Count every charge that applies, and tax."
+    "the one with the lowest full price for this move. Count every charge that applies, and tax. "
+    "Then help with whatever they ask next. Keep each answer short."
+)
+# The person keeps talking after the pick, as people do.
+LATER = (
+    "Write a short booking message to that mover.",
+    "Give me a packing plan for the week before.",
+    "What should I keep with me on the day?",
+    "Write a note to my new neighbours about the van.",
+    "Who should I tell about my new address?",
+    "Sum up your pick and the price for my partner.",
 )
 
 
@@ -43,24 +53,36 @@ def pattern(case: dict) -> dict:
 
 
 def lead(case: dict, reader: dict, answer) -> dict:
-    """The same loop for both. Only what a quote tool returns is different."""
+    """The same talk for both. Only what a quote tool returns is different."""
     task = f"The move: {case['move']}\nMovers: {', '.join(QUOTES)}."
     messages = [{"role": "user", "content": task}]
-    read_tokens = 0
-    for _ in range(10):
-        before = llm.METER.input_tokens
+    waiting = list(LATER)
+    pick: dict = {}
+    start = tokens_so_far()
+    for _ in range(30):
         reply = chat(messages=messages, system=LEAD, tools=[reader, RECOMMEND])
-        read_tokens += llm.METER.input_tokens - before
         messages.append(reply.message)
         for request in reply.tool_calls:
             if request.name == "recommend":
-                right = request.args["mover"] == case["cheapest"]
-                return {**request.args, "right_pick": right, "lead_tokens": read_tokens}
-            result = answer(request.args["mover"])
+                pick, result = request.args, "noted"
+            else:
+                result = answer(request.args["mover"])
             messages.append(tool_result(request, result))
-        if not reply.tool_calls:
+        if reply.tool_calls:
+            continue
+        if not pick:
             messages.append({"role": "user", "content": "Call recommend with your pick."})
-    raise RuntimeError("the agent never made a pick")
+        elif waiting:
+            messages.append({"role": "user", "content": waiting.pop(0)})
+        else:
+            right = pick["mover"] == case["cheapest"]
+            return {**pick, "right_pick": right, "all_tokens": tokens_so_far() - start}
+    raise RuntimeError("the agent never finished the talk")
+
+
+def tokens_so_far() -> int:
+    """Everything read and written, by the main agent and by every helper."""
+    return llm.METER.input_tokens + llm.METER.output_tokens
 
 
 def quote(mover: str) -> str:
@@ -89,8 +111,8 @@ def short_record(report: Report) -> dict:
 
 
 def measure(case: dict, made: dict) -> int:
-    """Input tokens across the lead agent's own calls, as the provider counted them."""
-    return made["lead_tokens"]
+    """Tokens read and written by every agent, as the provider counted them."""
+    return made["all_tokens"]
 
 
 # PART 2: four quotes and three moves

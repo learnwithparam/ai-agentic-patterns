@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path
 
 from agentic_patterns import show
-from agentic_patterns.llm import chat, tool, tool_result
+from agentic_patterns.llm import chat
 
 MEASURE = "questions answered right"
 BETTER = "higher"
@@ -14,19 +14,12 @@ BROKEN = "return None"
 
 LIMIT = 700  # characters in one note. A note is read whole, so it stays small.
 
-FILE = {"type": "string", "description": "a plain name such as garden.md"}
-ABOUT = {"type": "string", "description": "one line saying what the file holds"}
-TEXT = {"type": "string", "description": f"the notes. A file holds under {LIMIT} characters"}
-READ = tool("read_file", "Read one memory file.", filename=FILE)
-
-
-def writer(name: str, description: str) -> dict:
-    return tool(name, description, filename=FILE, about=ABOUT, text=TEXT)
-
-
-TOOLS = [READ,
-    writer("add_notes", "Add facts to the end of a file, or start one. No need to read first."),
-    writer("write_file", "Replace all of a file. Use only to change a fact, after reading it.")]
+FILING = (
+    "You file notes on a home renovation. Reply with one line per fact and nothing else, as: "
+    "file.md | what the file holds | the fact. Use one file per room or topic, such as "
+    "kitchen.md or money.md. Reuse a file from the list when it fits. Keep exact codes, names "
+    "and sizes. When something changed, write the new fact and say what it replaces."
+)
 
 
 def naive(case: dict) -> dict[str, str]:
@@ -56,72 +49,64 @@ def naive(case: dict) -> dict[str, str]:
 
 
 def pattern(case: dict) -> dict[str, str]:
-    """Many small files. Every talk starts fresh, with only the index."""
+    """Many small files. Only the index and the files that matter are ever sent."""
     folder = Path(tempfile.mkdtemp(prefix="memory-"))
     for message in case["sessions"]:
-        session(
-            folder,
-            f"The owner says:\n{message}\n\nSave every decision and fact worth keeping. "
-            "Use one file per room or topic, such as kitchen.md or money.md, not one big file. "
-            "Keep exact codes, names and sizes. If something changed, replace the old fact.",
-            TOOLS,
-        )
+        save(folder, message)
     show.step("the index after the last talk", index(folder))
-    return {q: session(folder, f"{q} {SHORT}", [READ]) for q, _ in case["questions"]}
+    return {question: recall(folder, question) for question, _ in case["questions"]}
 
 
-def session(folder: Path, task: str, tools: list) -> str:
-    """One fresh talk. The model opens and writes files with tools."""
-    system = (
-        "You track a home renovation. You remember nothing between talks. "
-        "Make all the tool calls you can in one turn. "
-        f"Your memory is these files:\n{index(folder) or '(no files yet)'}"
-    )
-    messages = [{"role": "user", "content": task}]
-    read: set[str] = set()
-    for _ in range(12):
-        reply = chat(messages=messages, system=system, tools=tools)
-        if not reply.tool_calls:
-            return reply.text
-        messages.append(reply.message)
-        for request in reply.tool_calls:
-            messages.append(tool_result(request, use(folder, request, read)))
-    raise RuntimeError("the model kept using tools and never finished")
+def save(folder: Path, message: str) -> None:
+    """One call for each talk. The model sees the index and sends back lines to add."""
+    prompt = f"Files so far:\n{index(folder) or '(none)'}\n\nThe owner says:\n{message}"
+    for line in chat(prompt, system=FILING).text.splitlines():
+        fields = [field.strip() for field in line.split("|", 2)]
+        if len(fields) == 3:
+            add(folder, *fields)
 
 
-def use(folder: Path, request, read: set[str]) -> str:
-    name = request.args.get("filename", "")
+def add(folder: Path, name: str, about: str, fact: str) -> None:
+    """Add one line. Old lines are never rewritten, so a write cannot lose them."""
+    if plain_name(name):
+        name = with_room(folder, name, fact)
     path = folder / name
-    if request.name == "read_file":
-        if not plain_name(name) or not path.exists():
-            return "no such file"
-        read.add(name)
-        return path.read_text()
-    about, text = " ".join(request.args["about"].split()), request.args["text"]
-    seen = read
-    if request.name == "add_notes" and plain_name(name) and path.exists():
-        # Adding keeps every old line, so nothing unread can be lost.
-        about, old = path.read_text().split("\n", 1)
-        text, seen = f"{old}\n{text}", read | {name}
-    refused = refuse_write(folder, name, text, seen)
+    old = path.read_text() if plain_name(name) and path.exists() else about
+    text = f"{old}\n{fact}"
+    refused = refuse_write(name, text)
     if refused:
         show.step("write refused", f"{name}: {refused}")
-        return f"Not saved: {refused}"
-    if request.name == "write_file" or not path.exists():
-        read.add(name)  # it wrote all of the file, so it knows what is there
-    path.write_text(f"{about}\n{text}")
-    return "saved"
+        return
+    path.write_text(text)
 
 
-def refuse_write(folder: Path, name: str, text: str, read: set[str]) -> str | None:
-    """The guard: stay in the folder, stay small, and never overwrite unread notes."""
+def with_room(folder: Path, name: str, fact: str) -> str:
+    """When a file is full, the topic carries on in a new part."""
+    stem, part = name.removesuffix(".md"), 2
+    while (folder / name).exists() and len((folder / name).read_text()) + len(fact) >= LIMIT:
+        name, part = f"{stem}-part{part}.md", part + 1
+    return name
+
+
+def refuse_write(name: str, text: str) -> str | None:
+    """The guard: stay in the folder and keep each file small."""
     if not plain_name(name):
-        return "use a plain name such as garden.md"
+        return "not a plain name such as garden.md"
     if len(text) > LIMIT:
-        return f"over {LIMIT} characters. Tidy it, or move one topic to its own file."
-    if (folder / name).exists() and name not in read:
-        return "this file exists. Read it first, so you keep what it holds."
+        return f"over {LIMIT} characters"
     return None
+
+
+def recall(folder: Path, question: str) -> str:
+    """Two small calls: pick files from the index, then answer from those files only."""
+    wanted = chat(
+        f"Files:\n{index(folder)}\n\nQuestion: {question}\n\nName up to three files that "
+        "may hold the answer. Reply with the file names only."
+    ).text
+    names = [name for name in re.findall(r"[a-z0-9_-]+\.md", wanted) if (folder / name).exists()]
+    notes = "\n\n".join((folder / name).read_text() for name in names[:3])
+    prompt = f"Notes (a later line replaces an earlier one):\n{notes}\n\n{question} {SHORT}"
+    return chat(prompt).text
 
 
 def measure(case: dict, answers: dict[str, str]) -> int:
