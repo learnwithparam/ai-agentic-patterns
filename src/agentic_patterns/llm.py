@@ -3,13 +3,16 @@
 import json
 import os
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 import litellm
-from dotenv import find_dotenv, load_dotenv
+from dotenv import load_dotenv
 from pydantic import BaseModel
 
-load_dotenv(find_dotenv(usecwd=True))
+# Only this folder's settings. A search up the tree could pick up another project's model.
+SETTINGS = Path(__file__).resolve().parents[2] / ".env"
+load_dotenv(SETTINGS)
 
 HAIKU = "anthropic/claude-haiku-5-5"
 FAST = os.getenv("LITELLM_MODEL") or HAIKU
@@ -93,7 +96,13 @@ def chat(
     if schema:
         request["response_format"] = schema
     _require_key(model)
-    response = litellm.completion(num_retries=2, timeout=90, **request)
+    try:
+        response = litellm.completion(num_retries=2, timeout=90, **request)
+    except (litellm.NotFoundError, litellm.AuthenticationError) as error:
+        raise SetupError(
+            f"The provider refused the model '{model}' or your key. "
+            "Check LITELLM_MODEL and the key in your settings file."
+        ) from error
     return _read(response, model, schema)
 
 
