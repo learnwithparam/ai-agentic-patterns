@@ -1,0 +1,30 @@
+{
+  "slug": "mental-loop",
+  "measure": "dollars lost to waste and missed sales",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "9edcd14234d9700c",
+  "naive": {
+    "value": 455.9,
+    "per_case": [
+      202.5,
+      159.5,
+      93.9
+    ],
+    "calls": 3,
+    "tokens": 1266,
+    "cost_usd": 0.00016
+  },
+  "pattern": {
+    "value": 364.4,
+    "per_case": [
+      111.0,
+      159.5,
+      93.9
+    ],
+    "calls": 12,
+    "tokens": 6639,
+    "cost_usd": 0.00082
+  }
+}

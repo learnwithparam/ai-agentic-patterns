@@ -1,0 +1,30 @@
+{
+  "slug": "tree-of-thoughts",
+  "measure": "broken seating rules",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "8b7cae56c8205857",
+  "naive": {
+    "value": 16,
+    "per_case": [
+      5,
+      11,
+      0
+    ],
+    "calls": 3,
+    "tokens": 2533,
+    "cost_usd": 0.00037
+  },
+  "pattern": {
+    "value": 5,
+    "per_case": [
+      3,
+      2,
+      0
+    ],
+    "calls": 18,
+    "tokens": 17125,
+    "cost_usd": 0.00266
+  }
+}

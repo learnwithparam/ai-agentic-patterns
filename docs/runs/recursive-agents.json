@@ -1,0 +1,30 @@
+{
+  "slug": "recursive-agents",
+  "measure": "part totals that are right",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "4a5fbffe99a68d47",
+  "naive": {
+    "value": 29,
+    "per_case": [
+      9,
+      10,
+      10
+    ],
+    "calls": 3,
+    "tokens": 6486,
+    "cost_usd": 0.00267
+  },
+  "pattern": {
+    "value": 30,
+    "per_case": [
+      10,
+      10,
+      10
+    ],
+    "calls": 54,
+    "tokens": 28282,
+    "cost_usd": 0.00402
+  }
+}

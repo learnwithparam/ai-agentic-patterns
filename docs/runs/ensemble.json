@@ -1,0 +1,30 @@
+{
+  "slug": "ensemble",
+  "measure": "wrong grades sent to the renter",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "983a89ba0e20bd27",
+  "naive": {
+    "value": 4,
+    "per_case": [
+      2,
+      2,
+      0
+    ],
+    "calls": 12,
+    "tokens": 6240,
+    "cost_usd": 0.00067
+  },
+  "pattern": {
+    "value": 2,
+    "per_case": [
+      1,
+      1,
+      0
+    ],
+    "calls": 36,
+    "tokens": 19488,
+    "cost_usd": 0.00209
+  }
+}

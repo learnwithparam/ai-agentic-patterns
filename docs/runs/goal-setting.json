@@ -1,0 +1,30 @@
+{
+  "slug": "goal-setting",
+  "measure": "goals met",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "8000e4e5bf54be5d",
+  "naive": {
+    "value": 12,
+    "per_case": [
+      3,
+      4,
+      5
+    ],
+    "calls": 3,
+    "tokens": 2784,
+    "cost_usd": 0.00055
+  },
+  "pattern": {
+    "value": 15,
+    "per_case": [
+      5,
+      5,
+      5
+    ],
+    "calls": 12,
+    "tokens": 14979,
+    "cost_usd": 0.00275
+  }
+}
