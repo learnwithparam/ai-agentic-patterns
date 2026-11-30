@@ -1,0 +1,31 @@
+{
+  "slug": "computer-use",
+  "measure": "changes made correctly",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "repeats": 1,
+  "input_hash": "5244123963cfa6fb",
+  "naive": {
+    "value": 1,
+    "per_case": [
+      1,
+      0,
+      0
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "cost_usd": 0.0
+  },
+  "pattern": {
+    "value": 1,
+    "per_case": [
+      0,
+      1,
+      0
+    ],
+    "calls": 29,
+    "tokens": 35098,
+    "cost_usd": 0.00479
+  }
+}

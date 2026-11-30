@@ -179,8 +179,10 @@ class Book:
             write(30, 100, f"Booking {self.open}: {self.bookings[self.open][0]}")
             write(30, 200, "Day")
         for button in self.buttons():
-            pen.rectangle(button.box, outline="black", width=2)
-            write(button.box[0] + 10, (button.box[1] + button.box[3]) // 2, button.label)
+            ready = self.typing and button.action == "box"  # show where typing will go
+            pen.rectangle(button.box, outline="blue" if ready else "black", width=5 if ready else 2)
+            label = button.label + (" |" if ready else "")
+            write(button.box[0] + 10, (button.box[1] + button.box[3]) // 2, label)
         stream = io.BytesIO()
         image.save(stream, "PNG")
         return stream.getvalue()

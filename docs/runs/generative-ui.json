@@ -1,0 +1,43 @@
+{
+  "slug": "generative-ui",
+  "measure": "screen checks passed",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "repeats": 3,
+  "input_hash": "e031431c2dbf7924",
+  "naive": {
+    "value": 34,
+    "per_case": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      2
+    ],
+    "calls": 9,
+    "tokens": 7243,
+    "cost_usd": 0.00191
+  },
+  "pattern": {
+    "value": 35,
+    "per_case": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "calls": 9,
+    "tokens": 9400,
+    "cost_usd": 0.00166
+  }
+}

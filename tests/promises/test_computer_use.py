@@ -29,3 +29,11 @@ def test_the_asked_change_can_be_made_by_clicking():
 
 def test_the_macro_works_on_a_usual_day_and_not_when_the_screen_moves():
     assert [barber.measure(case, barber.naive(case)) for case in barber.CASES] == [1, 0, 0]
+
+
+def test_the_screen_shows_that_the_box_is_ready_for_typing():
+    book = barber.Book(CASE)
+    book.click(barber.OPEN_X, barber.ROW_TOP)
+    before = book.picture()
+    book.click(*barber.DAY_BOX)
+    assert book.picture() != before
