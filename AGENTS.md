@@ -1,29 +1,37 @@
-# AI Agentic Patterns
+# Agentic Patterns
 
-One agentic pattern per file, for bootcamp students. Provider-agnostic through litellm: the provider is an environment variable, so no example hardcodes one.
+One agentic pattern per file. This is teaching material: a learner clones it, runs `uv sync`, and
+every pattern runs. Never break that first run.
 
-**This is teaching material, not a product.** The bar is that a learner can clone it and run it.
-Optimise for a working first command and a clear error when something is missing, not for architecture.
-
-## Running it
+## Commands
 
 ```bash
-make help
-make setup
-make install
-make run
-make test
+uv sync                 # private environment in .venv
+uv run lab              # list every pattern
+uv run lab <slug> naive # the version that goes wrong
+uv run lab <slug>       # the pattern
+uv run check            # the one gate, offline, also in CI
+uv run check <slug>     # the gate for the patterns you are writing
+uv run verify <slug>    # paid: writes docs/runs/<slug>.json
+uv run python scripts/readme.py   # rebuild the README from the roadmap
 ```
 
-All targets: `help`, `setup`, `install`, `verify`, `clean`, `test`, `run`.
+## Adding or changing a pattern
+
+`prompt-chaining` is the example to copy. A pattern is four files plus one roadmap row:
+
+- `src/agentic_patterns/roadmap.py`: slug, title and a job no other pattern uses.
+- `src/agentic_patterns/patterns/p<number>_<slug>.py`: `naive`, `pattern`, `measure`, `CASES`,
+  `MEASURE`, `BETTER`, `GUARD`, `BROKEN`. Data goes after `# PART 2`.
+- `tests/promises/test_<slug>.py`: plain functions with no arguments, using `fake_model`. They must
+  fail when the guard is broken.
+- `docs/patterns/<slug>.md`: copy the headings. New words go in `docs/glossary.md`.
 
 ## Rules
 
-- **Never break the first-run path.** A learner hitting an error in step one abandons the workshop.
-  If you change setup, run it from a clean clone before calling it done.
-- **Explanations belong in the README and in notebook prose**, not in long code comments. The code is
-  the lesson; it should read as the clearest version of the idea.
-- **No em dashes** in prose, per the house rules in
-  `/Users/param/.claude/skills/lwp-shared/house-rules.md`.
-- **Pin what you can.** A workshop that worked last term and breaks this term because an upstream
-  package moved is the most common failure here.
+- `llm.py` is the only file that calls a model or names one. Do not send sampling settings.
+- Code computes the measure. A model never grades its own work.
+- The naive version must be a fair first try, not a weak one.
+- Numbers on a page come from a saved run and carry a from-comment.
+- Drawings are written by the `lwp-canvas` repo. Never edit the SVG files here.
+- No em dashes. Pages are plain English, and the gate enforces it.
