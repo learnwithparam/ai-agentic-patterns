@@ -1,0 +1,28 @@
+{
+  "slug": "multi-agent",
+  "measure": "leaflet checks passed",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 2,
+  "input_hash": "644f98a1a43aff53",
+  "naive": {
+    "value": 7,
+    "per_case": [
+      1,
+      6
+    ],
+    "calls": 2,
+    "tokens": 1600,
+    "cost_usd": 0.00053
+  },
+  "pattern": {
+    "value": 10,
+    "per_case": [
+      4,
+      6
+    ],
+    "calls": 25,
+    "tokens": 7468,
+    "cost_usd": 0.00146
+  }
+}

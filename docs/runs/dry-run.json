@@ -1,0 +1,28 @@
+{
+  "slug": "dry-run",
+  "measure": "members wrongly removed",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 2,
+  "input_hash": "9c1a141ee1d9ea12",
+  "naive": {
+    "value": 1,
+    "per_case": [
+      0,
+      1
+    ],
+    "calls": 2,
+    "tokens": 1753,
+    "cost_usd": 0.00019
+  },
+  "pattern": {
+    "value": 0,
+    "per_case": [
+      0,
+      0
+    ],
+    "calls": 2,
+    "tokens": 1750,
+    "cost_usd": 0.00019
+  }
+}

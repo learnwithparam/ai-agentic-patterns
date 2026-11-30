@@ -1,0 +1,30 @@
+{
+  "slug": "cellular-automata",
+  "measure": "shortest legal routes",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "d3ee6ce2cd92bf29",
+  "naive": {
+    "value": 0,
+    "per_case": [
+      0,
+      0,
+      0
+    ],
+    "calls": 6,
+    "tokens": 2122,
+    "cost_usd": 0.00027
+  },
+  "pattern": {
+    "value": 3,
+    "per_case": [
+      1,
+      1,
+      1
+    ],
+    "calls": 3,
+    "tokens": 894,
+    "cost_usd": 0.0001
+  }
+}

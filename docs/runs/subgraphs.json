@@ -1,0 +1,28 @@
+{
+  "slug": "subgraphs",
+  "measure": "correct loan figures and decisions",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 2,
+  "input_hash": "e39fd4dd0a5b2aa1",
+  "naive": {
+    "value": 1,
+    "per_case": [
+      0,
+      1
+    ],
+    "calls": 2,
+    "tokens": 1426,
+    "cost_usd": 0.0002
+  },
+  "pattern": {
+    "value": 7,
+    "per_case": [
+      4,
+      3
+    ],
+    "calls": 4,
+    "tokens": 2855,
+    "cost_usd": 0.00042
+  }
+}
