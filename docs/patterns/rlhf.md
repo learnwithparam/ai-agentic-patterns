@@ -10,7 +10,7 @@ The first try writes each message once. Some are too long or miss a rule.
 ## How it works
 
 <!-- canvas -->
-![Improve optician reminders from code scores.](../images/canvas/rlhf.svg)
+![Train a reward model from picked pairs.](../images/canvas/rlhf.svg)
 <!-- /canvas -->
 
 This is the shape of reward training, kept very small. Claude is not trained. Its weights
@@ -68,8 +68,10 @@ checks passed by the messages sent. The most possible is 126.
 
 | Version | Reminder checks passed |
 | --- | --- |
-| Write once | 118<!-- from: docs/runs/rlhf.json#naive.value --> |
-| Train, then write | 120<!-- from: docs/runs/rlhf.json#pattern.value --> |
+| Write once | 115<!-- from: docs/runs/rlhf.json#naive.value --> |
+| Train, then write | 117<!-- from: docs/runs/rlhf.json#pattern.value --> |
+
+The gap is small. It is two checks out of 126. Do not read much into it.
 
 Now break it. Open the pattern file and find `usable`. Make it always say yes. Then run the test:
 

@@ -68,8 +68,8 @@ got one set wrong, so its total holds one penalty.
 
 | Version | Tokens plus penalties |
 | --- | --- |
-| One call per step | 49910<!-- from: docs/runs/code-mode.json#naive.value --> |
-| One program | 1761<!-- from: docs/runs/code-mode.json#pattern.value --> |
+| One call per step | 49256<!-- from: docs/runs/code-mode.json#naive.value --> |
+| One program | 1766<!-- from: docs/runs/code-mode.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `allowed_sends`. Make it return every send it was given. Then run the test:
 
@@ -93,4 +93,4 @@ This rule is short enough for code alone. Use code mode when the steps need the 
 
 ## Where to go next
 
-Go to [Split work between agents](multi-agent.md). It shares a job between roles.
+Go to [Use a computer by its screen](computer-use.md). It works a program with no tools of its own.

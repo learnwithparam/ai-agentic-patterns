@@ -293,4 +293,4 @@ Each word is defined once, here. For example, every page that says gate means th
 **Generated screen.** A screen whose parts the model chooses for each request.
 
 <a id="c-typed-block"></a>
-**Typed block.** One part of a screen from a fixed list of kinds, which code knows how to draw.
+**Typed block.** A screen part of a known kind. Code knows how to draw it.

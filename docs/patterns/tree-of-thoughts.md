@@ -62,8 +62,8 @@ There are three weddings. Code counts broken rules, missing guests and double se
 
 | Version | Broken rules |
 | --- | --- |
-| Whole plan at once | 16<!-- from: docs/runs/tree-of-thoughts.json#naive.value --> |
-| Search table by table | 6<!-- from: docs/runs/tree-of-thoughts.json#pattern.value --> |
+| Whole plan at once | 21<!-- from: docs/runs/tree-of-thoughts.json#naive.value --> |
+| Search table by table | 3<!-- from: docs/runs/tree-of-thoughts.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `score`. Make it return `0`. Then
 run the test:

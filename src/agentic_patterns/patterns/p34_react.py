@@ -7,6 +7,7 @@ MEASURE = "deliveries traced to the right place"
 BETTER = "higher"
 GUARD = "observe"
 BROKEN = "return records.get(record_id, 'no such record')"
+NO_WIN = "both versions traced every parcel, so the page says it did not win"
 STEPS = 10
 
 

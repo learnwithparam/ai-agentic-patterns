@@ -5,8 +5,8 @@
 A pharmacy parcel never reached the patient. Records point to other records, such as a
 driver log or a swap note.
 
-The first try asks for the records it wants in one round. Then it must answer. The trail is longer
-than one round, so it cannot get to the end.
+The first try has the same tool and the same step limit. It looks things up without saying why.
+It gets no nudge when it repeats itself. We wanted to see if reasons help.
 
 ## How it works
 
@@ -61,8 +61,10 @@ There are three lost parcels. Code checks that the answer names the true place.
 
 | Version | Parcels traced |
 | --- | --- |
-| One round of lookups | 0<!-- from: docs/runs/react.json#naive.value --> |
-| Look, read, repeat | 3<!-- from: docs/runs/react.json#pattern.value --> |
+| Act only | 3<!-- from: docs/runs/react.json#naive.value --> |
+| Reason, then act | 3<!-- from: docs/runs/react.json#pattern.value --> |
+
+The pattern did not win. Both versions traced every parcel.
 
 Now break it. Open the pattern file and find `observe`. Make it return the record every time. Then
 run the test:
@@ -80,8 +82,8 @@ The test fails, because the same record can be read again with no nudge.
 
 ## What to watch for
 
-The first try here gets only one round. That is a hard limit, so read the score with that
-in mind. The point is that some trails need many rounds.
+These trails are clear, with each record naming the next. A messy trail may treat the two
+versions differently. That was not measured.
 
 Every turn sends the history again, so long trails cost more.
 

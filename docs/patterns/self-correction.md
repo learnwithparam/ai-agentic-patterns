@@ -60,8 +60,8 @@ There are two lists with ten lines each. Code compares every row with the true v
 
 | Version | Correct rows |
 | --- | --- |
-| Clean once | 13<!-- from: docs/runs/self-correction.json#naive.value --> |
-| Check and redo | 17<!-- from: docs/runs/self-correction.json#pattern.value --> |
+| Clean once | 12<!-- from: docs/runs/self-correction.json#naive.value --> |
+| Check and redo | 15<!-- from: docs/runs/self-correction.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `row_error`. Make it return an empty text. Then
 run the test:

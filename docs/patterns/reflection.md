@@ -62,8 +62,8 @@ There are three jobs with ten rules each. Code checks the final ad, out of 30.
 
 | Version | Rules followed |
 | --- | --- |
-| Ask once | 25<!-- from: docs/runs/reflection.json#naive.value --> |
-| Draft and review | 30<!-- from: docs/runs/reflection.json#pattern.value --> |
+| Ask once | 23<!-- from: docs/runs/reflection.json#naive.value --> |
+| Draft and review | 29<!-- from: docs/runs/reflection.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `to_fix`. Make it return an empty list. Then
 run the test:

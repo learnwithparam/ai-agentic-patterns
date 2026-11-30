@@ -10,6 +10,7 @@ MEASURE = "group prices that are right"
 BETTER = "higher"
 GUARD = "read_total"
 BROKEN = "return 0.0"
+NO_WIN = "both versions priced every group, so the page says it did not win"
 
 
 STEPS_FIRST = (

@@ -75,7 +75,7 @@ Read both columns. The main agent stays small. The total goes up. Each helper re
 and pays for its own instructions.
 
 For a job with one question, that extra cost does not come back. It can come back when the main
-agent has many steps left, since every step sends its history again.
+agent has many steps left. Every step sends its history again.
 
 Now break it. Open the pattern file and find `short_record`. Make it return the whole report. Then
 run the test:

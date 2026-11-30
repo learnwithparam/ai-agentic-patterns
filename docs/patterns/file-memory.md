@@ -70,8 +70,8 @@ A long single note gets up to three requests to shorten it. Then code cuts the r
 
 | Version | Right answers | Tokens used |
 | --- | --- | --- |
-| One rewritten note | 18<!-- from: docs/runs/file-memory.json#naive.value --> | 71958<!-- from: docs/runs/file-memory.json#naive.tokens --> |
-| Files and an index | 30<!-- from: docs/runs/file-memory.json#pattern.value --> | 215001<!-- from: docs/runs/file-memory.json#pattern.tokens --> |
+| One rewritten note | 19<!-- from: docs/runs/file-memory.json#naive.value --> | 63299<!-- from: docs/runs/file-memory.json#naive.tokens --> |
+| Files and an index | 30<!-- from: docs/runs/file-memory.json#pattern.value --> | 199913<!-- from: docs/runs/file-memory.json#pattern.tokens --> |
 
 Memory files cost far more tokens here. You pay that to keep the details.
 

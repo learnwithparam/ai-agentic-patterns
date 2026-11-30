@@ -65,7 +65,7 @@ zero. The most possible is 3.
 
 | Version | Correct quotes |
 | --- | --- |
-| Take the first reply | 0<!-- from: docs/runs/a2a-protocol.json#naive.value --> |
+| Take the first reply | 1<!-- from: docs/runs/a2a-protocol.json#naive.value --> |
 | Follow the task | 3<!-- from: docs/runs/a2a-protocol.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `finished`. Make it always say the task is over. Then run the test:
