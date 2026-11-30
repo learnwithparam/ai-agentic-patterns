@@ -1,0 +1,30 @@
+{
+  "slug": "state-machines",
+  "measure": "messages that left the car in the right state",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "9ebb872aa4f9e385",
+  "naive": {
+    "value": 17,
+    "per_case": [
+      0,
+      8,
+      9
+    ],
+    "calls": 27,
+    "tokens": 16989,
+    "cost_usd": 0.00185
+  },
+  "pattern": {
+    "value": 27,
+    "per_case": [
+      10,
+      8,
+      9
+    ],
+    "calls": 27,
+    "tokens": 10776,
+    "cost_usd": 0.00121
+  }
+}

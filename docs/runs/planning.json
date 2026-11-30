@@ -1,0 +1,30 @@
+{
+  "slug": "planning",
+  "measure": "broken rules in the week plan",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "e9781b81e6448d4d",
+  "naive": {
+    "value": 7,
+    "per_case": [
+      4,
+      2,
+      1
+    ],
+    "calls": 3,
+    "tokens": 2982,
+    "cost_usd": 0.00058
+  },
+  "pattern": {
+    "value": 0,
+    "per_case": [
+      0,
+      0,
+      0
+    ],
+    "calls": 3,
+    "tokens": 4011,
+    "cost_usd": 0.00091
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "react",
+  "measure": "deliveries traced to the right place",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "48972e711adb3c69",
+  "naive": {
+    "value": 0,
+    "per_case": [
+      0,
+      0,
+      0
+    ],
+    "calls": 6,
+    "tokens": 3720,
+    "cost_usd": 0.0006
+  },
+  "pattern": {
+    "value": 3,
+    "per_case": [
+      1,
+      1,
+      1
+    ],
+    "calls": 19,
+    "tokens": 18347,
+    "cost_usd": 0.0027
+  }
+}

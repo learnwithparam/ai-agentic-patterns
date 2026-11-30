@@ -1,0 +1,30 @@
+{
+  "slug": "pev",
+  "measure": "parts of the move that really happened",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "c5af329d1763355b",
+  "naive": {
+    "value": 14,
+    "per_case": [
+      5,
+      5,
+      4
+    ],
+    "calls": 3,
+    "tokens": 1691,
+    "cost_usd": 0.00027
+  },
+  "pattern": {
+    "value": 19,
+    "per_case": [
+      6,
+      7,
+      6
+    ],
+    "calls": 3,
+    "tokens": 1691,
+    "cost_usd": 0.00027
+  }
+}

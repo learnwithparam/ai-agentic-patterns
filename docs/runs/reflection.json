@@ -1,0 +1,30 @@
+{
+  "slug": "reflection",
+  "measure": "house rules followed",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "985f13228e21d1f1",
+  "naive": {
+    "value": 24,
+    "per_case": [
+      7,
+      9,
+      8
+    ],
+    "calls": 3,
+    "tokens": 1502,
+    "cost_usd": 0.00042
+  },
+  "pattern": {
+    "value": 29,
+    "per_case": [
+      10,
+      9,
+      10
+    ],
+    "calls": 11,
+    "tokens": 14156,
+    "cost_usd": 0.00408
+  }
+}

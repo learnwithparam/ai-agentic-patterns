@@ -1,0 +1,30 @@
+{
+  "slug": "routing",
+  "measure": "tokens the model had to read",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "f67573a37da9b3d0",
+  "naive": {
+    "value": 4085,
+    "per_case": [
+      1354,
+      1368,
+      1363
+    ],
+    "calls": 3,
+    "tokens": 4848,
+    "cost_usd": 0.00079
+  },
+  "pattern": {
+    "value": 1953,
+    "per_case": [
+      629,
+      669,
+      655
+    ],
+    "calls": 6,
+    "tokens": 2610,
+    "cost_usd": 0.00052
+  }
+}

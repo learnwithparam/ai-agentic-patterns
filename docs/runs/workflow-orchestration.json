@@ -1,0 +1,30 @@
+{
+  "slug": "workflow-orchestration",
+  "measure": "actions done twice or missing",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "9ae920f158d81f3b",
+  "naive": {
+    "value": 19,
+    "per_case": [
+      3,
+      9,
+      7
+    ],
+    "calls": 5,
+    "tokens": 611,
+    "cost_usd": 0.00022
+  },
+  "pattern": {
+    "value": 0,
+    "per_case": [
+      0,
+      0,
+      0
+    ],
+    "calls": 5,
+    "tokens": 586,
+    "cost_usd": 0.00021
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "chain-of-thought",
+  "measure": "group prices that are right",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "772928b70c057cc4",
+  "naive": {
+    "value": 0,
+    "per_case": [
+      0,
+      0,
+      0
+    ],
+    "calls": 6,
+    "tokens": 3288,
+    "cost_usd": 0.00035
+  },
+  "pattern": {
+    "value": 6,
+    "per_case": [
+      2,
+      2,
+      2
+    ],
+    "calls": 6,
+    "tokens": 7457,
+    "cost_usd": 0.00283
+  }
+}

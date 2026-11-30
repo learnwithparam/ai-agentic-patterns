@@ -1,0 +1,30 @@
+{
+  "slug": "tool-calling",
+  "measure": "questions answered correctly",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "e8b35705fe1b41f2",
+  "naive": {
+    "value": 4,
+    "per_case": [
+      2,
+      1,
+      1
+    ],
+    "calls": 6,
+    "tokens": 28226,
+    "cost_usd": 0.00337
+  },
+  "pattern": {
+    "value": 6,
+    "per_case": [
+      2,
+      2,
+      2
+    ],
+    "calls": 12,
+    "tokens": 8782,
+    "cost_usd": 0.0012
+  }
+}

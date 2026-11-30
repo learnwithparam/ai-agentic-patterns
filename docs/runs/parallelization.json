@@ -1,0 +1,30 @@
+{
+  "slug": "parallelization",
+  "measure": "seconds spent waiting",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "162e81a8848b3141",
+  "naive": {
+    "value": 21.4,
+    "per_case": [
+      7.6,
+      6.9,
+      6.9
+    ],
+    "calls": 18,
+    "tokens": 3486,
+    "cost_usd": 0.00136
+  },
+  "pattern": {
+    "value": 6.4,
+    "per_case": [
+      2.4,
+      2.0,
+      2.0
+    ],
+    "calls": 18,
+    "tokens": 3540,
+    "cost_usd": 0.00138
+  }
+}

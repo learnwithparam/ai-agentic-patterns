@@ -1,0 +1,30 @@
+{
+  "slug": "exploration-discovery",
+  "measure": "true causes found",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "7e9a2e41aabaa439",
+  "naive": {
+    "value": 6,
+    "per_case": [
+      3,
+      3,
+      0
+    ],
+    "calls": 3,
+    "tokens": 16366,
+    "cost_usd": 0.00336
+  },
+  "pattern": {
+    "value": 9,
+    "per_case": [
+      3,
+      3,
+      3
+    ],
+    "calls": 9,
+    "tokens": 12090,
+    "cost_usd": 0.00184
+  }
+}
