@@ -1,0 +1,30 @@
+{
+  "slug": "long-running-harness",
+  "measure": "photos paid for twice",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "be930c8f82c9d8fb",
+  "naive": {
+    "value": 24,
+    "per_case": [
+      9,
+      8,
+      7
+    ],
+    "calls": 55,
+    "tokens": 23254,
+    "cost_usd": 0.00294
+  },
+  "pattern": {
+    "value": 4,
+    "per_case": [
+      1,
+      2,
+      1
+    ],
+    "calls": 35,
+    "tokens": 14785,
+    "cost_usd": 0.00188
+  }
+}

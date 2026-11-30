@@ -1,0 +1,30 @@
+{
+  "slug": "context-compaction",
+  "measure": "correct ticket fields",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "e1e4e9240de82973",
+  "naive": {
+    "value": 6,
+    "per_case": [
+      2,
+      2,
+      2
+    ],
+    "calls": 3,
+    "tokens": 3490,
+    "cost_usd": 0.00042
+  },
+  "pattern": {
+    "value": 18,
+    "per_case": [
+      6,
+      6,
+      6
+    ],
+    "calls": 9,
+    "tokens": 7857,
+    "cost_usd": 0.00142
+  }
+}
