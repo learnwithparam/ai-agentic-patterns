@@ -1,30 +1,40 @@
 {
   "slug": "meta-controller",
-  "measure": "broken listings published",
-  "better": "lower",
+  "measure": "listings published with every rule met",
+  "better": "higher",
   "model": "anthropic/claude-haiku-5-5",
-  "cases": 3,
-  "input_hash": "4f798b1929ff0e55",
+  "cases": 8,
+  "input_hash": "71478556bf4fc435",
   "naive": {
-    "value": 1,
+    "value": 6,
     "per_case": [
       1,
+      1,
+      1,
       0,
-      0
+      1,
+      1,
+      0,
+      1
     ],
-    "calls": 12,
-    "tokens": 5781,
-    "cost_usd": 0.00156
+    "calls": 32,
+    "tokens": 14535,
+    "cost_usd": 0.00393
   },
   "pattern": {
-    "value": 0,
+    "value": 8,
     "per_case": [
-      0,
-      0,
-      0
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
     ],
-    "calls": 7,
-    "tokens": 3526,
-    "cost_usd": 0.00099
+    "calls": 27,
+    "tokens": 10729,
+    "cost_usd": 0.00285
   }
 }

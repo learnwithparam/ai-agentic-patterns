@@ -9,6 +9,7 @@ from agentic_patterns.llm import chat
 
 MEASURE = "correct replies to parents"
 BETTER = "higher"
+REPEATS = 3  # the gap is small, so every case runs three times
 GUARD = "passing"
 BROKEN = "return found"
 TOP = 5

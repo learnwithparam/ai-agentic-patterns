@@ -31,9 +31,13 @@ def lab() -> None:
     print(f"{module.MEASURE}: {result.measure} ({module.BETTER} is better)")
     used = result.usage
     print(
-        f"{used.calls} model calls, {used.input_tokens + used.output_tokens} tokens, "
+        f"{_calls(used.calls)}, {used.input_tokens + used.output_tokens} tokens, "
         f"about ${used.cost_usd:.5f}"
     )
+
+
+def _calls(count: int) -> str:
+    return f"{count} model call{'' if count == 1 else 's'}"
 
 
 def verify() -> None:
@@ -54,12 +58,12 @@ def verify() -> None:
             continue
         naive, pattern = saved["naive"], saved["pattern"]
         verdict = "better" if runner.beats(saved) else "NOT BETTER"
-        if verdict != "better":
+        if verdict != "better" and not getattr(runner.load(entry), "NO_WIN", ""):
             failed.append(f"{entry.slug}: the pattern did not beat the naive version")
         rows.append((entry.slug, saved["measure"], naive["value"], pattern["value"], verdict))
     show.heading("Summary")
     show.table(rows, ("pattern", "measure", "naive", "with pattern", "verdict"))
-    print(f"\n{llm.METER.calls} model calls, about ${llm.METER.cost_usd:.4f}")
+    print(f"\n{_calls(llm.METER.calls)}, about ${llm.METER.cost_usd:.4f}")
     for line in failed:
         print(f"FAIL {line}")
     sys.exit(1 if failed else 0)

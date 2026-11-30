@@ -7,6 +7,7 @@ from agentic_patterns.llm import chat
 
 MEASURE = "reminder checks passed"
 BETTER = "higher"
+REPEATS = 3  # the gap is small, so every case runs three times
 GUARD = "keep_best"
 BROKEN = "return new"
 LONGEST = 160

@@ -8,6 +8,7 @@ from agentic_patterns.llm import chat, tool, tool_result
 
 MEASURE = "true causes found"
 BETTER = "higher"
+REPEATS = 3  # the gap is small, so every case runs three times
 GUARD = "explained_share"
 BROKEN = "return 1.0"
 ENOUGH = 0.7

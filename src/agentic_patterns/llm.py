@@ -106,7 +106,7 @@ def chat(
     return _read(response, model, schema)
 
 
-def tool(name: str, description: str, **parameters: dict) -> dict:
+def tool(name: str, description: str, /, **parameters: dict) -> dict:
     """Describe one tool. Every parameter is required."""
     return {
         "type": "function",
@@ -151,7 +151,9 @@ def _count(usage: Any, model: str) -> int:
     details = getattr(usage, "prompt_tokens_details", None)
     cached = getattr(details, "cached_tokens", 0) or 0
     input_price, output_price = PRICES.get(model, (0.0, 0.0))
-    paid_input = usage.prompt_tokens - cached + cached * 0.1
+    written = getattr(usage, "cache_creation_input_tokens", 0) or 0
+    # A cache read costs a tenth of normal input. A cache write costs a quarter more.
+    paid_input = usage.prompt_tokens - cached + cached * 0.1 + written * 0.25
     METER.calls += 1
     METER.input_tokens += usage.prompt_tokens
     METER.output_tokens += usage.completion_tokens

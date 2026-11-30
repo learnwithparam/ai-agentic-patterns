@@ -8,6 +8,7 @@ from agentic_patterns.llm import chat
 
 MEASURE = "members wrongly removed"
 BETTER = "lower"
+REPEATS = 3  # the gap is small, so every case runs three times
 GUARD = "preview"
 BROKEN = "return list(plan), []"
 

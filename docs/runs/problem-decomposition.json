@@ -1,0 +1,28 @@
+{
+  "slug": "problem-decomposition",
+  "measure": "cost lines that are right",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 2,
+  "input_hash": "915471eab7762dd5",
+  "naive": {
+    "value": 46,
+    "per_case": [
+      23,
+      23
+    ],
+    "calls": 2,
+    "tokens": 8018,
+    "cost_usd": 0.00322
+  },
+  "pattern": {
+    "value": 43,
+    "per_case": [
+      22,
+      21
+    ],
+    "calls": 48,
+    "tokens": 28729,
+    "cost_usd": 0.00892
+  }
+}

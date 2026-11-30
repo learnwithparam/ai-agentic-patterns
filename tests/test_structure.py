@@ -52,7 +52,12 @@ def test_every_pattern_has_the_same_surface():
 def test_saved_runs_show_the_pattern_winning():
     for entry in (p for p in CHOSEN if runner.run_path(p).exists()):
         saved = json.loads(runner.run_path(entry).read_text())
-        assert runner.beats(saved), f"{entry.slug}: the saved run does not beat the naive one"
+        if runner.beats(saved):
+            continue
+        # A lesson may lose, but only when its code says so and its page says so.
+        assert getattr(runner.load(entry), "NO_WIN", ""), f"{entry.slug}: does not beat naive"
+        page = (ROOT / "docs" / "patterns" / f"{entry.slug}.md").read_text()
+        assert "did not win" in page, f"{entry.slug}: the page must say it did not win"
 
 
 def test_no_file_is_left_over():

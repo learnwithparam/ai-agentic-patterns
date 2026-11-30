@@ -7,6 +7,7 @@ from agentic_patterns.llm import chat
 
 MEASURE = "correct fields on the driver's ticket"
 BETTER = "higher"
+REPEATS = 3  # the gap is small, so every case runs three times
 GUARD = "missing_fields"
 BROKEN = "return []"
 

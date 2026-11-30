@@ -59,10 +59,12 @@ def record(entry: Pattern) -> dict:
         "better": module.BETTER,
         "model": llm.FAST,
         "cases": len(module.CASES),
+        "repeats": repeats(module),
         "input_hash": input_hash(entry),
     }
     for mode in MODES:
-        results = [run(module, mode, case) for case in module.CASES]
+        turns = range(repeats(module))
+        results = [run(module, mode, case) for _ in turns for case in module.CASES]
         usage = [asdict(r.usage) for r in results]
         saved[mode] = {
             "value": round(sum(r.measure for r in results), 2),
@@ -73,6 +75,11 @@ def record(entry: Pattern) -> dict:
         }
     run_path(entry).write_text(json.dumps(saved, indent=2) + "\n")
     return saved
+
+
+def repeats(module: ModuleType) -> int:
+    """A pattern with a small gap runs every case more than once and adds the results."""
+    return getattr(module, "REPEATS", 1)
 
 
 def beats(saved: dict) -> bool:

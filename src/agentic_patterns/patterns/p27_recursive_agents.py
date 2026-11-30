@@ -9,6 +9,7 @@ from agentic_patterns.llm import chat
 
 MEASURE = "part totals that are right"
 BETTER = "higher"
+REPEATS = 3  # the gap is small, so every case runs three times
 GUARD = "may_open"
 BROKEN = "return True"
 MAX_DEPTH = 6

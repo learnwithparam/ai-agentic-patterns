@@ -3,8 +3,9 @@
 from agentic_patterns import show
 from agentic_patterns.llm import chat
 
-MEASURE = "broken listings published"
-BETTER = "lower"
+MEASURE = "listings published with every rule met"
+BETTER = "higher"
+REPEATS = 3  # the gap is small, so every case runs three times
 GUARD = "choose"
 BROKEN = "return None"
 LONGEST = 55
@@ -104,8 +105,8 @@ def problems(draft: str, case: dict) -> list[str]:
 
 
 def measure(case: dict, draft: str) -> int:
-    """1 when a listing went out and still breaks a rule. A held listing is not published."""
-    return int(bool(draft) and bool(problems(draft, case)))
+    """1 when a listing went out and breaks no rule. A held listing counts for nothing."""
+    return int(bool(draft) and not problems(draft, case))
 
 
 # PART 2: the notes and the statements the law asks for
@@ -143,6 +144,63 @@ CASES = [
             "Annual ground rent $250.",
             "Energy rating C.",
             "Short lease may limit mortgage options.",
+        ],
+    },
+    {
+        "notes": "2 bed terrace, 22 Mill Lane, asking $198,000. Small yard, new windows, next to "
+        "the "
+        "park. Seller says it is a must see.",
+        "required": [
+            "Asking price $198,000.",
+            "Freehold.",
+            "Energy rating D.",
+            "The cellar floods in heavy rain.",
+        ],
+    },
+    {
+        "notes": "4 bed farmhouse, 1 Cross Road, asking $640,000. Two barns, large kitchen, open "
+        "views. "
+        "Perfect for families.",
+        "required": [
+            "Asking price $640,000.",
+            "Freehold.",
+            "Energy rating F.",
+            "Drainage is by a private septic tank.",
+            "A public footpath crosses the land.",
+        ],
+    },
+    {
+        "notes": "1 bed flat, 9 Dock Street, asking $172,000. Lift, water view, parking space. "
+        "Popular "
+        "with quiet young professionals.",
+        "required": [
+            "Asking price $172,000.",
+            "Leasehold with 96 years remaining.",
+            "Annual service charge $2,310.",
+            "Energy rating B.",
+        ],
+    },
+    {
+        "notes": "2 bed bungalow, 5 Orchard Way, asking $289,000. Level garden, wide doors, bus "
+        "stop "
+        "outside. In a safe neighbourhood.",
+        "required": [
+            "Asking price $289,000.",
+            "Freehold.",
+            "Energy rating C.",
+            "The roof needs repair within two years.",
+        ],
+    },
+    {
+        "notes": "3 bed maisonette, 30 King Parade, asking $231,000. Above a bakery, high "
+        "ceilings, roof "
+        "terrace.",
+        "required": [
+            "Asking price $231,000.",
+            "Leasehold with 64 years remaining.",
+            "Annual ground rent $400.",
+            "Energy rating E.",
+            "The roof terrace has no planning consent.",
         ],
     },
 ]

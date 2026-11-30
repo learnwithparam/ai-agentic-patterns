@@ -273,3 +273,6 @@ Each word is defined once, here. For example, every page that says gate means th
 
 <a id="c-progress-file"></a>
 **Progress file.** A file that records which parts of a long job are done.
+
+<a id="c-decomposition"></a>
+**Decomposition.** Splitting a big job into small parts.

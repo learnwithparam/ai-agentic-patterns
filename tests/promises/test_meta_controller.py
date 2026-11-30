@@ -6,7 +6,7 @@ from agentic_patterns.testing import fake_model, says
 
 def draft(case, extra="") -> str:
     base = " ".join(f"{line}." for line in case["required"]) + " " + extra
-    padding = ["room"] * (55 - len(base.split()))
+    padding = ["room"] * (agency.LONGEST - len(base.split()))
     return base + " " + " ".join(padding)
 
 

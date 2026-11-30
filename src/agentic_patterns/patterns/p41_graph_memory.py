@@ -10,6 +10,7 @@ from agentic_patterns.llm import chat
 
 MEASURE = "right approvers"
 BETTER = "higher"
+REPEATS = 3  # the gap is small, so every case runs three times
 GUARD = "keep_links"
 BROKEN = "return links"
 Relation = Literal["paid from", "held by", "limit", "reports to", "away", "covered by"]

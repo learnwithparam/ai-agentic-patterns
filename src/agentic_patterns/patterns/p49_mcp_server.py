@@ -13,6 +13,7 @@ from agentic_patterns.llm import chat, tool_result
 
 MEASURE = "correct answers from the records"
 BETTER = "higher"
+REPEATS = 3  # the gap is small, so every case runs three times
 GUARD = "rows_for"
 BROKEN = "return [row for row in RECORDS if row[0] == frame]"
 TURNS = 4
