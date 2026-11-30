@@ -1,0 +1,28 @@
+{
+  "slug": "file-memory",
+  "measure": "questions answered right",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 2,
+  "input_hash": "30ae4c76c6bd2a70",
+  "naive": {
+    "value": 17,
+    "per_case": [
+      10,
+      7
+    ],
+    "calls": 106,
+    "tokens": 71933,
+    "cost_usd": 0.01791
+  },
+  "pattern": {
+    "value": 30,
+    "per_case": [
+      15,
+      15
+    ],
+    "calls": 143,
+    "tokens": 206181,
+    "cost_usd": 0.02923
+  }
+}
