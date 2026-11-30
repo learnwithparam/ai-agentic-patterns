@@ -2,19 +2,19 @@
   "slug": "prompt-chaining",
   "measure": "correct money figures",
   "better": "higher",
-  "model": "openrouter/anthropic/claude-haiku-5.5",
+  "model": "anthropic/claude-haiku-5-5",
   "cases": 3,
-  "input_hash": "e04eb4de5c283b25",
+  "input_hash": "7b7757a488d19847",
   "naive": {
-    "value": 5,
+    "value": 9,
     "per_case": [
       4,
-      1,
-      0
+      4,
+      1
     ],
     "calls": 3,
-    "tokens": 2461,
-    "cost_usd": 0.00097
+    "tokens": 2309,
+    "cost_usd": 0.00089
   },
   "pattern": {
     "value": 12,
@@ -24,7 +24,7 @@
       4
     ],
     "calls": 6,
-    "tokens": 2535,
-    "cost_usd": 0.00055
+    "tokens": 2410,
+    "cost_usd": 0.00053
   }
 }

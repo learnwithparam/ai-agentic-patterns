@@ -65,7 +65,7 @@ figures that match the true order, out of 12.
 
 | Version | Correct figures |
 | --- | --- |
-| One big prompt | 5<!-- from: docs/runs/prompt-chaining.json#naive.value --> |
+| One big prompt | 9<!-- from: docs/runs/prompt-chaining.json#naive.value --> |
 | Three steps | 12<!-- from: docs/runs/prompt-chaining.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `missing_figures`. Make it return an empty list. Then
