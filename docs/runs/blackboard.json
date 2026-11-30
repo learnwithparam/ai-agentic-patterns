@@ -1,0 +1,28 @@
+{
+  "slug": "blackboard",
+  "measure": "parts labelled correctly",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 2,
+  "input_hash": "c21a476815c05bec",
+  "naive": {
+    "value": 13,
+    "per_case": [
+      6,
+      7
+    ],
+    "calls": 6,
+    "tokens": 4214,
+    "cost_usd": 0.00071
+  },
+  "pattern": {
+    "value": 16,
+    "per_case": [
+      7,
+      9
+    ],
+    "calls": 18,
+    "tokens": 15831,
+    "cost_usd": 0.00242
+  }
+}

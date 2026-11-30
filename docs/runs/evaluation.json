@@ -1,0 +1,30 @@
+{
+  "slug": "evaluation",
+  "measure": "reviews tagged right after the change",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "043dc38f942d1524",
+  "naive": {
+    "value": 14,
+    "per_case": [
+      4,
+      7,
+      3
+    ],
+    "calls": 6,
+    "tokens": 2796,
+    "cost_usd": 0.00037
+  },
+  "pattern": {
+    "value": 21,
+    "per_case": [
+      7,
+      7,
+      7
+    ],
+    "calls": 9,
+    "tokens": 5268,
+    "cost_usd": 0.00082
+  }
+}

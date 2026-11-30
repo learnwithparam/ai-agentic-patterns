@@ -1,0 +1,30 @@
+{
+  "slug": "inter-agent-communication",
+  "measure": "correct fields on the driver's ticket",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "564542b47a36437e",
+  "naive": {
+    "value": 17,
+    "per_case": [
+      6,
+      5,
+      6
+    ],
+    "calls": 12,
+    "tokens": 6324,
+    "cost_usd": 0.00157
+  },
+  "pattern": {
+    "value": 18,
+    "per_case": [
+      6,
+      6,
+      6
+    ],
+    "calls": 6,
+    "tokens": 2628,
+    "cost_usd": 0.00048
+  }
+}

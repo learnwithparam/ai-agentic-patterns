@@ -1,0 +1,28 @@
+{
+  "slug": "rlhf",
+  "measure": "reminder checks passed",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 2,
+  "input_hash": "4b91d8f223ab4776",
+  "naive": {
+    "value": 38,
+    "per_case": [
+      19,
+      19
+    ],
+    "calls": 6,
+    "tokens": 1380,
+    "cost_usd": 0.0003
+  },
+  "pattern": {
+    "value": 39,
+    "per_case": [
+      20,
+      19
+    ],
+    "calls": 15,
+    "tokens": 5896,
+    "cost_usd": 0.00103
+  }
+}
