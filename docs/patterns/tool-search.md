@@ -10,6 +10,9 @@ costs many tokens.
 ## How it works
 
 <!-- canvas -->
+![Search a large tool set.](../images/canvas/tool-search.svg)
+
+Step through [Search a large tool set](https://canvas.learnwithparam.com/case.html#patterns-tools/6) one part at a time.
 <!-- /canvas -->
 
 The model gets one tool at first, a tool search. It finds tools by their words. Only those are
@@ -61,8 +64,8 @@ is better. In the saved run no penalty was added, so the gap is tokens alone.
 
 | Version | Tokens plus penalties |
 | --- | --- |
-| Send every tool | 15330<!-- from: docs/runs/tool-search.json#naive.value --> |
-| Search, then load | 4869<!-- from: docs/runs/tool-search.json#pattern.value --> |
+| Send every tool | 15307<!-- from: docs/runs/tool-search.json#naive.value --> |
+| Search, then load | 4910<!-- from: docs/runs/tool-search.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `may_call`. Make it always return `True`. Then run the test:
 

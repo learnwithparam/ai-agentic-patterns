@@ -10,6 +10,9 @@ The first try hands them all to the model. It can pick a time that belongs to an
 ## How it works
 
 <!-- canvas -->
+![Check retrieved text.](../images/canvas/relevancy-check.svg)
+
+Step through [Check retrieved text](https://canvas.learnwithparam.com/case.html#patterns-memory/6) one part at a time.
 <!-- /canvas -->
 
 Each found notice is checked on its own before it is used. This is a relevance check.
@@ -56,13 +59,13 @@ Add `--case 2` or `--case 3` to try the other cases.
 
 ## Prove it
 
-There are three questions. Two of them have no answer on the board for this child. Code checks
-each reply, out of three. More is better.
+There are three questions. Two of them have no answer on the board for this child. Each question
+runs three times. Code checks each reply, out of nine. More is better.
 
 | Version | Correct replies |
 | --- | --- |
-| Use all matches | 2<!-- from: docs/runs/relevancy-check.json#naive.value --> |
-| Check each match | 3<!-- from: docs/runs/relevancy-check.json#pattern.value --> |
+| Use all matches | 6<!-- from: docs/runs/relevancy-check.json#naive.value --> |
+| Check each match | 9<!-- from: docs/runs/relevancy-check.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `passing`. Make it return every notice found. Then run the test:
 
@@ -79,8 +82,8 @@ The test fails, because unchecked notices now reach the answer.
 
 ## What to watch for
 
-One check per notice means more calls and more waiting. The gain here is small, because the
-model often ignores bad notices by itself. Use it when a wrong answer is costly.
+One check per notice means more calls and more waiting. In our run the first try missed the same
+question each time. It handled the others by itself. Use it when a wrong answer is costly.
 
 ## Where to go next
 

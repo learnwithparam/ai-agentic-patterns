@@ -10,6 +10,9 @@ The first try puts all the wishes in one request. The plan looks fine. It misses
 ## How it works
 
 <!-- canvas -->
+![Check a study plan against clear goals.](../images/canvas/goal-setting.svg)
+
+Step through [Check a study plan against clear goals](https://canvas.learnwithparam.com/case.html#patterns-reasoning/1) one part at a time.
 <!-- /canvas -->
 
 Write each wish as a goal check in code. A goal check says yes or no.
@@ -57,7 +60,7 @@ There are three shift plans with seven goals each. Code counts the goals met, ou
 
 | Version | Goals met |
 | --- | --- |
-| Ask once | 12<!-- from: docs/runs/goal-setting.json#naive.value --> |
+| Ask once | 13<!-- from: docs/runs/goal-setting.json#naive.value --> |
 | Check and draft again | 15<!-- from: docs/runs/goal-setting.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `unmet_goals`. Make it return an empty result. Then

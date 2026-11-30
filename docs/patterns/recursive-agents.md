@@ -11,6 +11,9 @@ A total can slip.
 ## How it works
 
 <!-- canvas -->
+![Recurse through drawings to count shed parts.](../images/canvas/recursive-agents.svg)
+
+Step through [Recurse through drawings to count shed parts](https://canvas.learnwithparam.com/case.html#patterns-reasoning/6) one part at a time.
 <!-- /canvas -->
 
 This is recursion. One function reads a drawing, then calls itself for each part inside.
@@ -54,14 +57,15 @@ Add `--case 2` or `--case 3` to try the other cases.
 
 ## Prove it
 
-There are three designs with ten basic parts each. Code counts the exact totals, out of 30.
+There are three designs with ten basic parts each. Each design runs three times. Code counts the
+exact totals, out of 90.
 
 | Version | Correct totals |
 | --- | --- |
-| All drawings at once | 29<!-- from: docs/runs/recursive-agents.json#naive.value --> |
-| One drawing at a time | 30<!-- from: docs/runs/recursive-agents.json#pattern.value --> |
+| All drawings at once | 85<!-- from: docs/runs/recursive-agents.json#naive.value --> |
+| One drawing at a time | 90<!-- from: docs/runs/recursive-agents.json#pattern.value --> |
 
-The first try made 3<!-- from: docs/runs/recursive-agents.json#naive.calls --> model calls. The pattern made 54<!-- from: docs/runs/recursive-agents.json#pattern.calls -->.
+The first try made 9<!-- from: docs/runs/recursive-agents.json#naive.calls --> model calls. The pattern made 162<!-- from: docs/runs/recursive-agents.json#pattern.calls -->.
 
 Now break it. Open the pattern file and find `may_open`. Make it return `True`. Then
 run the test:
@@ -79,8 +83,8 @@ The test fails, because a part can be opened inside itself again and again.
 
 ## What to watch for
 
-The gain in our run is very small, only one total. The pattern used many more calls. One
-big question is a fair choice for a shed.
+The gain in our run is small, only five totals. The pattern used many more calls. One big
+question is a fair choice for a shed.
 
 Use recursion when the tree is too big or deep for one prompt.
 

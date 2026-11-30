@@ -11,6 +11,9 @@ any other text, so the waiting is wasted.
 ## How it works
 
 <!-- canvas -->
+![Run separate writing jobs at once.](../images/canvas/parallelization.svg)
+
+Step through [Run separate writing jobs at once](https://canvas.learnwithparam.com/case.html#patterns-foundations/3) one part at a time.
 <!-- /canvas -->
 
 These are parallel calls. This is also called fan out.
@@ -60,8 +63,8 @@ The cafe has three new dishes. Code times each one with a clock. A missing text 
 
 | Version | Seconds spent waiting |
 | --- | --- |
-| One after another | 21.4<!-- from: docs/runs/parallelization.json#naive.value --> |
-| At the same time | 6.4<!-- from: docs/runs/parallelization.json#pattern.value --> |
+| One after another | 21.0<!-- from: docs/runs/parallelization.json#naive.value --> |
+| At the same time | 6.5<!-- from: docs/runs/parallelization.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `empty_parts`. Make it return an empty list. Then
 run the test:

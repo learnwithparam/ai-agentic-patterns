@@ -5,7 +5,9 @@ A pattern names its guard (GUARD = "function_name") and what a broken one does
 """
 
 import ast
+import contextlib
 import importlib.util
+import os
 import sys
 import types
 
@@ -13,6 +15,26 @@ from common import code_path, name, test_path
 from page_shape import constant
 
 from agentic_patterns import patterns as package
+
+
+@contextlib.contextmanager
+def silenced():
+    """A broken guard prints errors on purpose, also from child processes, so hide them."""
+    sys.stdout.flush()
+    sys.stderr.flush()
+    kept = os.dup(1), os.dup(2)
+    with open(os.devnull, "w") as nowhere:
+        os.dup2(nowhere.fileno(), 1)
+        os.dup2(nowhere.fileno(), 2)
+        try:
+            yield
+        finally:
+            sys.stdout.flush()
+            sys.stderr.flush()
+            os.dup2(kept[0], 1)
+            os.dup2(kept[1], 2)
+            os.close(kept[0])
+            os.close(kept[1])
 
 
 def broken_module(entry, guard: str, body: str) -> types.ModuleType:
@@ -52,8 +74,10 @@ def entry_problem(entry) -> str | None:
         return "set GUARD and BROKEN so the promise can be proven"
     real = sys.modules.pop(f"{package.__name__}.{entry.module}", None)
     try:
-        broken_module(entry, guard, body)
-        if not run_tests(entry):
+        with silenced():
+            broken_module(entry, guard, body)
+            failed = run_tests(entry)
+        if not failed:
             return f"no promise test fails when `{guard}` is broken"
     except Exception as error:
         return f"{type(error).__name__}: {error}"

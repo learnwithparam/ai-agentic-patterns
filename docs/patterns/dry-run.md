@@ -11,6 +11,9 @@ real member. Getting them back is hard.
 ## How it works
 
 <!-- canvas -->
+![Preview mailing list removals before applying.](../images/canvas/dry-run.svg)
+
+Step through [Preview mailing list removals before applying](https://canvas.learnwithparam.com/case.html#patterns-safety/5) one part at a time.
 <!-- /canvas -->
 
 The model makes a plan, and a dry run shows it first.
@@ -56,11 +59,12 @@ Add `--case 2` for the second list.
 
 ## Prove it
 
-There are two lists. Code counts members removed who should have stayed. Lower is better.
+There are two lists, and each runs three times. Code counts members removed who should have
+stayed. Lower is better.
 
 | Version | Members wrongly removed |
 | --- | --- |
-| Remove what the model says | 1<!-- from: docs/runs/dry-run.json#naive.value --> |
+| Remove what the model says | 4<!-- from: docs/runs/dry-run.json#naive.value --> |
 | Preview first | 0<!-- from: docs/runs/dry-run.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `preview`. Make it pass the whole plan as safe. Then run the test:
@@ -78,8 +82,8 @@ The test fails, because protected members can now be removed.
 
 ## What to watch for
 
-The gap in the saved run is a single member. The dry run protects only against rules you
-wrote. A life member note, for one, needs a rule or a careful reader.
+The gap in the saved run is four members over six runs. The dry run protects only against rules
+you wrote. A life member note, for one, needs a rule or a careful reader.
 
 ## Where to go next
 

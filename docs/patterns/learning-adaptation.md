@@ -11,6 +11,9 @@ never hears about the fix, so it makes the same mistake again.
 ## How it works
 
 <!-- canvas -->
+![Learn from corrections.](../images/canvas/learning-adaptation.svg)
+
+Step through [Learn from corrections](https://canvas.learnwithparam.com/case.html#patterns-memory/2) one part at a time.
 <!-- /canvas -->
 
 Each correction is saved. The next request shows the saved ones to the model.
@@ -61,7 +64,7 @@ counts the matches, out of 20. More is better. In the lab, the saved choice play
 
 | Version | Filed the studio's way |
 | --- | --- |
-| No memory | 3<!-- from: docs/runs/learning-adaptation.json#naive.value --> |
+| No memory | 2<!-- from: docs/runs/learning-adaptation.json#naive.value --> |
 | Saved fixes | 7<!-- from: docs/runs/learning-adaptation.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `remember`. Make it save any heading, even a typo. Then run the test:

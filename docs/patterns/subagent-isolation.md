@@ -11,6 +11,9 @@ carries all of that text into each later step, and you pay each time.
 ## How it works
 
 <!-- canvas -->
+![Isolate quote reading in subagents.](../images/canvas/subagent-isolation.svg)
+
+Step through [Isolate quote reading in subagents](https://canvas.learnwithparam.com/case.html#patterns-context/2) one part at a time.
 <!-- /canvas -->
 
 The main agent does not read the quotes. It asks a helper about each one. The helper is a
@@ -33,14 +36,14 @@ sequenceDiagram
     participant Code
     participant Helper as Subagent
     Lead->>Code: check this mover
-    Code->>Helper: one quote and the move
-    Helper-->>Code: working, price and note
-    Code-->>Lead: price and short note only
     alt the mover name is unknown
         Code-->>Lead: no such mover
-    else all movers are checked
-        Lead->>Code: recommend one
+    else the mover is on the list
+        Code->>Helper: one quote and the move
+        Helper-->>Code: working, price and note
+        Code-->>Lead: price and short note only
     end
+    Lead->>Code: recommend one
 ```
 
 ### Concepts
@@ -67,8 +70,8 @@ agent only. Lower is better.
 
 | Version | Main agent read | All agents used |
 | --- | --- | --- |
-| One agent reads all | 16333<!-- from: docs/runs/subagent-isolation.json#naive.value --> | 18955<!-- from: docs/runs/subagent-isolation.json#naive.tokens --> |
-| One subagent per quote | 5600<!-- from: docs/runs/subagent-isolation.json#pattern.value --> | 26236<!-- from: docs/runs/subagent-isolation.json#pattern.tokens --> |
+| One agent reads all | 16333<!-- from: docs/runs/subagent-isolation.json#naive.value --> | 18934<!-- from: docs/runs/subagent-isolation.json#naive.tokens --> |
+| One subagent per quote | 5583<!-- from: docs/runs/subagent-isolation.json#pattern.value --> | 25767<!-- from: docs/runs/subagent-isolation.json#pattern.tokens --> |
 
 Read both columns. The main agent stays small. The total goes up, because the helpers read the
 quotes too.

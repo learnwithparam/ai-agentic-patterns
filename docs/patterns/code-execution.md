@@ -11,6 +11,9 @@ sure. Several figures still come out wrong.
 ## How it works
 
 <!-- canvas -->
+![Run model code safely.](../images/canvas/code-execution.svg)
+
+Step through [Run model code safely](https://canvas.learnwithparam.com/case.html#patterns-tools/2) one part at a time.
 <!-- /canvas -->
 
 The model writes a short program. Your code runs it in a sandbox and checks the result.
@@ -60,7 +63,7 @@ right to the cent, out of 12. More is better.
 
 | Version | Right shares |
 | --- | --- |
-| Model works it out | 5<!-- from: docs/runs/code-execution.json#naive.value --> |
+| Model works it out | 8<!-- from: docs/runs/code-execution.json#naive.value --> |
 | Model writes code | 12<!-- from: docs/runs/code-execution.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `check_shares`. Make it return an empty list. Then run the test:

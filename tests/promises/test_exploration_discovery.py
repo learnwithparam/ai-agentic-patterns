@@ -16,3 +16,8 @@ def test_early_report_is_held_back():
 def test_looking_in_the_wrong_area_explains_nothing():
     assert cafe.explained_share(CASE, ["sales"]) == 0
     assert cafe.explained_share(CASE, ["staff"]) == 1
+
+
+def test_a_report_never_goes_out_unexplained():
+    with fake_model(cafe, *[says("It is the tea.")] * cafe.TURNS):
+        assert cafe.pattern(CASE) == cafe.HELD

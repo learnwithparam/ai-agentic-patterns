@@ -11,6 +11,9 @@ looks sensible. Some jobs are in the wrong place, and you must redo the sums to 
 ## How it works
 
 <!-- canvas -->
+![Rank plumber jobs by written rules.](../images/canvas/prioritization.svg)
+
+Step through [Rank plumber jobs by written rules](https://canvas.learnwithparam.com/case.html#patterns-production/4) one part at a time.
 <!-- /canvas -->
 
 Split the reading from the ranking.
@@ -31,7 +34,7 @@ sequenceDiagram
     Code->>Model: read every message
     Model-->>Code: facts for each job
     alt a job is left out of the facts
-        Code->>Code: it cannot be ranked, so check the count
+        Code->>Code: it drops off the list
     else every job has facts
         Code->>Code: add points and sort
     end
@@ -58,7 +61,7 @@ the wrong order.
 
 | Version | Pairs of jobs in the wrong order |
 | --- | --- |
-| Ask for the order | 31<!-- from: docs/runs/prioritization.json#naive.value --> |
+| Ask for the order | 27<!-- from: docs/runs/prioritization.json#naive.value --> |
 | Facts, then rules | 0<!-- from: docs/runs/prioritization.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `score`. Make it always return 0. Then run the test:

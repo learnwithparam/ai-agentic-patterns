@@ -11,6 +11,9 @@ some visits. Then the count and the answer are wrong.
 ## How it works
 
 <!-- canvas -->
+![Separate events from facts.](../images/canvas/episodic-semantic-memory.svg)
+
+Step through [Separate events from facts](https://canvas.learnwithparam.com/case.html#patterns-memory/8) one part at a time.
 <!-- /canvas -->
 
 The notes are sorted into two kinds. A fact is true until it changes. An event happened once.

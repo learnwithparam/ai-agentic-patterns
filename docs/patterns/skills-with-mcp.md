@@ -11,6 +11,9 @@ with the request, but the model still reads them. That costs many tokens.
 ## How it works
 
 <!-- canvas -->
+![Attach tools to skills.](../images/canvas/skills-with-mcp.svg)
+
+Step through [Attach tools to skills](https://canvas.learnwithparam.com/case.html#patterns-tools/4) one part at a time.
 <!-- /canvas -->
 
 Each skill owns one server. The model picks a skill, and your code opens only that server.
@@ -64,8 +67,8 @@ There are three requests. Code logs every change the tools make. A wrong change 
 
 | Version | Tokens plus penalties |
 | --- | --- |
-| All servers | 31697<!-- from: docs/runs/skills-with-mcp.json#naive.value --> |
-| One skill's server | 12218<!-- from: docs/runs/skills-with-mcp.json#pattern.value --> |
+| All servers | 31655<!-- from: docs/runs/skills-with-mcp.json#naive.value --> |
+| One skill's server | 12253<!-- from: docs/runs/skills-with-mcp.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `allowed`. Make it always return `True`. Then run the test:
 

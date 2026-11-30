@@ -11,6 +11,9 @@ plan breaks rules.
 ## How it works
 
 <!-- canvas -->
+![Search several seating plans table by table.](../images/canvas/tree-of-thoughts.svg)
+
+Step through [Search several seating plans table by table](https://canvas.learnwithparam.com/case.html#patterns-reasoning/10) one part at a time.
 <!-- /canvas -->
 
 Grow a tree of choices. Each branch is one way to fill the next table.
@@ -61,7 +64,7 @@ There are three weddings. Code counts broken rules, missing guests and double se
 | Version | Broken rules |
 | --- | --- |
 | Whole plan at once | 16<!-- from: docs/runs/tree-of-thoughts.json#naive.value --> |
-| Search table by table | 5<!-- from: docs/runs/tree-of-thoughts.json#pattern.value --> |
+| Search table by table | 6<!-- from: docs/runs/tree-of-thoughts.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `score`. Make it return `0`. Then
 run the test:

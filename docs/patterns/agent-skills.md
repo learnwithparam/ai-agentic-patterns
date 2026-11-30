@@ -11,6 +11,9 @@ That costs many tokens, and only one set of rules is used.
 ## How it works
 
 <!-- canvas -->
+![Load skills on demand.](../images/canvas/agent-skills.svg)
+
+Step through [Load skills on demand](https://canvas.learnwithparam.com/case.html#patterns-tools/3) one part at a time.
 <!-- /canvas -->
 
 The model first sees a short menu. Each entry is a skill name and one line. It picks one, and
@@ -57,12 +60,13 @@ Add `--case 2` or `--case 3` to try the other cases.
 ## Prove it
 
 There are three letters. Code adds up the tokens used. A letter that misses a required line adds
-a penalty of 10000. Lower is better. In the saved run no penalty was added, so the gap is tokens alone.
+a penalty of 10000. Lower is better. In the saved run the first try missed one required line, so
+its total holds one penalty.
 
 | Version | Tokens plus penalties |
 | --- | --- |
-| All rules each time | 5773<!-- from: docs/runs/agent-skills.json#naive.value --> |
-| Load one skill | 2831<!-- from: docs/runs/agent-skills.json#pattern.value --> |
+| All rules each time | 15724<!-- from: docs/runs/agent-skills.json#naive.value --> |
+| Load one skill | 3310<!-- from: docs/runs/agent-skills.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `missing_lines`. Make it return an empty list. Then run the test:
 

@@ -11,6 +11,9 @@ length rule or lose a fact. Nobody sees it until a visitor does.
 ## How it works
 
 <!-- canvas -->
+![Split a tour leaflet across writer agents.](../images/canvas/multi-agent.svg)
+
+Step through [Split a tour leaflet across writer agents](https://canvas.learnwithparam.com/case.html#patterns-agents/1) one part at a time.
 <!-- /canvas -->
 
 The job is split. Each agent has one small task, and code checks each result.
@@ -62,8 +65,8 @@ also earns a point. The most possible is 12.
 
 | Version | Leaflet checks passed |
 | --- | --- |
-| One agent | 7<!-- from: docs/runs/multi-agent.json#naive.value --> |
-| One agent per stop | 10<!-- from: docs/runs/multi-agent.json#pattern.value --> |
+| One agent | 3<!-- from: docs/runs/multi-agent.json#naive.value --> |
+| One agent per stop | 9<!-- from: docs/runs/multi-agent.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `stop_problems`. Make it return an empty list. Then run the test:
 

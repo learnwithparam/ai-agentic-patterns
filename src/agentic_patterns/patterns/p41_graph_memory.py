@@ -10,6 +10,7 @@ from agentic_patterns.llm import chat
 
 MEASURE = "right approvers"
 BETTER = "higher"
+NO_WIN = "both versions named every approver, so the page says it did not win"
 REPEATS = 3  # the gap is small, so every case runs three times
 GUARD = "keep_links"
 BROKEN = "return links"

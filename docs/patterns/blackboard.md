@@ -11,6 +11,9 @@ of another part can get the wrong label.
 ## How it works
 
 <!-- canvas -->
+![Diagnose a greenhouse on a shared blackboard.](../images/canvas/blackboard.svg)
+
+Step through [Diagnose a greenhouse on a shared blackboard](https://canvas.learnwithparam.com/case.html#patterns-agents/4) one part at a time.
 <!-- /canvas -->
 
 The experts post findings on a shared board. Each one reads the board before posting.
@@ -61,7 +64,7 @@ most possible is 18.
 | Version | Parts labelled correctly |
 | --- | --- |
 | Ask each expert once | 13<!-- from: docs/runs/blackboard.json#naive.value --> |
-| Shared board | 16<!-- from: docs/runs/blackboard.json#pattern.value --> |
+| Shared board | 14<!-- from: docs/runs/blackboard.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `accept`. Make it add every post to the board without checks. Then run the test:
 

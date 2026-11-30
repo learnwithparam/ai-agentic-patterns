@@ -11,6 +11,9 @@ The price comes out wrong.
 ## How it works
 
 <!-- canvas -->
+![Show each step before the final price.](../images/canvas/chain-of-thought.svg)
+
+Step through [Show each step before the final price](https://canvas.learnwithparam.com/case.html#patterns-reasoning/2) one part at a time.
 <!-- /canvas -->
 
 This is chain of thought. The model writes its steps before the final figure.

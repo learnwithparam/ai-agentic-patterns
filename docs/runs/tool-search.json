@@ -4,27 +4,28 @@
   "better": "lower",
   "model": "anthropic/claude-haiku-5-5",
   "cases": 3,
-  "input_hash": "05b466eb34f6d44c",
+  "repeats": 1,
+  "input_hash": "52507fd003520342",
   "naive": {
-    "value": 15330,
+    "value": 15307,
     "per_case": [
-      5114,
-      5080,
+      5092,
+      5079,
       5136
     ],
     "calls": 3,
-    "tokens": 15330,
-    "cost_usd": 0.00169
+    "tokens": 15307,
+    "cost_usd": 0.00168
   },
   "pattern": {
-    "value": 4869,
+    "value": 4910,
     "per_case": [
-      1657,
-      1552,
-      1660
+      1667,
+      1566,
+      1677
     ],
     "calls": 6,
-    "tokens": 4869,
-    "cost_usd": 0.00073
+    "tokens": 4910,
+    "cost_usd": 0.00075
   }
 }

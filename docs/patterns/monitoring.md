@@ -11,6 +11,9 @@ sorry about a cracked screen can get flagged. A calm answer from a broken system
 ## How it works
 
 <!-- canvas -->
+![Trace every chat to catch faults.](../images/canvas/monitoring.svg)
+
+Step through [Trace every chat to catch faults](https://canvas.learnwithparam.com/case.html#patterns-production/3) one part at a time.
 <!-- /canvas -->
 
 Record each step, then check the record with code. The record is a trace.
@@ -21,7 +24,7 @@ Record each step, then check the record with code. The record is a trace.
 4. Raise one when a chat takes too many model calls.
 
 For example, the stock system returns nothing. The helper says it cannot see any. The trace
-shows the empty reply, so a person is told which system to fix.
+shows the empty reply, so the chat is flagged for a person to look at.
 
 ### The flow
 
@@ -64,7 +67,7 @@ when it is flagged exactly when something broke.
 
 | Version | Chats judged right |
 | --- | --- |
-| Log the answers | 9<!-- from: docs/runs/monitoring.json#naive.value --> |
+| Log the answers | 8<!-- from: docs/runs/monitoring.json#naive.value --> |
 | Trace and alarms | 11<!-- from: docs/runs/monitoring.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `alarms`. Make it return an empty list. Then run the test:

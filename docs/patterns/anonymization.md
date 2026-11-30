@@ -11,6 +11,9 @@ already sent.
 ## How it works
 
 <!-- canvas -->
+![Swap tenant details for placeholders.](../images/canvas/anonymization.svg)
+
+Step through [Swap tenant details for placeholders](https://canvas.learnwithparam.com/case.html#patterns-safety/4) one part at a time.
 <!-- /canvas -->
 
 A guardrail in code swaps each detail for a placeholder before the request.

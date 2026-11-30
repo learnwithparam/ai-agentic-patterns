@@ -1,4 +1,4 @@
-"""Ask several times from different angles, and charge only when most agree."""
+"""Ask several times from different angles, and charge only when all agree."""
 
 from collections import Counter
 from typing import Literal

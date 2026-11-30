@@ -60,6 +60,13 @@ def test_saved_runs_show_the_pattern_winning():
         assert "did not win" in page, f"{entry.slug}: the page must say it did not win"
 
 
+def test_a_no_win_note_does_not_stale_a_run():
+    code = b'BETTER = "higher"\nCASES = []\n'
+    noted = b'BETTER = "higher"\nNO_WIN = "a tie"\nCASES = []\n'
+    assert runner.model_input(noted) == code
+    assert runner.model_input(code) == code
+
+
 def test_no_file_is_left_over():
     modules = {f"{p.module}.py" for p in PATTERNS} | {"__init__.py"}
     pages = {f"{p.slug}.md" for p in PATTERNS}

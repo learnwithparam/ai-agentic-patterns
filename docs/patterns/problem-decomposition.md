@@ -11,6 +11,9 @@ lines. In our run it did very well.
 ## How it works
 
 <!-- canvas -->
+![Split a catering quote into small questions.](../images/canvas/problem-decomposition.svg)
+
+Step through [Split a catering quote into small questions](https://canvas.learnwithparam.com/case.html#patterns-reasoning/4) one part at a time.
 <!-- /canvas -->
 
 This is decomposition. Each cost line gets its own question.
@@ -56,12 +59,13 @@ Add `--case 2` for the other weekend.
 
 There are two weekends with 24 lines each. Code works out every line from the same rules.
 
-In this run the pattern did not win. One big question got as many lines right, or more.
+The pattern did not win in a way you can trust. The gap is small, and in an earlier run it went
+the other way.
 
 | Version | Correct cost lines |
 | --- | --- |
-| One big question | 46<!-- from: docs/runs/problem-decomposition.json#naive.value --> |
-| Many small questions | 43<!-- from: docs/runs/problem-decomposition.json#pattern.value --> |
+| One big question | 39<!-- from: docs/runs/problem-decomposition.json#naive.value --> |
+| Many small questions | 41<!-- from: docs/runs/problem-decomposition.json#pattern.value --> |
 
 The first try made 2<!-- from: docs/runs/problem-decomposition.json#naive.calls --> model calls. The pattern made 48<!-- from: docs/runs/problem-decomposition.json#pattern.calls -->.
 
@@ -81,8 +85,8 @@ The test fails, because a part with no answer is now counted as zero.
 
 ## What to watch for
 
-The small questions used far more calls and tokens. They gave no better result here. Try one question
-first and measure it.
+The small questions used far more calls and tokens. They gave no clear gain here. Try one
+question first and measure it.
 
 Splitting still helps when one question is too big for the model. It also shows which part is wrong.
 This job did not need it.

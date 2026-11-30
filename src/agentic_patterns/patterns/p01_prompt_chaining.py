@@ -9,6 +9,7 @@ from agentic_patterns.llm import chat
 
 MEASURE = "correct money figures"
 BETTER = "higher"
+NO_WIN = "one big prompt got every figure, so the page says it did not win"
 GUARD = "missing_figures"
 BROKEN = "return []"
 FIGURES = ("rental", "discount", "tax", "total")

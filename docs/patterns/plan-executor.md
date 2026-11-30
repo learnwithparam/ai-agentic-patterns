@@ -11,6 +11,9 @@ turn sends the whole history once more.
 ## How it works
 
 <!-- canvas -->
+![Plan all room steps before running them.](../images/canvas/plan-executor.svg)
+
+Step through [Plan all room steps before running them](https://canvas.learnwithparam.com/case.html#patterns-reasoning/7) one part at a time.
 <!-- /canvas -->
 
 Split the work between a planner and an executor.
@@ -60,7 +63,7 @@ There are three rooms with one broken screen each. Code counts input tokens. An 
 
 | Version | Tokens read |
 | --- | --- |
-| Agent loop | 50,075<!-- from: docs/runs/plan-executor.json#naive.value --> |
+| Agent loop | 50,026<!-- from: docs/runs/plan-executor.json#naive.value --> |
 | Plan, then execute | 3,565<!-- from: docs/runs/plan-executor.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `unknown_steps`. Make it return an empty list. Then

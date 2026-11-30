@@ -6,7 +6,7 @@ A party hire shop gets a long message from a client. The shop must send back a q
 money figures. The client also changes their mind in the middle of the message.
 
 The first try is one big prompt. It reads the message, does the sums and writes the letter. The
-letter looks great. Some of its figures are wrong, and no one can tell by reading it.
+letter looks great. But a figure can be wrong, and no one can tell by reading it.
 
 ## How it works
 
@@ -63,9 +63,12 @@ Add `--case 2` for a garden wedding, or `--case 3` for a school fair.
 The shop has three client messages. Each letter should hold four correct figures. Code counts the
 figures that match the true order, out of 12.
 
+In this run the pattern did not win. One big prompt got every figure right too. On other runs it
+has slipped. The chain adds a check, so a wrong letter is not sent.
+
 | Version | Correct figures |
 | --- | --- |
-| One big prompt | 9<!-- from: docs/runs/prompt-chaining.json#naive.value --> |
+| One big prompt | 12<!-- from: docs/runs/prompt-chaining.json#naive.value --> |
 | Three steps | 12<!-- from: docs/runs/prompt-chaining.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `missing_figures`. Make it return an empty list. Then

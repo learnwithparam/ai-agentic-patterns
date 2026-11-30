@@ -10,6 +10,9 @@ one knows.
 ## How it works
 
 <!-- canvas -->
+![Verify each step of a membership move.](../images/canvas/pev.svg)
+
+Step through [Verify each step of a membership move](https://canvas.learnwithparam.com/case.html#patterns-reasoning/9) one part at a time.
 <!-- /canvas -->
 
 This is plan, execute, verify. A verifier reads the real records after each step.

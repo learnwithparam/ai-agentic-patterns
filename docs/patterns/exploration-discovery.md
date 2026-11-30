@@ -11,6 +11,9 @@ runs it misses a case fully.
 ## How it works
 
 <!-- canvas -->
+![Explore the books before naming a cause.](../images/canvas/exploration-discovery.svg)
+
+Step through [Explore the books before naming a cause](https://canvas.learnwithparam.com/case.html#patterns-reasoning/5) one part at a time.
 <!-- /canvas -->
 
 This is exploration. The model opens the records a piece at a time.
@@ -55,12 +58,13 @@ Add `--case 2` or `--case 3` to try the other cases.
 
 ## Prove it
 
-There are three sets of books with three planted causes each. Code counts causes found, out of 9.
+There are three sets of books with three planted causes each. Each set runs three times. Code
+counts causes found, out of 27.
 
 | Version | True causes found |
 | --- | --- |
-| Paste everything | 6<!-- from: docs/runs/exploration-discovery.json#naive.value --> |
-| Explore with tools | 9<!-- from: docs/runs/exploration-discovery.json#pattern.value --> |
+| Paste everything | 21<!-- from: docs/runs/exploration-discovery.json#naive.value --> |
+| Explore with tools | 24<!-- from: docs/runs/exploration-discovery.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `explained_share`. Make it return `1.0`. Then
 run the test:
@@ -74,12 +78,12 @@ The test fails, because a report goes out before the areas were opened.
 ## Stuck points
 
 - A "no key found" message means the key file is missing. Copy the example file and paste your key.
-- If you see "the cause was never explained", the turns ran out. No report is sent.
+- If you see "No report is sent", the turns ran out. That case counts no causes.
 
 ## What to watch for
 
-The first try is not steady. On some runs the one big question finds every cause too. Run
-it more than once before you trust the gap.
+The first try is not steady. On some runs the one big question finds every cause too. Run it more
+than once before you trust the gap. In our run each version missed a whole case at least once.
 
 Exploring takes more calls. It helps most when the records are too big to paste.
 

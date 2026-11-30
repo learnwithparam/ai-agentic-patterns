@@ -13,6 +13,7 @@ GUARD = "explained_share"
 BROKEN = "return 1.0"
 ENOUGH = 0.7
 TURNS = 10
+HELD = "No report is sent: the cause was never explained."
 
 
 def naive(case: dict) -> str:
@@ -41,7 +42,7 @@ def pattern(case: dict) -> str:
         show.step("report held back", f"areas opened explain {share:.0%} of the fall")
         messages.append({"role": "user", "content": "The areas you opened explain only "
                          f"{share:.0%} of the fall. Open more areas, then report again."})
-    raise RuntimeError("the cause was never explained, so no report is sent")
+    return HELD
 
 
 def explained_share(case: dict, opened: list[str]) -> float:

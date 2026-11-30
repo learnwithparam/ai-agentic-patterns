@@ -8,7 +8,7 @@ from agentic_patterns.llm import chat
 
 MEASURE = "cost lines that are right"
 BETTER = "higher"
-NO_WIN = "one big question did as well, so the page says the pattern did not win"
+NO_WIN = "the gap changes sides between runs, so the page says the pattern did not win"
 GUARD = "read_answer"
 BROKEN = "return 0.0"
 

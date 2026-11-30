@@ -11,6 +11,9 @@ rules.
 ## How it works
 
 <!-- canvas -->
+![Review each draft against the house rules.](../images/canvas/reflection.svg)
+
+Step through [Review each draft against the house rules](https://canvas.learnwithparam.com/case.html#patterns-foundations/4) one part at a time.
 <!-- /canvas -->
 
 This is reflection. The model checks its own draft, then writes it again.
@@ -60,8 +63,8 @@ There are three jobs with ten rules each. Code checks the final ad, out of 30.
 
 | Version | Rules followed |
 | --- | --- |
-| Ask once | 24<!-- from: docs/runs/reflection.json#naive.value --> |
-| Draft and review | 29<!-- from: docs/runs/reflection.json#pattern.value --> |
+| Ask once | 25<!-- from: docs/runs/reflection.json#naive.value --> |
+| Draft and review | 30<!-- from: docs/runs/reflection.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `to_fix`. Make it return an empty list. Then
 run the test:

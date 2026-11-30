@@ -11,13 +11,16 @@ the rest. The account number was said at the start, so it is gone.
 ## How it works
 
 <!-- canvas -->
+![Compact a long call history.](../images/canvas/context-compaction.svg)
+
+Step through [Compact a long call history](https://canvas.learnwithparam.com/case.html#patterns-context/1) one part at a time.
 <!-- /canvas -->
 
 Old turns are not thrown away. They are first turned into notes. This is compaction.
 
 1. Turns are added one by one, as in a live call.
 2. When the history passes the limit, the model rewrites the notes to take in the old turns.
-3. A gate compares every number and code in the old text with the new notes.
+3. A gate checks that every long number and part code is still in the new notes.
 4. The ticket is written from the notes and the newest turns.
 
 For example, the notes must keep the account number. If a draft drops it, code asks again. If the
@@ -33,9 +36,12 @@ sequenceDiagram
     Desk->>Model: take these old turns into the notes
     Model-->>Desk: new notes
     alt a number or code is missing
-        Desk->>Model: write the notes again and keep it
-    else it is still missing
-        Desk->>Desk: keep the original line
+        Desk->>Model: write the notes again
+        opt it is still missing
+            Desk->>Desk: keep the original line
+        end
+    else nothing is missing
+        Desk->>Desk: keep the notes
     end
     Desk->>Model: fill the ticket from notes and new turns
     Model-->>Desk: ticket
@@ -63,8 +69,8 @@ call. Code compares each field with what was said, out of 18.
 
 | Version | Correct fields | Tokens used |
 | --- | --- | --- |
-| Newest turns only | 6<!-- from: docs/runs/context-compaction.json#naive.value --> | 3490<!-- from: docs/runs/context-compaction.json#naive.tokens --> |
-| Notes and newest turns | 18<!-- from: docs/runs/context-compaction.json#pattern.value --> | 7857<!-- from: docs/runs/context-compaction.json#pattern.tokens --> |
+| Newest turns only | 8<!-- from: docs/runs/context-compaction.json#naive.value --> | 3490<!-- from: docs/runs/context-compaction.json#naive.tokens --> |
+| Notes and newest turns | 18<!-- from: docs/runs/context-compaction.json#pattern.value --> | 7780<!-- from: docs/runs/context-compaction.json#pattern.tokens --> |
 
 The fix costs more tokens in total. Writing notes takes extra calls.
 

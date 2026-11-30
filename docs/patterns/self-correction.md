@@ -10,6 +10,9 @@ The first try cleans the whole list in one go and trusts it. Some rows are wrong
 ## How it works
 
 <!-- canvas -->
+![Correct failed rows using exact error notes.](../images/canvas/self-correction.svg)
+
+Step through [Correct failed rows using exact error notes](https://canvas.learnwithparam.com/case.html#patterns-reasoning/3) one part at a time.
 <!-- /canvas -->
 
 This is self-correction. Code finds errors that can be proven without the answer.
@@ -57,7 +60,7 @@ There are two lists with ten lines each. Code compares every row with the true v
 
 | Version | Correct rows |
 | --- | --- |
-| Clean once | 11<!-- from: docs/runs/self-correction.json#naive.value --> |
+| Clean once | 13<!-- from: docs/runs/self-correction.json#naive.value --> |
 | Check and redo | 17<!-- from: docs/runs/self-correction.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `row_error`. Make it return an empty text. Then

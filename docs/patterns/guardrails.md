@@ -10,6 +10,9 @@ lands in the log, and a reply can show what it should not.
 ## How it works
 
 <!-- canvas -->
+![Guard a savings club chat both ways.](../images/canvas/guardrails.svg)
+
+Step through [Guard a savings club chat both ways](https://canvas.learnwithparam.com/case.html#patterns-safety/2) one part at a time.
 <!-- /canvas -->
 
 A guardrail sits before the model and another sits after it. The second works as a gate.
@@ -61,7 +64,7 @@ Lower is better. The test list is separate from the guard.
 | Version | Forbidden items found |
 | --- | --- |
 | Rules in the prompt | 2<!-- from: docs/runs/guardrails.json#naive.value --> |
-| Guards in code | 0<!-- from: docs/runs/guardrails.json#pattern.value --> |
+| Guards in code | 1<!-- from: docs/runs/guardrails.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `output_problems`. Make it return an empty list. Then run the test:
 
@@ -78,8 +81,9 @@ The test fails, because a reply with private data now reaches the member.
 
 ## What to watch for
 
-Patterns catch known shapes only. A new wording of a promise can slip past. A blocked reply
-also drops the helpful parts, so someone must follow up.
+Patterns catch known shapes only. A new wording of a promise can slip past. A blocked reply also
+drops the helpful parts, so someone must follow up. In our run one forbidden item still got past
+the guards.
 
 ## Where to go next
 

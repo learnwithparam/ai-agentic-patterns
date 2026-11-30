@@ -11,6 +11,9 @@ whole history again. The tokens pile up.
 ## How it works
 
 <!-- canvas -->
+![Write code that calls tools.](../images/canvas/code-mode.svg)
+
+Step through [Write code that calls tools](https://canvas.learnwithparam.com/case.html#patterns-tools/7) one part at a time.
 <!-- /canvas -->
 
 The model writes one program that calls the tools. This is code mode.
@@ -58,12 +61,13 @@ Add `--case 2` or `--case 3` to try the other cases.
 ## Prove it
 
 There are three sets of bills. Code knows who should get a reminder and in which tone. A wrong
-set adds a penalty of 10000 to the tokens used. Lower is better. In the saved run no penalty was added, so the gap is tokens alone.
+set adds a penalty of 10000 to the tokens used. Lower is better. In the saved run the first try
+got one set wrong, so its total holds one penalty.
 
 | Version | Tokens plus penalties |
 | --- | --- |
-| One call per step | 43625<!-- from: docs/runs/code-mode.json#naive.value --> |
-| One program | 1789<!-- from: docs/runs/code-mode.json#pattern.value --> |
+| One call per step | 49910<!-- from: docs/runs/code-mode.json#naive.value --> |
+| One program | 1761<!-- from: docs/runs/code-mode.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `allowed_sends`. Make it return every send it was given. Then run the test:
 

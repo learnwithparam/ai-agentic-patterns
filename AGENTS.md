@@ -32,6 +32,9 @@ uv run python scripts/readme.py   # rebuild the README from the roadmap
 - `llm.py` is the only file that calls a model or names one. Do not send sampling settings.
 - Code computes the measure. A model never grades its own work.
 - The naive version must be a fair first try, not a weak one.
+- A small gap can set `REPEATS`: every case then runs that many times and the page says so.
+- Never rerun for a better number. A pattern that does not beat naive sets `NO_WIN` with the
+  reason, and its page says it did not win.
 - Numbers on a page come from a saved run and carry a from-comment.
 - Drawings are written by the `lwp-canvas` repo. Never edit the SVG files here.
 - No em dashes. Pages are plain English, and the gate enforces it.

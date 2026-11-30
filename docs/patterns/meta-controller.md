@@ -6,11 +6,14 @@ An estate agent writes a property listing. The law asks for some sentences, word
 Some phrases are banned, and the length has a limit.
 
 The first try runs the same agents in a fixed line. A later agent can undo an earlier one. A
-listing that breaks a rule can then be published.
+listing that breaks a rule can then go out.
 
 ## How it works
 
 <!-- canvas -->
+![Choose the next agent for a listing.](../images/canvas/meta-controller.svg)
+
+Step through [Choose the next agent for a listing](https://canvas.learnwithparam.com/case.html#patterns-agents/5) one part at a time.
 <!-- /canvas -->
 
 A controller reads each draft and picks the one agent it needs.
@@ -51,17 +54,17 @@ uv run lab meta-controller naive
 uv run lab meta-controller
 ```
 
-Add `--case 2` or `--case 3` for other homes.
+Add `--case 2` up to `--case 8` for other homes.
 
 ## Prove it
 
-There are three homes. Code counts the listings that went out and still break a rule. Lower
-is better. A held listing does not count as published.
+There are eight homes, and each one runs three times. Code counts the listings that went out
+with every rule met. Higher is better. A held listing counts for nothing.
 
-| Version | Broken listings published |
+| Version | Listings out with every rule met |
 | --- | --- |
-| Fixed line of agents | 1<!-- from: docs/runs/meta-controller.json#naive.value --> |
-| Controller picks | 0<!-- from: docs/runs/meta-controller.json#pattern.value --> |
+| Fixed line of agents | 16<!-- from: docs/runs/meta-controller.json#naive.value --> |
+| Controller picks | 24<!-- from: docs/runs/meta-controller.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `choose`. Make it always return nothing to do. Then run the test:
 
@@ -78,9 +81,8 @@ The test fails, because a draft that breaks a rule now goes out.
 
 ## What to watch for
 
-The gap in the saved run is a single listing. Results change from run to run. A held listing
-still needs a person to finish it. The controller here is plain code, which is enough when rules
-are clear.
+Results change from run to run, and a single run can come out level. A held listing still needs a
+person to finish it. The controller here is plain code, which is enough when rules are clear.
 
 ## Where to go next
 

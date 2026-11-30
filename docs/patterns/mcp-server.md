@@ -10,6 +10,9 @@ rows and add them up. It reads a lot of text, and now and then it gets a figure 
 ## How it works
 
 <!-- canvas -->
+![Build an MCP server.](../images/canvas/mcp-server.svg)
+
+Step through [Build an MCP server](https://canvas.learnwithparam.com/case.html#patterns-tools/5) one part at a time.
 <!-- /canvas -->
 
 The server answers the questions staff really ask. Code does the sums inside it.
@@ -57,13 +60,13 @@ Add `--case 2` or `--case 3` to try the other cases.
 
 ## Prove it
 
-There are six questions. Code works out each true answer from the same records. More is better.
-The gain in right answers is small here. The first version also reads much more text.
+There are six questions. Each question runs three times. Code works out each true answer from the
+same records, out of 18. More is better. The first version also reads much more text.
 
 | Version | Correct answers |
 | --- | --- |
-| Dump every row | 5<!-- from: docs/runs/mcp-server.json#naive.value --> |
-| Focused tools | 6<!-- from: docs/runs/mcp-server.json#pattern.value --> |
+| Dump every row | 13<!-- from: docs/runs/mcp-server.json#naive.value --> |
+| Focused tools | 18<!-- from: docs/runs/mcp-server.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `rows_for`. Make it return an empty list for an unknown bike. Then run the test:
 

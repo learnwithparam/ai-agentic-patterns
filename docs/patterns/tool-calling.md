@@ -11,6 +11,9 @@ head. Some of its totals are wrong.
 ## How it works
 
 <!-- canvas -->
+![Call tools to look up parcel facts.](../images/canvas/tool-calling.svg)
+
+Step through [Call tools to look up parcel facts](https://canvas.learnwithparam.com/case.html#patterns-foundations/5) one part at a time.
 <!-- /canvas -->
 
 Give the model a tool. This is a function it may ask your code to run.
@@ -59,7 +62,7 @@ There are three cases with two questions each. Code works out the true figure fr
 
 | Version | Correct answers |
 | --- | --- |
-| Paste the whole list | 4<!-- from: docs/runs/tool-calling.json#naive.value --> |
+| Paste the whole list | 5<!-- from: docs/runs/tool-calling.json#naive.value --> |
 | Use tools | 6<!-- from: docs/runs/tool-calling.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `run_tool`. Make it return the result of the function with no error handling. Then

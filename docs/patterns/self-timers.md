@@ -12,6 +12,9 @@ even when nothing is new.
 ## How it works
 
 <!-- canvas -->
+![Set timers to chase unpaid fees.](../images/canvas/self-timers.svg)
+
+Step through [Set timers to chase unpaid fees](https://canvas.learnwithparam.com/case.html#patterns-always-on/2) one part at a time.
 <!-- /canvas -->
 
 The model reads each message once and picks a day. Code keeps that day as a timer.
@@ -64,7 +67,7 @@ plus reminders that were due and never sent.
 
 | Version | Mistimed reminders |
 | --- | --- |
-| Ask every day | 20<!-- from: docs/runs/self-timers.json#naive.value --> |
+| Ask every day | 25<!-- from: docs/runs/self-timers.json#naive.value --> |
 | Timers | 0<!-- from: docs/runs/self-timers.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `still_owes`. Make it always return True. Then run the test:

@@ -12,6 +12,9 @@ reply. The code tries again, and the farmer gets the same text twice.
 ## How it works
 
 <!-- canvas -->
+![Send weather texts through an outbox.](../images/canvas/outbox.svg)
+
+Step through [Send weather texts through an outbox](https://canvas.learnwithparam.com/case.html#patterns-always-on/3) one part at a time.
 <!-- /canvas -->
 
 The model cannot send. It only judges how bad the news is and writes the words. Code puts the
@@ -70,7 +73,7 @@ texts sent twice or at a wrong time, plus texts a farmer needed and never got.
 | Version | Wrong or missing texts |
 | --- | --- |
 | Send at once | 6<!-- from: docs/runs/outbox.json#naive.value --> |
-| Outbox | 0<!-- from: docs/runs/outbox.json#pattern.value --> |
+| Outbox | 2<!-- from: docs/runs/outbox.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `message_key`. Make it return a new random value each time. Then run the test:
 
@@ -89,6 +92,9 @@ The test fails, because the same news now goes out twice.
 
 The model still picks the level. A wrong level sends a wrong text, on time and only once. Test
 the levels on old forecasts before you trust them.
+
+A message is known by its area, hazard and level, with no date. The same warning on a later
+day would count as already sent. Add the date before you run this for real.
 
 A new teammate should start quiet. Let it fill the outbox for a while before it may send.
 

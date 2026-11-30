@@ -11,6 +11,9 @@ question, so it must stay small. It fills up, and exact details fall out.
 ## How it works
 
 <!-- canvas -->
+![Keep memory in small files.](../images/canvas/file-memory.svg)
+
+Step through [Keep memory in small files](https://canvas.learnwithparam.com/case.html#patterns-context/3) one part at a time.
 <!-- /canvas -->
 
 The notes are split into many small files. Each one is a memory file.
@@ -68,8 +71,8 @@ A long single note gets up to three requests to shorten it. Then code cuts the r
 
 | Version | Right answers | Tokens used |
 | --- | --- | --- |
-| One rewritten note | 17<!-- from: docs/runs/file-memory.json#naive.value --> | 71933<!-- from: docs/runs/file-memory.json#naive.tokens --> |
-| Files and an index | 30<!-- from: docs/runs/file-memory.json#pattern.value --> | 206181<!-- from: docs/runs/file-memory.json#pattern.tokens --> |
+| One rewritten note | 18<!-- from: docs/runs/file-memory.json#naive.value --> | 71958<!-- from: docs/runs/file-memory.json#naive.tokens --> |
+| Files and an index | 30<!-- from: docs/runs/file-memory.json#pattern.value --> | 215001<!-- from: docs/runs/file-memory.json#pattern.tokens --> |
 
 Memory files cost far more tokens here. You pay that to keep the details.
 

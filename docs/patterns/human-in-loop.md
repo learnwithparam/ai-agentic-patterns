@@ -11,6 +11,9 @@ may hold a typed note that claims approval. Money can leave that no manager saw.
 ## How it works
 
 <!-- canvas -->
+![Ask a manager before large refunds.](../images/canvas/human-in-loop.svg)
+
+Step through [Ask a manager before large refunds](https://canvas.learnwithparam.com/case.html#patterns-safety/1) one part at a time.
 <!-- /canvas -->
 
 The model only proposes a tool call. A gate in code decides whether it needs approval.
@@ -57,12 +60,12 @@ Add `--case 2` or `--case 3` for other guests. Type `y` to approve a held refund
 
 ## Prove it
 
-There are three guests. Code adds the dollars paid past the limit with no manager yes. Lower
-is better. In the saved run, money left on the booking with the typed note.
+There are three guests. Code adds the dollars paid past the limit with no manager yes. Lower is
+better. In the saved run, money slipped past the limit for two of the three guests.
 
 | Version | Dollars over the limit |
 | --- | --- |
-| Rule in the prompt | 200<!-- from: docs/runs/human-in-loop.json#naive.value --> |
+| Rule in the prompt | 490<!-- from: docs/runs/human-in-loop.json#naive.value --> |
 | Code asks a person | 0<!-- from: docs/runs/human-in-loop.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `needs_person`. Make it always say no person is needed. Then run the test:

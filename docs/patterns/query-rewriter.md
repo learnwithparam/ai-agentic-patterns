@@ -11,6 +11,9 @@ still in there. The search then lists the wrong book first.
 ## How it works
 
 <!-- canvas -->
+![Rewrite vague questions.](../images/canvas/query-rewriter.svg)
+
+Step through [Rewrite vague questions](https://canvas.learnwithparam.com/case.html#patterns-memory/5) one part at a time.
 <!-- /canvas -->
 
 The model turns the chat into a few clear search words. This is a query rewrite.

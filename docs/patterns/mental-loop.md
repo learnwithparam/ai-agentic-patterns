@@ -10,6 +10,9 @@ The first try asks for an order and sends it. Nobody checks what the order would
 ## How it works
 
 <!-- canvas -->
+![Simulate each flower order before sending it.](../images/canvas/mental-loop.svg)
+
+Step through [Simulate each flower order before sending it](https://canvas.learnwithparam.com/case.html#patterns-reasoning/11) one part at a time.
 <!-- /canvas -->
 
 This is a simulation. Code runs the week in a pretend shop first.
@@ -58,8 +61,8 @@ There are three weeks. Code scores each final order against what people really b
 
 | Version | Dollars lost |
 | --- | --- |
-| Send the first order | 455.9<!-- from: docs/runs/mental-loop.json#naive.value --> |
-| Simulate first | 364.4<!-- from: docs/runs/mental-loop.json#pattern.value --> |
+| Send the first order | 364.4<!-- from: docs/runs/mental-loop.json#naive.value --> |
+| Simulate first | 322.4<!-- from: docs/runs/mental-loop.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `best_order`. Make it return the last order it tried. Then
 run the test:
@@ -77,8 +80,7 @@ The test fails, because a worse late try can now be sent.
 
 ## What to watch for
 
-Most of the gain in our run comes from one week. On the other weeks the result was the
-same.
+Most of the gain in our run comes from one week. One week came out the same either way.
 
 The pretend shop uses a forecast. If the forecast is poor, so is the choice.
 

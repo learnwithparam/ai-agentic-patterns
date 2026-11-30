@@ -37,10 +37,16 @@ def run(module: ModuleType, mode: str, case: Any) -> Result:
     return Result(module.measure(case, made), made, llm.METER.minus(before))
 
 
+def model_input(source: bytes) -> bytes:
+    """The code without its no-win note, which reports a result and changes no run."""
+    lines = source.splitlines(keepends=True)
+    return b"".join(line for line in lines if not line.startswith(b"NO_WIN = "))
+
+
 def input_hash(entry: Pattern) -> str:
     """Changes when the pattern, the model wrapper or the model changes."""
     digest = hashlib.sha256()
-    digest.update(code_path(entry).read_bytes())
+    digest.update(model_input(code_path(entry).read_bytes()))
     digest.update((PACKAGE / "llm.py").read_bytes())
     digest.update(llm.FAST.encode())
     return digest.hexdigest()[:16]

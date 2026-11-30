@@ -10,6 +10,9 @@ longer way round.
 ## How it works
 
 <!-- canvas -->
+![Route a picker with cellular rules.](../images/canvas/cellular-automata.svg)
+
+Step through [Route a picker with cellular rules](https://canvas.learnwithparam.com/case.html#patterns-agents/6) one part at a time.
 <!-- /canvas -->
 
 Each floor square follows one cellular rule. The model only reads the request.

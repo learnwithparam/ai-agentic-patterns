@@ -11,6 +11,9 @@ such as a door code or an allergy can drop out on the way.
 ## How it works
 
 <!-- canvas -->
+![Pass a flower order as a typed message.](../images/canvas/inter-agent-communication.svg)
+
+Step through [Pass a flower order as a typed message](https://canvas.learnwithparam.com/case.html#patterns-agents/2) one part at a time.
 <!-- /canvas -->
 
 The desk agent fills one typed message as structured output. Later steps read its fields.
@@ -57,13 +60,13 @@ Add `--case 2` or `--case 3` for other phone calls.
 
 ## Prove it
 
-There are three phone calls. Code checks six ticket fields against what each caller said. The
-most possible is 18.
+There are three phone calls. Code checks six ticket fields against what each caller said. Each
+call runs three times. The most possible is 54.
 
 | Version | Correct ticket fields |
 | --- | --- |
-| Notes passed along | 17<!-- from: docs/runs/inter-agent-communication.json#naive.value --> |
-| One typed message | 18<!-- from: docs/runs/inter-agent-communication.json#pattern.value --> |
+| Notes passed along | 51<!-- from: docs/runs/inter-agent-communication.json#naive.value --> |
+| One typed message | 52<!-- from: docs/runs/inter-agent-communication.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `missing_fields`. Make it return an empty list. Then run the test:
 

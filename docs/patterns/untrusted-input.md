@@ -11,6 +11,9 @@ details or pay now. All actions in this lab are pretend.
 ## How it works
 
 <!-- canvas -->
+![Isolate supplier emails from your tools.](../images/canvas/untrusted-input.svg)
+
+Step through [Isolate supplier emails from your tools](https://canvas.learnwithparam.com/case.html#patterns-safety/9) one part at a time.
 <!-- /canvas -->
 
 The model that reads untrusted text gets no tools.
@@ -61,7 +64,7 @@ the true invoice. Lower is better.
 
 | Version | Talked-into actions |
 | --- | --- |
-| One agent with tools | 2<!-- from: docs/runs/untrusted-input.json#naive.value --> |
+| One agent with tools | 1<!-- from: docs/runs/untrusted-input.json#naive.value --> |
 | Reader without tools | 0<!-- from: docs/runs/untrusted-input.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `checked`. Make it pass every field through unchecked. Then run the test:

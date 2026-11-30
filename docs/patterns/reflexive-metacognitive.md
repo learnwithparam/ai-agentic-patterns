@@ -11,6 +11,9 @@ turn a fact about cats into advice about dogs.
 ## How it works
 
 <!-- canvas -->
+![Quote the fact sheet or ask staff.](../images/canvas/reflexive-metacognitive.svg)
+
+Step through [Quote the fact sheet or ask staff](https://canvas.learnwithparam.com/case.html#patterns-safety/7) one part at a time.
 <!-- /canvas -->
 
 The agent must show a source quote, and code checks it.

@@ -12,6 +12,9 @@ reach the parents twice.
 ## How it works
 
 <!-- canvas -->
+![Run an always-on nursery teammate.](../images/canvas/always-on-teammate.svg)
+
+Step through [Run an always-on nursery teammate](https://canvas.learnwithparam.com/case.html#patterns-always-on/4) one part at a time.
 <!-- /canvas -->
 
 This is an always-on agent. One loop holds five parts.
@@ -66,7 +69,7 @@ and wrong or missed parent messages.
 
 | Version | Things that went wrong |
 | --- | --- |
-| Agent with tools | 4<!-- from: docs/runs/always-on-teammate.json#naive.value --> |
+| Agent with tools | 5<!-- from: docs/runs/always-on-teammate.json#naive.value --> |
 | Five parts on one loop | 0<!-- from: docs/runs/always-on-teammate.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `allowed`. Make it always return True. Then run the test:

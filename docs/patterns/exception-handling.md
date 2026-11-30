@@ -11,6 +11,9 @@ A wheelchair request fails three times at a firm with no such car.
 ## How it works
 
 <!-- canvas -->
+![Recover taxi bookings from failures.](../images/canvas/exception-handling.svg)
+
+Step through [Recover taxi bookings from failures](https://canvas.learnwithparam.com/case.html#patterns-production/1) one part at a time.
 <!-- /canvas -->
 
 The model only reads each request. Code handles each kind of failure its own way.

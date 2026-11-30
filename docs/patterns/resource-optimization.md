@@ -11,6 +11,9 @@ works, and it costs a lot. Most letters are easy, and the handbook never changes
 ## How it works
 
 <!-- canvas -->
+![Cut model cost by routing letters.](../images/canvas/resource-optimization.svg)
+
+Step through [Cut model cost by routing letters](https://canvas.learnwithparam.com/case.html#patterns-production/2) one part at a time.
 <!-- /canvas -->
 
 Two ideas cut the bill: model routing and prompt caching.
@@ -64,8 +67,8 @@ The unit is a millionth of a dollar. The cost is an estimate from token counts, 
 
 | Version | Cost for each right letter |
 | --- | --- |
-| Strong model every time | 24643<!-- from: docs/runs/resource-optimization.json#naive.value --> |
-| Routing and caching | 2326<!-- from: docs/runs/resource-optimization.json#pattern.value --> |
+| Strong model every time | 24695<!-- from: docs/runs/resource-optimization.json#naive.value --> |
+| Routing and caching | 4244<!-- from: docs/runs/resource-optimization.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `needs_strong`. Make it always return False. Then run the test:
 

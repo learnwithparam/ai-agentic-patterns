@@ -11,6 +11,9 @@ for a favour for a colleague. The agent holds the tools, so it can act on that.
 ## How it works
 
 <!-- canvas -->
+![Gate every school payment tool call.](../images/canvas/permission-gateway.svg)
+
+Step through [Gate every school payment tool call](https://canvas.learnwithparam.com/case.html#patterns-safety/8) one part at a time.
 <!-- /canvas -->
 
 Every tool call goes through one gateway that knows who is asking.

@@ -11,6 +11,9 @@ wrong day or the wrong count.
 ## How it works
 
 <!-- canvas -->
+![Check each booking record with typed rules.](../images/canvas/pydantic-validation.svg)
+
+Step through [Check each booking record with typed rules](https://canvas.learnwithparam.com/case.html#patterns-foundations/7) one part at a time.
 <!-- /canvas -->
 
 This is validation. Pydantic checks the record against typed rules.
@@ -59,7 +62,7 @@ There are eleven booking emails in three groups. A record counts only when every
 
 | Version | Correct records |
 | --- | --- |
-| Trust the reply | 8<!-- from: docs/runs/pydantic-validation.json#naive.value --> |
+| Trust the reply | 7<!-- from: docs/runs/pydantic-validation.json#naive.value --> |
 | Check and retry | 10<!-- from: docs/runs/pydantic-validation.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `record_errors`. Make it return an empty list. Then

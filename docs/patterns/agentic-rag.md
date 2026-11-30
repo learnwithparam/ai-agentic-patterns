@@ -11,6 +11,9 @@ answer is then a guess or the wrong figure.
 ## How it works
 
 <!-- canvas -->
+![Search until the answer is found.](../images/canvas/agentic-rag.svg)
+
+Step through [Search until the answer is found](https://canvas.learnwithparam.com/case.html#patterns-memory/4) one part at a time.
 <!-- /canvas -->
 
 The model gets a search tool. It reads each result and decides what to search next. This is an

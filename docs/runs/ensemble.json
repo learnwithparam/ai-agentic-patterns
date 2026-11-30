@@ -4,7 +4,8 @@
   "better": "lower",
   "model": "anthropic/claude-haiku-5-5",
   "cases": 3,
-  "input_hash": "983a89ba0e20bd27",
+  "repeats": 1,
+  "input_hash": "4d1a204084065118",
   "naive": {
     "value": 4,
     "per_case": [
@@ -19,8 +20,8 @@
   "pattern": {
     "value": 2,
     "per_case": [
-      1,
-      1,
+      2,
+      0,
       0
     ],
     "calls": 36,

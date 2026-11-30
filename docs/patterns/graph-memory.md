@@ -6,11 +6,14 @@ A charity must know who can approve a spend. The notes say who holds each fund a
 to whom. Some people have limits, and some are away.
 
 The first try pastes every note and the rules, then asks. The model follows the links again for
-each question. Most answers are right, but now and then it stops at the wrong person.
+each question. It can stop at the wrong person, though most of its answers are right.
 
 ## How it works
 
 <!-- canvas -->
+![Link facts in a graph.](../images/canvas/graph-memory.svg)
+
+Step through [Link facts in a graph](https://canvas.learnwithparam.com/case.html#patterns-memory/9) one part at a time.
 <!-- /canvas -->
 
 The model reads the notes once and lists the links. Your code stores them as a graph. Then code
@@ -55,13 +58,15 @@ Add `--case 2` or `--case 3` to try the other cases.
 
 ## Prove it
 
-There are six spends with a known approver. Code compares each name. More is better. The gain
-here is small, because the first try already does well.
+There are six spends with a known approver. Each one runs three times. Code compares each name,
+out of 18. More is better.
+
+In this run the pattern did not win. Pasting all the notes named every approver too.
 
 | Version | Right approvers |
 | --- | --- |
-| Paste all notes | 5<!-- from: docs/runs/graph-memory.json#naive.value --> |
-| Graph and code | 6<!-- from: docs/runs/graph-memory.json#pattern.value --> |
+| Paste all notes | 18<!-- from: docs/runs/graph-memory.json#naive.value --> |
+| Graph and code | 18<!-- from: docs/runs/graph-memory.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `keep_links`. Make it keep every link. Then run the test:
 
@@ -78,8 +83,9 @@ The test fails, because a name from nowhere is now stored.
 
 ## What to watch for
 
-Building the graph costs one large call. It pays off when you ask many questions about the same
-notes. Build it again when the notes change.
+Building the graph costs one large call. In our run it used fewer calls but a few more tokens.
+Try pasting the notes first. A graph may pay off with many more questions about the same notes.
+Build it again when the notes change.
 
 ## Where to go next
 

@@ -11,6 +11,9 @@ figures are often wrong, and the decision rests on them.
 ## How it works
 
 <!-- canvas -->
+![Nest an applicant subgraph in a loan check.](../images/canvas/subgraphs.svg)
+
+Step through [Nest an applicant subgraph in a loan check](https://canvas.learnwithparam.com/case.html#patterns-agents/3) one part at a time.
 <!-- /canvas -->
 
 Each person goes through the same small workflow, called a subgraph.

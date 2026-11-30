@@ -12,9 +12,13 @@ will send them again, because the sensor was told they arrived.
 ## How it works
 
 <!-- canvas -->
+![Queue door alerts in an inbox.](../images/canvas/event-inbox.svg)
+
+Step through [Queue door alerts in an inbox](https://canvas.learnwithparam.com/case.html#patterns-always-on/1) one part at a time.
 <!-- /canvas -->
 
-Each alert goes into an inbox on disk first. Only then does the sensor hear yes.
+Each alert goes into an inbox on disk first. Only after that is it safe to say yes to the
+sensor. This lab has no real sensor, so it sends no reply.
 
 1. An alert comes in. Code saves it under the id the sensor gave it.
 2. A duplicate event has the same id, so it is not saved twice.
@@ -34,7 +38,7 @@ sequenceDiagram
     participant Model
     Sensor->>Code: alert with an id
     Code->>Inbox: save it once
-    Code-->>Sensor: got it
+    Code-->>Sensor: now safe to say got it
     Code->>Inbox: take one unit's alerts
     Code->>Model: pick one action
     alt the server stops before the work is done

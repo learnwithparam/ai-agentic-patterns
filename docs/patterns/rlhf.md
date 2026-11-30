@@ -10,6 +10,9 @@ The first try writes each message once. Some are too long or miss a rule.
 ## How it works
 
 <!-- canvas -->
+![Improve optician reminders from code scores.](../images/canvas/rlhf.svg)
+
+Step through [Improve optician reminders from code scores](https://canvas.learnwithparam.com/case.html#patterns-safety/6) one part at a time.
 <!-- /canvas -->
 
 This pattern borrows an idea from reward training. It does not train any model. Code scores
@@ -55,13 +58,13 @@ Add `--case 2` for the second patient list.
 
 ## Prove it
 
-There are six patients and seven checks for each. Code adds the checks passed by the messages
-sent. The most possible is 42.
+There are six patients and seven checks for each. Each patient runs three times. Code adds the
+checks passed by the messages sent. The most possible is 126.
 
 | Version | Reminder checks passed |
 | --- | --- |
-| Write once | 38<!-- from: docs/runs/rlhf.json#naive.value --> |
-| Score and retry | 39<!-- from: docs/runs/rlhf.json#pattern.value --> |
+| Write once | 118<!-- from: docs/runs/rlhf.json#naive.value --> |
+| Score and retry | 120<!-- from: docs/runs/rlhf.json#pattern.value --> |
 
 Now break it. Open the pattern file and find `keep_best`. Make it always take the new draft. Then run the test:
 
@@ -78,8 +81,8 @@ The test fails, because a worse draft can now replace a better one.
 
 ## What to watch for
 
-The gain in the saved run is a single check. The same score guides the drafts and measures
-them, so it cannot show what patients like. Ask real people for that.
+The gain in the saved run is only two checks. The same score guides the drafts and measures them,
+so it cannot show what patients like. Ask real people for that.
 
 ## Where to go next
 
