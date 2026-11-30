@@ -12,8 +12,6 @@ plan breaks rules.
 
 <!-- canvas -->
 ![Search several seating plans table by table.](../images/canvas/tree-of-thoughts.svg)
-
-Step through [Search several seating plans table by table](https://canvas.learnwithparam.com/case.html#patterns-reasoning/10) one part at a time.
 <!-- /canvas -->
 
 Grow a tree of choices. Each branch is one way to fill the next table.

@@ -11,8 +11,6 @@ lands in the log, and a reply can show what it should not.
 
 <!-- canvas -->
 ![Guard a savings club chat both ways.](../images/canvas/guardrails.svg)
-
-Step through [Guard a savings club chat both ways](https://canvas.learnwithparam.com/case.html#patterns-safety/2) one part at a time.
 <!-- /canvas -->
 
 A guardrail sits before the model and another sits after it. The second works as a gate.

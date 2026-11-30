@@ -12,8 +12,6 @@ status note with a rough rate. The shipper then plans with the wrong figure.
 
 <!-- canvas -->
 ![Follow a partner task with A2A.](../images/canvas/a2a-protocol.svg)
-
-Step through [Follow a partner task with A2A](https://canvas.learnwithparam.com/case.html#patterns-agents/7) one part at a time.
 <!-- /canvas -->
 
 The two sides follow a small teaching version of the A2A shape. It is not the full

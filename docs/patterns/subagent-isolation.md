@@ -12,8 +12,6 @@ carries all of that text into each later step, and you pay each time.
 
 <!-- canvas -->
 ![Isolate quote reading in subagents.](../images/canvas/subagent-isolation.svg)
-
-Step through [Isolate quote reading in subagents](https://canvas.learnwithparam.com/case.html#patterns-context/2) one part at a time.
 <!-- /canvas -->
 
 The main agent does not read the quotes. It asks a helper about each one. The helper is a

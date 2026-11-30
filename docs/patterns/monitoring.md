@@ -12,8 +12,6 @@ sorry about a cracked screen can get flagged. A calm answer from a broken system
 
 <!-- canvas -->
 ![Trace every chat to catch faults.](../images/canvas/monitoring.svg)
-
-Step through [Trace every chat to catch faults](https://canvas.learnwithparam.com/case.html#patterns-production/3) one part at a time.
 <!-- /canvas -->
 
 Record each step, then check the record with code. The record is a trace.

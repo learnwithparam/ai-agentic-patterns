@@ -11,8 +11,6 @@ costs many tokens.
 
 <!-- canvas -->
 ![Search a large tool set.](../images/canvas/tool-search.svg)
-
-Step through [Search a large tool set](https://canvas.learnwithparam.com/case.html#patterns-tools/6) one part at a time.
 <!-- /canvas -->
 
 The model gets one tool at first, a tool search. It finds tools by their words. Only those are

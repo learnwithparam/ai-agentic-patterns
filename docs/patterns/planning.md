@@ -12,8 +12,6 @@ rules.
 
 <!-- canvas -->
 ![Plan the week before picking any days.](../images/canvas/planning.svg)
-
-Step through [Plan the week before picking any days](https://canvas.learnwithparam.com/case.html#patterns-foundations/6) one part at a time.
 <!-- /canvas -->
 
 Ask for a plan first, as data. Each job lists who does it and each dependency.

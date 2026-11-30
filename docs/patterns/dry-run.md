@@ -12,8 +12,6 @@ real member. Getting them back is hard.
 
 <!-- canvas -->
 ![Preview mailing list removals before applying.](../images/canvas/dry-run.svg)
-
-Step through [Preview mailing list removals before applying](https://canvas.learnwithparam.com/case.html#patterns-safety/5) one part at a time.
 <!-- /canvas -->
 
 The model makes a plan, and a dry run shows it first.

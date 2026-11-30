@@ -11,8 +11,6 @@ The first try puts all the wishes in one request. The plan looks fine. It misses
 
 <!-- canvas -->
 ![Check a study plan against clear goals.](../images/canvas/goal-setting.svg)
-
-Step through [Check a study plan against clear goals](https://canvas.learnwithparam.com/case.html#patterns-reasoning/1) one part at a time.
 <!-- /canvas -->
 
 Write each wish as a goal check in code. A goal check says yes or no.

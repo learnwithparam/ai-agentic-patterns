@@ -12,8 +12,6 @@ listing that breaks a rule can then go out.
 
 <!-- canvas -->
 ![Choose the next agent for a listing.](../images/canvas/meta-controller.svg)
-
-Step through [Choose the next agent for a listing](https://canvas.learnwithparam.com/case.html#patterns-agents/5) one part at a time.
 <!-- /canvas -->
 
 A controller reads each draft and picks the one agent it needs.

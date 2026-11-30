@@ -12,8 +12,6 @@ miss can leave every later answer wrong.
 
 <!-- canvas -->
 ![Control each repair job with a state table.](../images/canvas/state-machines.svg)
-
-Step through [Control each repair job with a state table](https://canvas.learnwithparam.com/case.html#patterns-foundations/9) one part at a time.
 <!-- /canvas -->
 
 This is a state machine. A table in code lists every allowed move.

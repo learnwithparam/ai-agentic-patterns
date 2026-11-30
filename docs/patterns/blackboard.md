@@ -12,8 +12,6 @@ of another part can get the wrong label.
 
 <!-- canvas -->
 ![Diagnose a greenhouse on a shared blackboard.](../images/canvas/blackboard.svg)
-
-Step through [Diagnose a greenhouse on a shared blackboard](https://canvas.learnwithparam.com/case.html#patterns-agents/4) one part at a time.
 <!-- /canvas -->
 
 The experts post findings on a shared board. Each one reads the board before posting.

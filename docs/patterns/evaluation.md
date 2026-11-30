@@ -11,8 +11,6 @@ what else changed.
 
 <!-- canvas -->
 ![Score a prompt change on a gold set.](../images/canvas/evaluation.svg)
-
-Step through [Score a prompt change on a gold set](https://canvas.learnwithparam.com/case.html#patterns-safety/3) one part at a time.
 <!-- /canvas -->
 
 Every prompt change is scored on a gold set before it ships. The score is the gate.

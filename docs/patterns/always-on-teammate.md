@@ -13,8 +13,6 @@ reach the parents twice.
 
 <!-- canvas -->
 ![Run an always-on nursery teammate.](../images/canvas/always-on-teammate.svg)
-
-Step through [Run an always-on nursery teammate](https://canvas.learnwithparam.com/case.html#patterns-always-on/4) one part at a time.
 <!-- /canvas -->
 
 This is an always-on agent. One loop holds five parts.

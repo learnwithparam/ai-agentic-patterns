@@ -12,8 +12,6 @@ sent. The model cannot answer from text it did not get.
 
 <!-- canvas -->
 ![Answer from documents.](../images/canvas/knowledge-retrieval.svg)
-
-Step through [Answer from documents](https://canvas.learnwithparam.com/case.html#patterns-memory/3) one part at a time.
 <!-- /canvas -->
 
 Plain code picks the sections that share rare words with the question. This is retrieval. Both

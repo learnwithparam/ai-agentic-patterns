@@ -12,8 +12,6 @@ may hold a typed note that claims approval. Money can leave that no manager saw.
 
 <!-- canvas -->
 ![Ask a manager before large refunds.](../images/canvas/human-in-loop.svg)
-
-Step through [Ask a manager before large refunds](https://canvas.learnwithparam.com/case.html#patterns-safety/1) one part at a time.
 <!-- /canvas -->
 
 The model only proposes a tool call. A gate in code decides whether it needs approval.

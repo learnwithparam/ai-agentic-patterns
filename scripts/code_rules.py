@@ -53,6 +53,15 @@ def model_problems() -> list[str]:
     ]
 
 
+def link_problems(entries) -> list[str]:
+    """The canvas site asks for a sign-in, so a public page must not send a reader there."""
+    return [
+        f"{name(path)}: links to the canvas site, which needs a sign-in"
+        for path in [*learner_pages(entries), ROOT / "docs" / "glossary.md"]
+        if "canvas.learnwithparam.com" in path.read_text()
+    ]
+
+
 def command_problems(entries, slugs: set[str]) -> list[str]:
     found = []
     for path in [*learner_pages(entries), ROOT / "AGENTS.md"]:
@@ -71,4 +80,5 @@ def problems(entries, slugs: set[str]) -> list[str]:
         for e in entries if code_path(e).exists()
         for problem in readable_problems(code_path(e))
     ]
-    return found + model_problems() + command_problems(entries, slugs)
+    found += model_problems() + link_problems(entries)
+    return found + command_problems(entries, slugs)

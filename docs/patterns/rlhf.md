@@ -11,8 +11,6 @@ The first try writes each message once. Some are too long or miss a rule.
 
 <!-- canvas -->
 ![Improve optician reminders from code scores.](../images/canvas/rlhf.svg)
-
-Step through [Improve optician reminders from code scores](https://canvas.learnwithparam.com/case.html#patterns-safety/6) one part at a time.
 <!-- /canvas -->
 
 This pattern borrows an idea from reward training. It does not train any model. Code scores

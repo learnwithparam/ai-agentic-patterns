@@ -13,8 +13,6 @@ reply. The code tries again, and the farmer gets the same text twice.
 
 <!-- canvas -->
 ![Send weather texts through an outbox.](../images/canvas/outbox.svg)
-
-Step through [Send weather texts through an outbox](https://canvas.learnwithparam.com/case.html#patterns-always-on/3) one part at a time.
 <!-- /canvas -->
 
 The model cannot send. It only judges how bad the news is and writes the words. Code puts the

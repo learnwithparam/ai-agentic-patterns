@@ -12,8 +12,6 @@ such as a door code or an allergy can drop out on the way.
 
 <!-- canvas -->
 ![Pass a flower order as a typed message.](../images/canvas/inter-agent-communication.svg)
-
-Step through [Pass a flower order as a typed message](https://canvas.learnwithparam.com/case.html#patterns-agents/2) one part at a time.
 <!-- /canvas -->
 
 The desk agent fills one typed message as structured output. Later steps read its fields.

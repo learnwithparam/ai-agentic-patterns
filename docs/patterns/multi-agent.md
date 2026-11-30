@@ -12,8 +12,6 @@ length rule or lose a fact. Nobody sees it until a visitor does.
 
 <!-- canvas -->
 ![Split a tour leaflet across writer agents.](../images/canvas/multi-agent.svg)
-
-Step through [Split a tour leaflet across writer agents](https://canvas.learnwithparam.com/case.html#patterns-agents/1) one part at a time.
 <!-- /canvas -->
 
 The job is split. Each agent has one small task, and code checks each result.

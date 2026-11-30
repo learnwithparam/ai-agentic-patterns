@@ -12,8 +12,6 @@ tool for seats held for groups. The app never hears of it, so it offers held sea
 
 <!-- canvas -->
 ![Connect tools over MCP.](../images/canvas/mcp.svg)
-
-Step through [Connect tools over MCP](https://canvas.learnwithparam.com/case.html#patterns-tools/1) one part at a time.
 <!-- /canvas -->
 
 The box office runs as an MCP server. The app asks it which tools it has. This uses MCP.

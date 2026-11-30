@@ -12,8 +12,6 @@ lines. In our run it did very well.
 
 <!-- canvas -->
 ![Split a catering quote into small questions.](../images/canvas/problem-decomposition.svg)
-
-Step through [Split a catering quote into small questions](https://canvas.learnwithparam.com/case.html#patterns-reasoning/4) one part at a time.
 <!-- /canvas -->
 
 This is decomposition. Each cost line gets its own question.

@@ -13,8 +13,6 @@ even when nothing is new.
 
 <!-- canvas -->
 ![Set timers to chase unpaid fees.](../images/canvas/self-timers.svg)
-
-Step through [Set timers to chase unpaid fees](https://canvas.learnwithparam.com/case.html#patterns-always-on/2) one part at a time.
 <!-- /canvas -->
 
 The model reads each message once and picks a day. Code keeps that day as a timer.

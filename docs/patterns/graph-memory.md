@@ -12,8 +12,6 @@ each question. It can stop at the wrong person, though most of its answers are r
 
 <!-- canvas -->
 ![Link facts in a graph.](../images/canvas/graph-memory.svg)
-
-Step through [Link facts in a graph](https://canvas.learnwithparam.com/case.html#patterns-memory/9) one part at a time.
 <!-- /canvas -->
 
 The model reads the notes once and lists the links. Your code stores them as a graph. Then code

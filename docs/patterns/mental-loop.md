@@ -11,8 +11,6 @@ The first try asks for an order and sends it. Nobody checks what the order would
 
 <!-- canvas -->
 ![Simulate each flower order before sending it.](../images/canvas/mental-loop.svg)
-
-Step through [Simulate each flower order before sending it](https://canvas.learnwithparam.com/case.html#patterns-reasoning/11) one part at a time.
 <!-- /canvas -->
 
 This is a simulation. Code runs the week in a pretend shop first.

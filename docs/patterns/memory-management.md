@@ -12,8 +12,6 @@ ago, so it is gone. The list then offers dishes that could make someone ill.
 
 <!-- canvas -->
 ![Manage conversation memory.](../images/canvas/memory-management.svg)
-
-Step through [Manage conversation memory](https://canvas.learnwithparam.com/case.html#patterns-memory/1) one part at a time.
 <!-- /canvas -->
 
 Only the newest messages are sent. We call this the window. Before an old message leaves the

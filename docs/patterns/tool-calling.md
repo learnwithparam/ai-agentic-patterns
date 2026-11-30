@@ -12,8 +12,6 @@ head. Some of its totals are wrong.
 
 <!-- canvas -->
 ![Call tools to look up parcel facts.](../images/canvas/tool-calling.svg)
-
-Step through [Call tools to look up parcel facts](https://canvas.learnwithparam.com/case.html#patterns-foundations/5) one part at a time.
 <!-- /canvas -->
 
 Give the model a tool. This is a function it may ask your code to run.

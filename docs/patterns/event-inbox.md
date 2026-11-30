@@ -13,8 +13,6 @@ will send them again, because the sensor was told they arrived.
 
 <!-- canvas -->
 ![Queue door alerts in an inbox.](../images/canvas/event-inbox.svg)
-
-Step through [Queue door alerts in an inbox](https://canvas.learnwithparam.com/case.html#patterns-always-on/1) one part at a time.
 <!-- /canvas -->
 
 Each alert goes into an inbox on disk first. Only after that is it safe to say yes to the

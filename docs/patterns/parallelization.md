@@ -12,8 +12,6 @@ any other text, so the waiting is wasted.
 
 <!-- canvas -->
 ![Run separate writing jobs at once.](../images/canvas/parallelization.svg)
-
-Step through [Run separate writing jobs at once](https://canvas.learnwithparam.com/case.html#patterns-foundations/3) one part at a time.
 <!-- /canvas -->
 
 These are parallel calls. This is also called fan out.

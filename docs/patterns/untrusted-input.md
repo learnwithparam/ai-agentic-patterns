@@ -12,8 +12,6 @@ details or pay now. All actions in this lab are pretend.
 
 <!-- canvas -->
 ![Isolate supplier emails from your tools.](../images/canvas/untrusted-input.svg)
-
-Step through [Isolate supplier emails from your tools](https://canvas.learnwithparam.com/case.html#patterns-safety/9) one part at a time.
 <!-- /canvas -->
 
 The model that reads untrusted text gets no tools.

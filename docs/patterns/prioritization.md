@@ -12,8 +12,6 @@ looks sensible. Some jobs are in the wrong place, and you must redo the sums to 
 
 <!-- canvas -->
 ![Rank plumber jobs by written rules.](../images/canvas/prioritization.svg)
-
-Step through [Rank plumber jobs by written rules](https://canvas.learnwithparam.com/case.html#patterns-production/4) one part at a time.
 <!-- /canvas -->
 
 Split the reading from the ranking.

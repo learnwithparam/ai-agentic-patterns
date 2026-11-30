@@ -12,8 +12,6 @@ That costs many tokens, and only one set of rules is used.
 
 <!-- canvas -->
 ![Load skills on demand.](../images/canvas/agent-skills.svg)
-
-Step through [Load skills on demand](https://canvas.learnwithparam.com/case.html#patterns-tools/3) one part at a time.
 <!-- /canvas -->
 
 The model first sees a short menu. Each entry is a skill name and one line. It picks one, and

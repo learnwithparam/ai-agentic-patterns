@@ -11,8 +11,6 @@ The first try hands them all to the model. It can pick a time that belongs to an
 
 <!-- canvas -->
 ![Check retrieved text.](../images/canvas/relevancy-check.svg)
-
-Step through [Check retrieved text](https://canvas.learnwithparam.com/case.html#patterns-memory/6) one part at a time.
 <!-- /canvas -->
 
 Each found notice is checked on its own before it is used. This is a relevance check.

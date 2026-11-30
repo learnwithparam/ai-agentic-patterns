@@ -12,8 +12,6 @@ sure. Several figures still come out wrong.
 
 <!-- canvas -->
 ![Run model code safely.](../images/canvas/code-execution.svg)
-
-Step through [Run model code safely](https://canvas.learnwithparam.com/case.html#patterns-tools/2) one part at a time.
 <!-- /canvas -->
 
 The model writes a short program. Your code runs it in a sandbox and checks the result.

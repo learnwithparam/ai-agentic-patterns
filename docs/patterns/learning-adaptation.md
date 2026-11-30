@@ -12,8 +12,6 @@ never hears about the fix, so it makes the same mistake again.
 
 <!-- canvas -->
 ![Learn from corrections.](../images/canvas/learning-adaptation.svg)
-
-Step through [Learn from corrections](https://canvas.learnwithparam.com/case.html#patterns-memory/2) one part at a time.
 <!-- /canvas -->
 
 Each correction is saved. The next request shows the saved ones to the model.

@@ -12,8 +12,6 @@ question, so it must stay small. It fills up, and exact details fall out.
 
 <!-- canvas -->
 ![Keep memory in small files.](../images/canvas/file-memory.svg)
-
-Step through [Keep memory in small files](https://canvas.learnwithparam.com/case.html#patterns-context/3) one part at a time.
 <!-- /canvas -->
 
 The notes are split into many small files. Each one is a memory file.

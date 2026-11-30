@@ -12,8 +12,6 @@ turn sends the whole history once more.
 
 <!-- canvas -->
 ![Plan all room steps before running them.](../images/canvas/plan-executor.svg)
-
-Step through [Plan all room steps before running them](https://canvas.learnwithparam.com/case.html#patterns-reasoning/7) one part at a time.
 <!-- /canvas -->
 
 Split the work between a planner and an executor.

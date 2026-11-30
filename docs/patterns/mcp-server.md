@@ -11,8 +11,6 @@ rows and add them up. It reads a lot of text, and now and then it gets a figure 
 
 <!-- canvas -->
 ![Build an MCP server.](../images/canvas/mcp-server.svg)
-
-Step through [Build an MCP server](https://canvas.learnwithparam.com/case.html#patterns-tools/5) one part at a time.
 <!-- /canvas -->
 
 The server answers the questions staff really ask. Code does the sums inside it.

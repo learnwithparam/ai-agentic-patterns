@@ -12,8 +12,6 @@ works, and it costs a lot. Most letters are easy, and the handbook never changes
 
 <!-- canvas -->
 ![Cut model cost by routing letters.](../images/canvas/resource-optimization.svg)
-
-Step through [Cut model cost by routing letters](https://canvas.learnwithparam.com/case.html#patterns-production/2) one part at a time.
 <!-- /canvas -->
 
 Two ideas cut the bill: model routing and prompt caching.

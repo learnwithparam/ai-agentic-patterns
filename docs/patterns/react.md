@@ -12,8 +12,6 @@ than one round, so it cannot get to the end.
 
 <!-- canvas -->
 ![Trace a lost parcel one record at a time.](../images/canvas/react.svg)
-
-Step through [Trace a lost parcel one record at a time](https://canvas.learnwithparam.com/case.html#patterns-reasoning/8) one part at a time.
 <!-- /canvas -->
 
 This is ReAct, an agent loop. The model gives a reason, uses a lookup tool and reads the result.

@@ -12,8 +12,6 @@ whole history again. The tokens pile up.
 
 <!-- canvas -->
 ![Write code that calls tools.](../images/canvas/code-mode.svg)
-
-Step through [Write code that calls tools](https://canvas.learnwithparam.com/case.html#patterns-tools/7) one part at a time.
 <!-- /canvas -->
 
 The model writes one program that calls the tools. This is code mode.

@@ -12,8 +12,6 @@ with the request, but the model still reads them. That costs many tokens.
 
 <!-- canvas -->
 ![Attach tools to skills.](../images/canvas/skills-with-mcp.svg)
-
-Step through [Attach tools to skills](https://canvas.learnwithparam.com/case.html#patterns-tools/4) one part at a time.
 <!-- /canvas -->
 
 Each skill owns one server. The model picks a skill, and your code opens only that server.

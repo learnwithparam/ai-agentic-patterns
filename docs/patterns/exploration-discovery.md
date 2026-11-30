@@ -12,8 +12,6 @@ runs it misses a case fully.
 
 <!-- canvas -->
 ![Explore the books before naming a cause.](../images/canvas/exploration-discovery.svg)
-
-Step through [Explore the books before naming a cause](https://canvas.learnwithparam.com/case.html#patterns-reasoning/5) one part at a time.
 <!-- /canvas -->
 
 This is exploration. The model opens the records a piece at a time.
