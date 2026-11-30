@@ -1,0 +1,30 @@
+{
+  "slug": "mcp",
+  "measure": "correct seat counts",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "6f1257d9b195ea0a",
+  "naive": {
+    "value": 0,
+    "per_case": [
+      0,
+      0,
+      0
+    ],
+    "calls": 6,
+    "tokens": 4287,
+    "cost_usd": 0.00067
+  },
+  "pattern": {
+    "value": 3,
+    "per_case": [
+      1,
+      1,
+      1
+    ],
+    "calls": 6,
+    "tokens": 5604,
+    "cost_usd": 0.00094
+  }
+}

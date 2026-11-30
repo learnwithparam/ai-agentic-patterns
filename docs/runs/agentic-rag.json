@@ -1,0 +1,30 @@
+{
+  "slug": "agentic-rag",
+  "measure": "correct warranty answers",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "df538545e619a354",
+  "naive": {
+    "value": 0,
+    "per_case": [
+      0,
+      0,
+      0
+    ],
+    "calls": 3,
+    "tokens": 1450,
+    "cost_usd": 0.00022
+  },
+  "pattern": {
+    "value": 3,
+    "per_case": [
+      1,
+      1,
+      1
+    ],
+    "calls": 12,
+    "tokens": 9716,
+    "cost_usd": 0.00135
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "learning-adaptation",
+  "measure": "expenses filed the house way",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 2,
+  "input_hash": "3dd00e96dfb4ba2a",
+  "naive": {
+    "value": 3,
+    "per_case": [
+      1,
+      2
+    ],
+    "calls": 20,
+    "tokens": 6546,
+    "cost_usd": 0.00074
+  },
+  "pattern": {
+    "value": 7,
+    "per_case": [
+      3,
+      4
+    ],
+    "calls": 20,
+    "tokens": 8230,
+    "cost_usd": 0.00091
+  }
+}

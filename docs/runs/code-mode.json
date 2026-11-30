@@ -1,0 +1,30 @@
+{
+  "slug": "code-mode",
+  "measure": "tokens used (wrong reminders add 10000)",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "cad7a006f2284a53",
+  "naive": {
+    "value": 43625,
+    "per_case": [
+      12977,
+      17565,
+      13083
+    ],
+    "calls": 16,
+    "tokens": 43625,
+    "cost_usd": 0.00736
+  },
+  "pattern": {
+    "value": 1789,
+    "per_case": [
+      594,
+      601,
+      594
+    ],
+    "calls": 3,
+    "tokens": 1789,
+    "cost_usd": 0.00042
+  }
+}

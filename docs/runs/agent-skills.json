@@ -1,0 +1,30 @@
+{
+  "slug": "agent-skills",
+  "measure": "tokens used (a letter that breaks its rules adds 10000)",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "cbc790a7dda4420f",
+  "naive": {
+    "value": 5773,
+    "per_case": [
+      1805,
+      2014,
+      1954
+    ],
+    "calls": 3,
+    "tokens": 5773,
+    "cost_usd": 0.00093
+  },
+  "pattern": {
+    "value": 2831,
+    "per_case": [
+      882,
+      919,
+      1030
+    ],
+    "calls": 6,
+    "tokens": 2831,
+    "cost_usd": 0.00061
+  }
+}

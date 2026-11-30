@@ -1,0 +1,30 @@
+{
+  "slug": "memory-management",
+  "measure": "wrong dishes in the answer",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "d356bbf11e59b74b",
+  "naive": {
+    "value": 14,
+    "per_case": [
+      4,
+      5,
+      5
+    ],
+    "calls": 3,
+    "tokens": 1684,
+    "cost_usd": 0.00021
+  },
+  "pattern": {
+    "value": 2,
+    "per_case": [
+      0,
+      0,
+      2
+    ],
+    "calls": 12,
+    "tokens": 5316,
+    "cost_usd": 0.00065
+  }
+}

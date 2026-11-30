@@ -1,0 +1,30 @@
+{
+  "slug": "data-processing",
+  "measure": "correct sales figures",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "0e3969b3f001d731",
+  "naive": {
+    "value": 1,
+    "per_case": [
+      0,
+      1,
+      0
+    ],
+    "calls": 6,
+    "tokens": 16913,
+    "cost_usd": 0.00368
+  },
+  "pattern": {
+    "value": 6,
+    "per_case": [
+      2,
+      2,
+      2
+    ],
+    "calls": 6,
+    "tokens": 3349,
+    "cost_usd": 0.0004
+  }
+}

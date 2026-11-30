@@ -1,0 +1,30 @@
+{
+  "slug": "relevancy-check",
+  "measure": "correct replies to parents",
+  "better": "higher",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "dfd6e297c16eee33",
+  "naive": {
+    "value": 2,
+    "per_case": [
+      1,
+      1,
+      0
+    ],
+    "calls": 3,
+    "tokens": 778,
+    "cost_usd": 0.00011
+  },
+  "pattern": {
+    "value": 3,
+    "per_case": [
+      1,
+      1,
+      1
+    ],
+    "calls": 16,
+    "tokens": 5669,
+    "cost_usd": 0.00069
+  }
+}

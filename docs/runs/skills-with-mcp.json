@@ -1,0 +1,30 @@
+{
+  "slug": "skills-with-mcp",
+  "measure": "tokens used (a wrong desk action adds 10000)",
+  "better": "lower",
+  "model": "anthropic/claude-haiku-5-5",
+  "cases": 3,
+  "input_hash": "d31bd3f107227c15",
+  "naive": {
+    "value": 31697,
+    "per_case": [
+      10539,
+      10592,
+      10566
+    ],
+    "calls": 9,
+    "tokens": 31697,
+    "cost_usd": 0.00342
+  },
+  "pattern": {
+    "value": 12218,
+    "per_case": [
+      4028,
+      4135,
+      4055
+    ],
+    "calls": 12,
+    "tokens": 12218,
+    "cost_usd": 0.00148
+  }
+}
