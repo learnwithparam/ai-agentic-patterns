@@ -11,7 +11,7 @@ still in there. The search then lists the wrong book first.
 ## How it works
 
 <!-- canvas -->
-![Rewrite vague questions.](../images/canvas/query-rewriter.svg)
+![Rewrite a chat into clear search words.](../images/canvas/query-rewriter.svg)
 <!-- /canvas -->
 
 The model turns the chat into a few clear search words. This is a query rewrite.

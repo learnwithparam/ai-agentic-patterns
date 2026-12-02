@@ -10,7 +10,7 @@ The first try hands them all to the model. It can pick a time that belongs to an
 ## How it works
 
 <!-- canvas -->
-![Check retrieved text.](../images/canvas/relevancy-check.svg)
+![Check each found notice before answering.](../images/canvas/relevancy-check.svg)
 <!-- /canvas -->
 
 Each found notice is checked on its own before it is used. This is a relevance check.

@@ -11,7 +11,7 @@ its working. The reply sounds sure, but the figure is often wrong.
 ## How it works
 
 <!-- canvas -->
-![Compute answers with code.](../images/canvas/data-processing.svg)
+![Let code add up the sales.](../images/canvas/data-processing.svg)
 <!-- /canvas -->
 
 The model only reads the question. It fills in a query. Plain code does the sum.

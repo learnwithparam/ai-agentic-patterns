@@ -11,7 +11,7 @@ never hears about the fix, so it makes the same mistake again.
 ## How it works
 
 <!-- canvas -->
-![Learn from corrections.](../images/canvas/learning-adaptation.svg)
+![Reuse past fixes when filing costs.](../images/canvas/learning-adaptation.svg)
 <!-- /canvas -->
 
 Each correction is saved. The next request shows the saved ones to the model.
