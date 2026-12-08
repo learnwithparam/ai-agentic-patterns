@@ -1,0 +1,332 @@
+{
+ "easy": {
+  "feaafc37d585": 1,
+  "ac2791dc2014": 1,
+  "b6cd31d6491e": 1,
+  "041e12ce8b6c": 1,
+  "e9e488dd4c47": 1,
+  "521fd0eb4e4f": 1,
+  "6cc11631e4dc": 1,
+  "c364ade3389c": 1,
+  "85d6369cb95f": 1,
+  "f58795202d24": 1,
+  "c7cdda0e04f1": 1,
+  "6350859f98e7": 1,
+  "9969bf301ddf": 1,
+  "681ab6ca2e94": 1,
+  "6fc8cabc33f1": 1,
+  "5e2797bc0450": 1,
+  "7d8d20cc51f5": 1,
+  "3739435454be": 1,
+  "cd95dbf002bb": 1,
+  "4dedd93cbfc2": 1,
+  "24525b98685e": 1,
+  "bc9a822cb74d": 1,
+  "bf3a10965867": 1,
+  "891f783aa4c7": 1,
+  "d4567ee9fba5": 1,
+  "4dc17081773d": 1,
+  "655cef585eaf": 1,
+  "29efa3218258": 1,
+  "11a24b5c1dd8": 1,
+  "774fad787a12": 1,
+  "2f8399c1e3c3": 1,
+  "d1202a38a5ad": 1,
+  "8a82108e539c": 1,
+  "9ba43877f16e": 1,
+  "41ce850a24e1": 1,
+  "8027f2a2f103": 1,
+  "aea9593ac4ad": 1,
+  "3773f884c5ce": 1,
+  "cdeb0442ed61": 1,
+  "0ee745ce6188": 1,
+  "8232b11c1834": 1,
+  "72b2e6dd77f0": 1,
+  "463e145c0799": 1,
+  "1e27dfe698bd": 1,
+  "98deac02735e": 1,
+  "25877adffc2c": 1
+ },
+ "judged": {
+  "1670f3e8732f9f76": {
+   "verdict": "hard",
+   "gap": "\"party hire shop\" and \"client\": use \"a shop that rents party items\" and \"customer\"."
+  },
+  "b50f600d702ba653": {
+   "verdict": "hard",
+   "gap": "\"quote\" and \"money figures\": use \"price offer\" and \"four prices\"."
+  },
+  "3d3eb2bbfa79f0ab": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "f10fe879199c42f9": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "08af3f98f84c0170": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "f676ff809f13f20b": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "2eb63ad396c92764": {
+   "verdict": "hard",
+   "gap": "\"figure\": use \"number\"."
+  },
+  "538ee114c7bee74a": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "1f414208b6a87fde": {
+   "verdict": "hard",
+   "gap": "\"count\" and \"money figures\": use \"score\" and \"right prices\"; it is also a fragment, not a full sentence."
+  },
+  "c6075f5cadddfc9a": {
+   "verdict": "hard",
+   "gap": "\"guard\": use \"check\"."
+  },
+  "9b6820f0bd455a7b": {
+   "verdict": "hard",
+   "gap": "\"code check\" stacks two nouns to name a thing the reader has not met, and \"pattern\" is not a word the learner has met yet. Use \"a test that checks the code\" instead, and say \"this way of building\" for \"the pattern\"."
+  },
+  "b3fd311af7705f71": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "842b1e4643cf5792": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "ae9cc8a1325c6a06": {
+   "verdict": "hard",
+   "gap": "Quote \"structured output\" and say 'a neat list of items and days'."
+  },
+  "afd9ee668bd1bdfb": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "4ed6f0a5b1b6fd7c": {
+   "verdict": "hard",
+   "gap": "Quote \"gate\" and say 'a checker step'."
+  },
+  "289b5dc1b7d74f3a": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "66a6d05d4c9dd5b3": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "7b394c11a2c30780": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "5dfa93e1eca6f425": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "a050cc6ffacd201b": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "a15a0a7a6ea303d6": {
+   "verdict": "hard",
+   "gap": "\"key file\" stacks two nouns to name a file the reader has not met yet. Say the exact file name, or say \"the file that holds your key\"."
+  },
+  "7476d6bf4e3268cd": {
+   "verdict": "hard",
+   "gap": "\"example file\" stacks two nouns to name a file the reader has not met yet. Give the exact file name, such as the one ending in .example."
+  },
+  "09e5d2b30ac3f5b8": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "c1d999f0b1a5d397": {
+   "verdict": "hard",
+   "gap": "\"A price list error\" stacks three nouns to name a thing the reader has not met; \"made up an item\" is an idiom that can mean invent or pretend. Use plain words: \"Step one invented an item that is not on the price list.\""
+  },
+  "8d6c9f917ed046c4": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "ee250d104b599da9": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "e2820ea06d758b30": {
+   "verdict": "hard",
+   "gap": "\"figures\" is not daily talk for numbers. Use \"numbers\" instead."
+  },
+  "0fd60e8617857b43": {
+   "verdict": "hard",
+   "gap": "\"figures\" is not daily talk for numbers. Use \"numbers\" instead. \"true order\" could be \"right order\"."
+  },
+  "bcf8dd97c16a3db9": {
+   "verdict": "hard",
+   "gap": "\"pattern\" is not a word the page has defined. Use \"chain\", the word in the page title, or say \"the chain approach\"."
+  },
+  "e3b21b46c6c01b7f": {
+   "verdict": "hard",
+   "gap": "\"figure\" is not daily talk for a number. Use \"number\" instead."
+  },
+  "49854f64a12bf78b": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "179bd246c0a1aadf": {
+   "verdict": "hard",
+   "gap": "\"is not sent\" is a passive with no doer, so it hides who sends. Use \"so the chain does not send a wrong letter\"."
+  },
+  "5e82eec658f18987": {
+   "verdict": "hard",
+   "gap": "\"and one uv run lab run covers one case\" is a second idea in the same sentence. Split it into its own sentence."
+  },
+  "c17dd07ef3d4b401": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "72c9315c175aa01d": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "b9c6aeb4ba8ac46e": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "0d85aff757e8af1e": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "aa079cf5e96e903e": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "a51368990e0dd42e": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "78d4d6ec48a2bc9c": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "7ce2dea0ca86592b": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "f7a58a182f3f2aba": {
+   "verdict": "hard",
+   "gap": "\"promise test\" stacks two nouns to name a thing the reader has not met; use \"The test that checks the pattern is tests/promises/test_prompt_chaining.py.\""
+  },
+  "a5b410131979e218": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "8f36c5dcd936324b": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "2832c6197c6c6f4a": {
+   "verdict": "hard",
+   "gap": "\"calls\": a beginner may not know this means model requests; say \"requests to the model\" instead."
+  },
+  "34512dd7c71e4a4d": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "1faa62322f120083": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "60b175243f79555a": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "a553295ac53fc201": {
+   "verdict": "hard",
+   "gap": "\"figures\": not a word a 12-year-old uses in daily talk here; say \"numbers\" instead."
+  },
+  "12eae6262964676b": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "592d211442bd8bc7": {
+   "verdict": "hard",
+   "gap": "\"Route requests\": \"route\" is a tech word a beginner does not meet on day one, and the page does not explain it; name the step as the label shown on screen, or say \"the step named Route requests\" and explain it once."
+  },
+  "0493c0d49dc5ca15": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "c75df855e4654220": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "e178186baa6023ab": {
+   "verdict": "hard",
+   "gap": "\"and code counts the change\" adds a second idea with \"and\". Split it into two sentences and use \"measures\" for \"counts\": \"Then one idea fixes it. Code measures the change.\""
+  },
+  "ce6062ebe0aef4a4": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "2ef84deb012d83e1": {
+   "verdict": "hard",
+   "gap": "\"uv\" is a tool name the learner installs, so it is fine, but \"model key\" stacks two nouns to name a thing the reader has not met; use \"You need uv and a key for a model.\""
+  },
+  "1c2bb70b96a93866": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "9f980e3d683d02ef": {
+   "verdict": "hard",
+   "gap": "\"private environment\" stacks a noun on a noun for a thing the reader has not met, and \"clash\" is an idiom a new learner may not know; use \"uv sync sets up a separate space for this project in this folder, so it cannot mix with your other projects.\""
+  },
+  "bfa5de2ea6b932a3": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "018ec38f26d40909": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "989f990476cad5b0": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "2aebbcc5dd476031": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "cb501398739807fe": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "be9198e55043f438": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d6bc94272d1f9f55": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "590b373212f8da99": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "a884d60217247b73": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "ac1cb627eb88ba81": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "6114edd51c0264ab": {
+   "verdict": "easy",
+   "gap": ""
+  }
+ }
+}

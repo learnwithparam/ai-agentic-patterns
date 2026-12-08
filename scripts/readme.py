@@ -6,12 +6,12 @@ from agentic_patterns.roadmap import PATTERNS, TRACKS
 
 INTRO = """# Agentic Patterns
 
-Each pattern starts with a job that goes wrong. Then one idea fixes it, and code counts the change.
+Each pattern starts with a job that goes wrong. Then one idea fixes it. Code measures the change.
 For example, one big prompt can lose a detail that short steps keep.
 
 ## Start here
 
-You need [uv](https://docs.astral.sh/uv/) and a model key.
+You need [uv](https://docs.astral.sh/uv/) and a key for a model.
 
 ```bash
 uv sync
@@ -21,8 +21,8 @@ uv run lab prompt-chaining naive
 uv run lab prompt-chaining
 ```
 
-Paste your key into the new file before the last two lines. `uv sync` builds a private
-environment in this folder, so it cannot clash with your other projects.
+Paste your key into the new file before the last two lines. `uv sync` sets up a separate space
+for this project in this folder. It cannot mix with your other projects.
 
 Add `--case 2` to try another input. To check your own edits, run `uv run check`. It needs no key.
 To measure every pattern again with a real model, run `uv run verify`. That one costs money.

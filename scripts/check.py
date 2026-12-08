@@ -51,6 +51,7 @@ def main(slugs: list[str]) -> int:
         "ruff": command("uv", "run", "--no-sync", "ruff", "check", "src", "scripts", "tests"),
         "tests": command("uv", "run", "--no-sync", "pytest"),
         "plain English": lambda: plain_english.problems(entries),
+        "learner clarity": command("node", "scripts/learner-clarity.mjs"),
         "page shape": lambda: page_shape.problems(entries),
         "glossary": lambda: glossary.problems(entries, whole=not slugs),
         "diagrams": lambda: mermaid.problems(entries),
