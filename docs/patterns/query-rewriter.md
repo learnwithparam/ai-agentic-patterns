@@ -1,17 +1,22 @@
 # Rewrite vague questions
 
-## The problem
+## 1. Hook & Goal
 
-A reader chats with a library. They name a book, change their mind, and then say "did she write
+**The problem:** A reader chats with a library. They name a book, change their mind, and then say "did she write
 one too?"
 
 The first try searches with all the words they typed. The old book and the unwanted topic are
 still in there. The search then lists the wrong book first.
 
-## How it works
+**Your goal:** Run both ways on the same job. Compare this count: right book listed first. Then break the guard and watch the test fail.
+
+## 2. Picture & Mental Model
 
 <!-- canvas -->
 ![Rewrite a chat into clear search words.](../images/canvas/query-rewriter.svg)
+
+> **Shows:** how the pattern works in one picture: rewrite a chat into clear search words.
+
 <!-- /canvas -->
 
 The model turns the chat into a few clear search words. This is a query rewrite.
@@ -21,8 +26,6 @@ The model turns the chat into a few clear search words. This is a query rewrite.
 3. Search the list of books with them.
 
 For example, "her" becomes the name of the writer, and the rejected topic is dropped.
-
-### The flow
 
 ```mermaid
 sequenceDiagram
@@ -37,21 +40,40 @@ sequenceDiagram
     end
 ```
 
-### Concepts
+> **Shows:** the messages in one run, in order, and what happens when a check fails.
 
-- Making new search words is a [query rewrite](../glossary.md#c-query-rewrite).
-- The check for empty words is a [guard](../glossary.md#c-guard).
+| Word | What it means | On this page |
+| --- | --- | --- |
+| [query rewrite](../glossary.md#c-query-rewrite) | Turning a chat into a short, clear search. | Making new search words is a query rewrite. |
+| [guard](../glossary.md#c-guard) | A check in code that stops a bad step. | The check for empty words is a guard. |
 
-## Run it
+## 3. Hands-On Steps
+
+### Step 1: Run the naive version
+
+Start with the way that goes wrong.
 
 ```bash
 uv run lab query-rewriter naive
+```
+
+Expect: a Measure line that names right book listed first. A line with the calls, [tokens](../glossary.md#c-token) and cost follows. The saved total for this version is 0<!-- from: docs/runs/query-rewriter.json#naive.value -->.
+
+**Fix if stuck:** A "no key found" message means the key file is missing. Copy the example file and paste your key.
+
+### Step 2: Run the pattern
+
+```bash
 uv run lab query-rewriter
 ```
 
+Expect: the same two closing lines. The saved total for the pattern is 3<!-- from: docs/runs/query-rewriter.json#pattern.value -->.
+
 Add `--case 2` or `--case 3` to try the other cases.
 
-## Prove it
+**Fix if stuck:** Print the search words. A wrong book often means a wrong word was kept. This search only matches words. A smarter search may need less rewriting.
+
+### Step 3: Read the numbers
 
 There are three chats. For each one, the true wanted book is known. Code checks whether it comes
 first. More is better.
@@ -61,24 +83,31 @@ first. More is better.
 | Search the chat | 0<!-- from: docs/runs/query-rewriter.json#naive.value --> |
 | Rewrite, then search | 3<!-- from: docs/runs/query-rewriter.json#pattern.value --> |
 
+Expect: the two numbers in the table are the totals saved in `docs/runs/query-rewriter.json`.
+
+**Fix if stuck:** The table adds up every case, and one `uv run lab` run covers one case. Read the saved totals in `docs/runs/query-rewriter.json`.
+
+### Step 4: Break the guard
+
 Now break it. Open the pattern file and find `usable`. Make it return the new words without a check. Then run the test:
 
 ```bash
 uv run pytest tests/promises/test_query_rewriter.py
 ```
 
-The test fails, because the search now runs with no useful words.
+Expect: the test fails, because the search now runs with no useful words.
 
-## Stuck points
+**Fix if stuck:** If the test still passes, check that your edit is inside `usable` in `src/agentic_patterns/patterns/p29_query_rewriter.py`. When you are done, undo it with `git checkout src/agentic_patterns/patterns/p29_query_rewriter.py`.
 
-- Print the search words. A wrong book often means a wrong word was kept.
-- This search only matches words. A smarter search may need less rewriting.
+## 4. Code Pointer
 
-## What to watch for
+The pattern is in `src/agentic_patterns/patterns/p29_query_rewriter.py`. The promise test is `tests/promises/test_query_rewriter.py`. The saved numbers are in `docs/runs/query-rewriter.json`.
 
-The rewrite adds one call to each search. It can also drop a word the reader still wants. Show
+## 5. Self-Check
+
+**Question:** What should you watch for when you use this pattern?
+
+**Answer:** The rewrite adds one call to each search. It can also drop a word the reader still wants. Show
 people what you searched for, so they can fix it.
 
-## Where to go next
-
-Go to [Check retrieved text](relevancy-check.md). Found text is not always the right text.
+**Next:** Go to [Check retrieved text](relevancy-check.md). Found text is not always the right text.

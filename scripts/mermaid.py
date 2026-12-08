@@ -9,6 +9,7 @@ import tempfile
 from pathlib import Path
 
 from common import mermaid_blocks, name, page_path, section
+from page_shape import PICTURE
 
 CLI = "@mermaid-js/mermaid-cli@11.6.0"
 FAILURE = re.compile(
@@ -59,10 +60,10 @@ def problems(entries) -> list[str]:
         path = page_path(entry)
         if not path.exists():
             continue
-        flow = mermaid_blocks(section(path.read_text(), "### The flow"))
+        flow = mermaid_blocks(section(path.read_text(), PICTURE))
         sequences = [b for b in flow if b.lstrip().startswith("sequenceDiagram")]
         if not sequences:
-            found.append(f'{name(path)}: "The flow" needs a sequence diagram')
+            found.append(f'{name(path)}: "Picture & Mental Model" needs a sequence diagram')
         elif not all(has_failure_path(b) for b in sequences):
             found.append(f"{name(path)}: the diagram shows only the happy path")
         blocks += [(name(path), b) for b in mermaid_blocks(path.read_text())]

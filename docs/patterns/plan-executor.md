@@ -1,17 +1,22 @@
 # Split planning from doing
 
-## The problem
+## 1. Hook & Goal
 
-An office sets up a meeting room. It needs chairs, a screen, coffee, name cards and
+**The problem:** An office sets up a meeting room. It needs chairs, a screen, coffee, name cards and
 more.
 
 The first try is an agent loop. The model picks one move, reads the result and picks again. Each
 turn sends the whole history once more.
 
-## How it works
+**Your goal:** Run both ways on the same job. Compare this count: [tokens](../glossary.md#c-token) the model had to read. Then break the [guard](../glossary.md#c-guard) and watch the test fail.
+
+## 2. Picture & Mental Model
 
 <!-- canvas -->
 ![Plan all room steps before running them.](../images/canvas/plan-executor.svg)
+
+> **Shows:** how the pattern works in one picture: plan all room steps before running them.
+
 <!-- /canvas -->
 
 Split the work between a planner and an executor.
@@ -22,8 +27,6 @@ Split the work between a planner and an executor.
 4. The planner is asked again only when a step fails.
 
 For example, the projector is broken. The planner is told and picks another screen.
-
-### The flow
 
 ```mermaid
 sequenceDiagram
@@ -40,22 +43,41 @@ sequenceDiagram
     end
 ```
 
-### Concepts
+> **Shows:** the messages in one run, in order, and what happens when a check fails.
 
-- The [planner](../glossary.md#c-planner) writes the steps.
-- The [executor](../glossary.md#c-executor) runs them.
-- An [agent loop](../glossary.md#c-agent-loop) picks one move at a time.
+| Word | What it means | On this page |
+| --- | --- | --- |
+| [planner](../glossary.md#c-planner) | The part that writes the list of steps. | The planner writes the steps. |
+| [executor](../glossary.md#c-executor) | The part that runs the steps. | The executor runs them. |
+| [agent loop](../glossary.md#c-agent-loop) | The model asks for tools, again and again, until it can answer. | An agent loop picks one move at a time. |
 
-## Run it
+## 3. Hands-On Steps
+
+### Step 1: Run the naive version
+
+Start with the way that goes wrong.
 
 ```bash
 uv run lab plan-executor naive
+```
+
+Expect: a Measure line that names tokens the model had to read. A line with the calls, tokens and cost follows. The saved total for this version is 50,026<!-- from: docs/runs/plan-executor.json#naive.value -->.
+
+**Fix if stuck:** A "no key found" message means the key file is missing. Copy the example file and paste your key.
+
+### Step 2: Run the pattern
+
+```bash
 uv run lab plan-executor
 ```
 
+Expect: the same two closing lines. The saved total for the pattern is 3,565<!-- from: docs/runs/plan-executor.json#pattern.value -->.
+
 Add `--case 2` or `--case 3` to try the other cases.
 
-## Prove it
+**Fix if stuck:** If you see "so nothing was run", the [plan](../glossary.md#c-plan) named actions that do not exist.
+
+### Step 3: Read the numbers
 
 There are three rooms with one broken screen each. Code counts input tokens. An unmet need adds a large charge.
 
@@ -64,6 +86,12 @@ There are three rooms with one broken screen each. Code counts input tokens. An 
 | Agent loop | 50,026<!-- from: docs/runs/plan-executor.json#naive.value --> |
 | Plan, then execute | 3,565<!-- from: docs/runs/plan-executor.json#pattern.value --> |
 
+Expect: the two numbers in the table are the totals saved in `docs/runs/plan-executor.json`.
+
+**Fix if stuck:** The table adds up every case, and one `uv run lab` run covers one case. Read the saved totals in `docs/runs/plan-executor.json`.
+
+### Step 4: Break the guard
+
 Now break it. Open the pattern file and find `unknown_steps`. Make it return an empty list. Then
 run the test:
 
@@ -71,20 +99,21 @@ run the test:
 uv run pytest tests/promises/test_plan_executor.py
 ```
 
-The test fails, because a plan with a step that does not exist is now run.
+Expect: the test fails, because a plan with a step that does not exist is now run.
 
-## Stuck points
+**Fix if stuck:** If the test still passes, check that your edit is inside `unknown_steps` in `src/agentic_patterns/patterns/p32_plan_executor.py`. When you are done, undo it with `git checkout src/agentic_patterns/patterns/p32_plan_executor.py`.
 
-- A "no key found" message means the key file is missing. Copy the example file and paste your key.
-- If you see "so nothing was run", the plan named actions that do not exist.
+## 4. Code Pointer
 
-## What to watch for
+The pattern is in `src/agentic_patterns/patterns/p32_plan_executor.py`. The promise test is `tests/promises/test_plan_executor.py`. The saved numbers are in `docs/runs/plan-executor.json`.
 
-A fixed plan cannot react to surprises until a step fails. Use an agent loop when each move
+## 5. Self-Check
+
+**Question:** What should you watch for when you use this pattern?
+
+**Answer:** A fixed plan cannot react to surprises until a step fails. Use an agent loop when each move
 depends on what you saw last.
 
 Our rooms are a stand in. Your savings depend on how long the loop would run.
 
-## Where to go next
-
-Go to [Reason with observations](react.md). It reads each result before the next move.
+**Next:** Go to [Reason with observations](react.md). It reads each result before the next move.

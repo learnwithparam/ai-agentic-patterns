@@ -1,17 +1,22 @@
 # Write code that calls tools
 
-## The problem
+## 1. Hook & Goal
 
-A print shop must remind people who have not paid. It has rules on lateness, size, disputes and
+**The problem:** A print shop must remind people who have not paid. It has rules on lateness, size, disputes and
 holds.
 
-The first try gives the model tools and lets it work one call at a time. Each turn sends the
+The first try gives the model [tools](../glossary.md#c-tool) and lets it work one call at a time. Each turn sends the
 whole history again. The tokens pile up.
 
-## How it works
+**Your goal:** Run both ways on the same job. Compare this count: tokens used (wrong reminders add 10000). Then break the guard and watch the test fail.
+
+## 2. Picture & Mental Model
 
 <!-- canvas -->
 ![Write code that calls tools.](../images/canvas/code-mode.svg)
+
+> **Shows:** how the pattern works in one picture: write code that calls tools.
+
 <!-- /canvas -->
 
 The model writes one program that calls the tools. This is code mode.
@@ -22,8 +27,6 @@ The model writes one program that calls the tools. This is code mode.
 4. Only reminders that pass are sent.
 
 For example, the program loops over every bill without another model call.
-
-### The flow
 
 ```mermaid
 sequenceDiagram
@@ -41,23 +44,42 @@ sequenceDiagram
     end
 ```
 
-### Concepts
+> **Shows:** the messages in one run, in order, and what happens when a check fails.
 
-- Writing a program that calls tools is [code mode](../glossary.md#c-code-mode).
-- The program runs in a [sandbox](../glossary.md#c-sandbox).
-- The check before sending is a [guard](../glossary.md#c-guard).
-- Cost is counted in [tokens](../glossary.md#c-token).
+| Word | What it means | On this page |
+| --- | --- | --- |
+| [code mode](../glossary.md#c-code-mode) | The model writes one program that calls your tools. | Writing a program that calls tools is code mode. |
+| [sandbox](../glossary.md#c-sandbox) | A closed place to run code, with strict limits. | The program runs in a sandbox. |
+| [guard](../glossary.md#c-guard) | A check in code that stops a bad step. | The check before sending is a guard. |
+| [tokens](../glossary.md#c-token) | A small piece of text that the model reads or writes. | Cost is counted in tokens. |
 
-## Run it
+## 3. Hands-On Steps
+
+### Step 1: Run the naive version
+
+Start with the way that goes wrong.
 
 ```bash
 uv run lab code-mode naive
+```
+
+Expect: a Measure line that names tokens used (wrong reminders add 10000). A line with the calls, tokens and cost follows. The saved total for this version is 49256<!-- from: docs/runs/code-mode.json#naive.value -->.
+
+**Fix if stuck:** A "no key found" message means the key file is missing. Copy the example file and paste your key.
+
+### Step 2: Run the pattern
+
+```bash
 uv run lab code-mode
 ```
 
+Expect: the same two closing lines. The saved total for the pattern is 1766<!-- from: docs/runs/code-mode.json#pattern.value -->.
+
 Add `--case 2` or `--case 3` to try the other cases.
 
-## Prove it
+**Fix if stuck:** A script error means the program guessed a field name. Give the exact shapes. A wrong rule in the program cannot send. It can still miss a bill that is due.
+
+### Step 3: Read the numbers
 
 There are three sets of bills. Code knows who should get a reminder and in which tone.
 Both versions pass through the same guard, so a miss is the only way to be wrong. A wrong
@@ -71,26 +93,33 @@ got one set wrong, so its total holds one penalty.
 | One call per step | 49256<!-- from: docs/runs/code-mode.json#naive.value --> |
 | One program | 1766<!-- from: docs/runs/code-mode.json#pattern.value --> |
 
+Expect: the two numbers in the table are the totals saved in `docs/runs/code-mode.json`.
+
+**Fix if stuck:** The table adds up every case, and one `uv run lab` run covers one case. Read the saved totals in `docs/runs/code-mode.json`.
+
+### Step 4: Break the guard
+
 Now break it. Open the pattern file and find `allowed_sends`. Make it return every send it was given. Then run the test:
 
 ```bash
 uv run pytest tests/promises/test_code_mode.py
 ```
 
-The test fails, because reminders the rule forbids now go out.
+Expect: the test fails, because reminders the rule forbids now go out.
 
-## Stuck points
+**Fix if stuck:** If the test still passes, check that your edit is inside `allowed_sends` in `src/agentic_patterns/patterns/p51_code_mode.py`. When you are done, undo it with `git checkout src/agentic_patterns/patterns/p51_code_mode.py`.
 
-- A script error means the program guessed a field name. Give the exact shapes.
-- A wrong rule in the program cannot send. It can still miss a bill that is due.
+## 4. Code Pointer
 
-## What to watch for
+The pattern is in `src/agentic_patterns/patterns/p51_code_mode.py`. The promise test is `tests/promises/test_code_mode.py`. The saved numbers are in `docs/runs/code-mode.json`.
 
-You cannot see each step as it happens. Keep actions that change things out of the sandbox. Let
+## 5. Self-Check
+
+**Question:** What should you watch for when you use this pattern?
+
+**Answer:** You cannot see each step as it happens. Keep actions that change things out of the sandbox. Let
 code check them after, as this lab does.
 
 This rule is short enough for code alone. Use code mode when the steps need the model.
 
-## Where to go next
-
-Go to [Use a computer by its screen](computer-use.md). It works a program with no tools of its own.
+**Next:** Go to [Use a computer by its screen](computer-use.md). It works a program with no tools of its own.

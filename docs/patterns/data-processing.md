@@ -1,17 +1,22 @@
 # Compute answers with code
 
-## The problem
+## 1. Hook & Goal
 
-A market stall keeps a long list of sales. The owner asks how much money one item took on one
+**The problem:** A market stall keeps a long list of sales. The owner asks how much money one item took on one
 day.
 
 The first try pastes the whole list and asks the model to add it up. The model has room to show
 its working. The reply sounds sure, but the figure is often wrong.
 
-## How it works
+**Your goal:** Run both ways on the same job. Compare this count: correct sales figures. Then break the guard and watch the test fail.
+
+## 2. Picture & Mental Model
 
 <!-- canvas -->
 ![Let code add up the sales.](../images/canvas/data-processing.svg)
+
+> **Shows:** how the pattern works in one picture: let code add up the sales.
+
 <!-- /canvas -->
 
 The model only reads the question. It fills in a query. Plain code does the sum.
@@ -22,8 +27,6 @@ The model only reads the question. It fills in a query. Plain code does the sum.
 
 For example, "card sales on Sunday" becomes a day and a way of paying. The model never sees the
 sales.
-
-### The flow
 
 ```mermaid
 sequenceDiagram
@@ -39,22 +42,41 @@ sequenceDiagram
     end
 ```
 
-### Concepts
+> **Shows:** the messages in one run, in order, and what happens when a check fails.
 
-- The form the model fills in is a [query](../glossary.md#c-query).
-- It is a kind of [structured output](../glossary.md#c-structured-output).
-- The check on its values is a [guard](../glossary.md#c-guard).
+| Word | What it means | On this page |
+| --- | --- | --- |
+| [query](../glossary.md#c-query) | A small form that says which rows to count. | The form the model fills in is a query. |
+| [structured output](../glossary.md#c-structured-output) | A reply in a fixed shape that your code can read. The model fills in the fields. | It is a kind of structured output. |
+| [guard](../glossary.md#c-guard) | A check in code that stops a bad step. | The check on its values is a guard. |
 
-## Run it
+## 3. Hands-On Steps
+
+### Step 1: Run the naive version
+
+Start with the way that goes wrong.
 
 ```bash
 uv run lab data-processing naive
+```
+
+Expect: a Measure line that names correct sales figures. A line with the calls, [tokens](../glossary.md#c-token) and cost follows. The saved total for this version is 1<!-- from: docs/runs/data-processing.json#naive.value -->.
+
+**Fix if stuck:** A "no key found" message means the key file is missing. Copy the example file and paste your key.
+
+### Step 2: Run the pattern
+
+```bash
 uv run lab data-processing
 ```
 
+Expect: the same two closing lines. The saved total for the pattern is 6<!-- from: docs/runs/data-processing.json#pattern.value -->.
+
 Add `--case 2` or `--case 3` to try the other cases.
 
-## Prove it
+**Fix if stuck:** A wrong figure here means the query was wrong. Read the printed query. A question the form cannot hold needs a new field in the form.
+
+### Step 3: Read the numbers
 
 There are six questions. Code works out each true figure from the same list. A reply counts only
 if it is exact. More is better.
@@ -64,24 +86,31 @@ if it is exact. More is better.
 | Model adds up | 1<!-- from: docs/runs/data-processing.json#naive.value --> |
 | Code adds up | 6<!-- from: docs/runs/data-processing.json#pattern.value --> |
 
+Expect: the two numbers in the table are the totals saved in `docs/runs/data-processing.json`.
+
+**Fix if stuck:** The table adds up every case, and one `uv run lab` run covers one case. Read the saved totals in `docs/runs/data-processing.json`.
+
+### Step 4: Break the guard
+
 Now break it. Open the pattern file and find `check_query`. Make it return `None` at once. Then run the test:
 
 ```bash
 uv run pytest tests/promises/test_data_processing.py
 ```
 
-The test fails, because an unknown day is now reported as zero.
+Expect: the test fails, because an unknown day is now reported as zero.
 
-## Stuck points
+**Fix if stuck:** If the test still passes, check that your edit is inside `check_query` in `src/agentic_patterns/patterns/p31_data_processing.py`. When you are done, undo it with `git checkout src/agentic_patterns/patterns/p31_data_processing.py`.
 
-- A wrong figure here means the query was wrong. Read the printed query.
-- A question the form cannot hold needs a new field in the form.
+## 4. Code Pointer
 
-## What to watch for
+The pattern is in `src/agentic_patterns/patterns/p31_data_processing.py`. The promise test is `tests/promises/test_data_processing.py`. The saved numbers are in `docs/runs/data-processing.json`.
 
-The form limits what people can ask. That is also what keeps it safe. Show the query beside the
+## 5. Self-Check
+
+**Question:** What should you watch for when you use this pattern?
+
+**Answer:** The form limits what people can ask. That is also what keeps it safe. Show the query beside the
 figure, so the owner can see what was counted.
 
-## Where to go next
-
-Go to [Separate events from facts](episodic-semantic-memory.md). It sorts what to keep.
+**Next:** Go to [Separate events from facts](episodic-semantic-memory.md). It sorts what to keep.

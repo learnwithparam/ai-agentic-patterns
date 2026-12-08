@@ -1,17 +1,22 @@
 # Route requests
 
-## The problem
+## 1. Hook & Goal
 
-A gym gets messages from members all day. Each one is for one desk, such as billing or
+**The problem:** A gym gets messages from members all day. Each one is for one desk, such as billing or
 classes. Every desk has its own rules.
 
 The first try puts every desk's rules in one prompt. The model then reads all of them for every
 message. You pay for each token it reads, even for rules it does not need.
 
-## How it works
+**Your goal:** Run both ways on the same job. Compare this count: tokens the model had to read. Then break the [guard](../glossary.md#c-guard) and watch the test fail.
+
+## 2. Picture & Mental Model
 
 <!-- canvas -->
 ![Route each message to one desk.](../images/canvas/routing.svg)
+
+> **Shows:** how the pattern works in one picture: route each message to one desk.
+
 <!-- /canvas -->
 
 A router picks the desk first. Only that desk's rules go with the message.
@@ -21,8 +26,6 @@ A router picks the desk first. Only that desk's rules go with the message.
 3. A second request reads only that desk's rules and writes the reply.
 
 For example, a member says the money was taken twice. Only the billing rules are loaded.
-
-### The flow
 
 ```mermaid
 sequenceDiagram
@@ -38,21 +41,40 @@ sequenceDiagram
     end
 ```
 
-### Concepts
+> **Shows:** the messages in one run, in order, and what happens when a check fails.
 
-- A [router](../glossary.md#c-router) is the step that picks the desk.
-- A [token](../glossary.md#c-token) is what you pay for.
+| Word | What it means | On this page |
+| --- | --- | --- |
+| [router](../glossary.md#c-router) | A step that picks where a job should go. It does not do the job. | A router is the step that picks the desk. |
+| [token](../glossary.md#c-token) | A small piece of text that the model reads or writes. | A token is what you pay for. |
 
-## Run it
+## 3. Hands-On Steps
+
+### Step 1: Run the naive version
+
+Start with the way that goes wrong.
 
 ```bash
 uv run lab routing naive
+```
+
+Expect: a Measure line that names tokens the model had to read. A line with the calls, tokens and cost follows. The saved total for this version is 4,085<!-- from: docs/runs/routing.json#naive.value -->.
+
+**Fix if stuck:** A "no key found" message means the key file is missing. Copy the example file and paste your key.
+
+### Step 2: Run the pattern
+
+```bash
 uv run lab routing
 ```
 
+Expect: the same two closing lines. The saved total for the pattern is 1,953<!-- from: docs/runs/routing.json#pattern.value -->.
+
 Add `--case 2` or `--case 3` to try the other cases.
 
-## Prove it
+**Fix if stuck:** A reply to a person means the model named a desk that is not there. That is on purpose.
+
+### Step 3: Read the numbers
 
 The gym has three member messages. Code adds up the input tokens. A wrong desk adds a large charge.
 
@@ -61,6 +83,12 @@ The gym has three member messages. Code adds up the input tokens. A wrong desk a
 | One prompt with every rule | 4,085<!-- from: docs/runs/routing.json#naive.value --> |
 | Pick a desk first | 1,953<!-- from: docs/runs/routing.json#pattern.value --> |
 
+Expect: the two numbers in the table are the totals saved in `docs/runs/routing.json`.
+
+**Fix if stuck:** The table adds up every case, and one `uv run lab` run covers one case. Read the saved totals in `docs/runs/routing.json`.
+
+### Step 4: Break the guard
+
 Now break it. Open the pattern file and find `safe_desk`. Make it return the name it was given. Then
 run the test:
 
@@ -68,20 +96,21 @@ run the test:
 uv run pytest tests/promises/test_routing.py
 ```
 
-The test fails, because a made up desk is no longer sent to a person.
+Expect: the test fails, because a made up desk is no longer sent to a person.
 
-## Stuck points
+**Fix if stuck:** If the test still passes, check that your edit is inside `safe_desk` in `src/agentic_patterns/patterns/p02_routing.py`. When you are done, undo it with `git checkout src/agentic_patterns/patterns/p02_routing.py`.
 
-- A "no key found" message means the key file is missing. Copy the example file and paste your key.
-- If a reply goes to a person, the model named a desk that does not exist. That is on purpose.
+## 4. Code Pointer
 
-## What to watch for
+The pattern is in `src/agentic_patterns/patterns/p02_routing.py`. The promise test is `tests/promises/test_routing.py`. The saved numbers are in `docs/runs/routing.json`.
 
-This makes two calls for each message, so it can be slower. It saves money only when the
+## 5. Self-Check
+
+**Question:** What should you watch for when you use this pattern?
+
+**Answer:** This makes two calls for each message, so it can be slower. It saves money only when the
 rules are long. With a few lines of rules, one prompt is fine.
 
 A wrong pick means the reply uses the wrong rules. Test the pick on real messages.
 
-## Where to go next
-
-Go to [Run calls in parallel](parallelization.md). It runs jobs side by side.
+**Next:** Go to [Run calls in parallel](parallelization.md). It runs jobs side by side.
