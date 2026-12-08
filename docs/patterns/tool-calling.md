@@ -1,17 +1,22 @@
 # Call tools
 
-## The problem
+## 1. Hook & Goal
 
-A courier has a long list of parcels. The boss asks how much cash is still to collect on
+**The problem:** A courier has a long list of parcels. The boss asks how much cash is still to collect on
 one route.
 
 The first try pastes the whole list into the prompt. The model has to find rows and add them in its
 head. Some of its totals are wrong.
 
-## How it works
+**Your goal:** Run both ways on the same job. Compare this count: questions answered correctly. Then break the [guard](../glossary.md#c-guard) and watch the test fail.
+
+## 2. Picture & Mental Model
 
 <!-- canvas -->
 ![Call tools to look up parcel facts.](../images/canvas/tool-calling.svg)
+
+> **Shows:** how the pattern works in one picture: call tools to look up parcel facts.
+
 <!-- /canvas -->
 
 Give the model a tool. This is a function it may ask your code to run.
@@ -22,8 +27,6 @@ Give the model a tool. This is a function it may ask your code to run.
 4. A wrong name or a bad value comes back as an error message, not a crash.
 
 For example, the model asks for the totals of route R3. Code does the adding.
-
-### The flow
 
 ```mermaid
 sequenceDiagram
@@ -40,21 +43,40 @@ sequenceDiagram
     Model-->>Desk: answer
 ```
 
-### Concepts
+> **Shows:** the messages in one run, in order, and what happens when a check fails.
 
-- A [tool](../glossary.md#c-tool) is a function the model may ask for.
-- A [tool loop](../glossary.md#c-tool-loop) repeats until the model can answer.
+| Word | What it means | On this page |
+| --- | --- | --- |
+| [tool](../glossary.md#c-tool) | A job in your code that the model may ask you to run. | A tool is a function the model may ask for. |
+| [tool loop](../glossary.md#c-tool-loop) | The model asks for a tool, reads the result, and goes on. | A tool loop repeats until the model can answer. |
 
-## Run it
+## 3. Hands-On Steps
+
+### Step 1: Run the naive version
+
+Start with the way that goes wrong.
 
 ```bash
 uv run lab tool-calling naive
+```
+
+Expect: a Measure line that names questions answered correctly. A line with the calls, [tokens](../glossary.md#c-token) and cost follows. The saved total for this version is 5<!-- from: docs/runs/tool-calling.json#naive.value -->.
+
+**Fix if stuck:** A "no key found" message means the key file is missing. Copy the example file and paste your key.
+
+### Step 2: Run the pattern
+
+```bash
 uv run lab tool-calling
 ```
 
+Expect: the same two closing lines. The saved total for the pattern is 6<!-- from: docs/runs/tool-calling.json#pattern.value -->.
+
 Add `--case 2` or `--case 3` to try the other cases.
 
-## Prove it
+**Fix if stuck:** The words "no answer within the turn limit" mean the model kept asking. It never answered.
+
+### Step 3: Read the numbers
 
 There are three cases with two questions each. Code works out the true figure from the records.
 
@@ -63,6 +85,12 @@ There are three cases with two questions each. Code works out the true figure fr
 | Paste the whole list | 5<!-- from: docs/runs/tool-calling.json#naive.value --> |
 | Use tools | 6<!-- from: docs/runs/tool-calling.json#pattern.value --> |
 
+Expect: the two numbers in the table are the totals saved in `docs/runs/tool-calling.json`.
+
+**Fix if stuck:** The table adds up every case, and one `uv run lab` run covers one case. Read the saved totals in `docs/runs/tool-calling.json`.
+
+### Step 4: Break the guard
+
 Now break it. Open the pattern file and find `run_tool`. Make it return the result of the function with no error handling. Then
 run the test:
 
@@ -70,20 +98,21 @@ run the test:
 uv run pytest tests/promises/test_tool_calling.py
 ```
 
-The test fails, because a wrong tool request now crashes the program.
+Expect: the test fails, because a wrong tool request now crashes the program.
 
-## Stuck points
+**Fix if stuck:** If the test still passes, check that your edit is inside `run_tool` in `src/agentic_patterns/patterns/p05_tool_calling.py`. When you are done, undo it with `git checkout src/agentic_patterns/patterns/p05_tool_calling.py`.
 
-- A "no key found" message means the key file is missing. Copy the example file and paste your key.
-- If you see "no answer within the turn limit", the model kept asking and never answered.
+## 4. Code Pointer
 
-## What to watch for
+The pattern is in `src/agentic_patterns/patterns/p05_tool_calling.py`. The promise test is `tests/promises/test_tool_calling.py`. The saved numbers are in `docs/runs/tool-calling.json`.
 
-A tool is only as good as its code and its short description. The model can still pick the
+## 5. Self-Check
+
+**Question:** What should you watch for when you use this pattern?
+
+**Answer:** A tool is only as good as its code and its short description. The model can still pick the
 wrong tool or the wrong filter.
 
 Give tools that read before you give tools that change things.
 
-## Where to go next
-
-Go to [Plan before you act](planning.md). It writes the plan before any work starts.
+**Next:** Go to [Plan before you act](planning.md). It writes the [plan](../glossary.md#c-plan) before any work starts.

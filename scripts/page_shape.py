@@ -3,19 +3,16 @@
 import ast
 import re
 
-from common import code_path, headings, name, page_path, section, test_path
+from common import code_path, headings, mermaid_blocks, name, page_path, section, test_path
 
 SHAPE = [
-    "## The problem",
-    "## How it works",
-    "### The flow",
-    "### Concepts",
-    "## Run it",
-    "## Prove it",
-    "## Stuck points",
-    "## What to watch for",
-    "## Where to go next",
+    "## 1. Hook & Goal",
+    "## 2. Picture & Mental Model",
+    "## 3. Hands-On Steps",
+    "## 4. Code Pointer",
+    "## 5. Self-Check",
 ]
+HOOK, PICTURE, STEPS, CODE_POINTER, SELF_CHECK = SHAPE
 PRODUCTS = ["Claude", "Anthropic", "OpenAI", "litellm", "Haiku", "Sonnet", "SQLite", "Pydantic"]
 # The title of this one pattern names the library it teaches.
 PRODUCT_TITLES = {"pydantic-validation"}
@@ -28,39 +25,68 @@ def constant(entry, wanted: str) -> str | None:
     return None
 
 
+def part_problems(page: str) -> list[str]:
+    """What the five parts of a lesson page each need."""
+    found = []
+    hook = section(page, HOOK)
+    for label in ("**The problem:**", "**Your goal:**"):
+        if label not in hook:
+            found.append(f'part 1 needs a line that starts "{label}"')
+    picture = section(page, PICTURE)
+    if not re.search(r"^!\[[^\]]*\]\([^)]+\)", picture, re.M) and not mermaid_blocks(picture):
+        found.append("part 2 needs a picture or a diagram")
+    if not re.search(r"^\|[\s:|-]+\|\s*$", picture, re.M):
+        found.append("part 2 needs a table")
+    steps = re.split(r"^### ", section(page, STEPS), flags=re.M)[1:]
+    if not steps:
+        found.append('part 3 needs "### Step N:" headings')
+    for step in steps:
+        title = step.split("\n")[0].strip()
+        if not re.match(r"Step \d+: \S", title):
+            found.append(f'step heading "### {title[:40]}" must read "### Step N: what you do"')
+        if not re.search(r"^(Expect:|\*\*Expect:\*\*)", step, re.M):
+            found.append(f'step "{title[:40]}" has no Expect line')
+        if "**Fix if stuck:**" not in step:
+            found.append(f'step "{title[:40]}" has no "**Fix if stuck:**" line')
+    if not re.search(r"`[^`]+`", section(page, CODE_POINTER)):
+        found.append("part 4 names the files in backticks")
+    check = section(page, SELF_CHECK)
+    for label in ("**Question:**", "**Answer:**", "**Next:**"):
+        if label not in check:
+            found.append(f'part 5 needs a line that starts "{label}"')
+    return found
+
+
 def page_problems(entry, page: str) -> list[str]:
     found = []
-    top = headings(page)
+    top = [h for h in headings(page) if not h.startswith("### ")]
     if not top or top[0] != f"# {entry.title}":
         found.append(f'the first heading must be "# {entry.title}"')
-    for wanted in SHAPE:
-        if top.count(wanted) != 1:
-            found.append(f'needs "{wanted}" exactly once')
-    present = [h for h in top if h in SHAPE]
-    if present != [h for h in SHAPE if h in present]:
-        found.append("headings are out of order")
-    named = "\n".join(top) + section(page, "## The problem")
+    if top[1:] != SHAPE:
+        found.append(f'the ## headings must be exactly "{SHAPE[0]}" to "{SHAPE[-1]}", in order')
+        return found
+    found += part_problems(page)
+    named = "\n".join(top) + section(page, HOOK)
     if entry.slug not in PRODUCT_TITLES:
         found += [
             f'names the product "{p}" in a heading or the problem'
             for p in PRODUCTS if re.search(rf"\b{p}\b", named)
         ]
-    run = section(page, "## Run it")
+    steps = section(page, STEPS)
     for command in (f"uv run lab {entry.slug} naive", f"uv run lab {entry.slug}\n"):
-        if command not in run:
-            found.append(f'"Run it" needs the line: {command.strip()}')
-    prove = section(page, "## Prove it")
+        if command not in steps:
+            found.append(f'"Hands-On Steps" needs the line: {command.strip()}')
     for mode in ("naive", "pattern"):
-        if f"from: docs/runs/{entry.slug}.json#{mode}.value" not in prove:
-            found.append(f'"Prove it" needs the {mode} number with its from-comment')
+        if f"from: docs/runs/{entry.slug}.json#{mode}.value" not in steps:
+            found.append(f'"Hands-On Steps" needs the {mode} number with its from-comment')
     if code_path(entry).exists():
         guard = constant(entry, "GUARD")
-        if not guard or f"`{guard}`" not in prove:
-            found.append(f'"Prove it" must name the guard `{guard}`')
-    if f"uv run pytest tests/promises/{test_path(entry).name}" not in prove:
-        found.append('"Prove it" must give the test command for the break-it step')
-    if "<!-- canvas -->" not in section(page, "## How it works"):
-        found.append('"How it works" needs the drawing block')
+        if not guard or f"`{guard}`" not in steps:
+            found.append(f'"Hands-On Steps" must name the guard `{guard}`')
+    if f"uv run pytest tests/promises/{test_path(entry).name}" not in steps:
+        found.append('"Hands-On Steps" must give the test command for the break-it step')
+    if "<!-- canvas -->" not in section(page, PICTURE):
+        found.append('"Picture & Mental Model" needs the drawing block')
     return found
 
 

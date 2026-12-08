@@ -25,7 +25,7 @@ uv run python scripts/readme.py   # rebuild the README from the roadmap
   `MEASURE`, `BETTER`, `GUARD`, `BROKEN`. Data goes after `# PART 2`.
 - `tests/promises/test_<slug>.py`: plain functions with no arguments, using `fake_model`. They must
   fail when the guard is broken.
-- `docs/patterns/<slug>.md`: copy the headings. New words go in `docs/glossary.md`.
+- `docs/patterns/<slug>.md`: copy the five parts (`## 1. Hook & Goal` to `## 5. Self-Check`). New words go in `docs/glossary.md`.
 
 ## Rules
 
