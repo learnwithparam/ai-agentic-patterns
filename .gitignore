@@ -8,3 +8,4 @@ __pycache__/
 .worktrees/
 .DS_Store
 .agent_state/
+.playwright-cli/
