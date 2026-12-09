@@ -112,7 +112,7 @@ The pattern is in `src/agentic_patterns/patterns/p57_self_timers.py`. The promis
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** A timer is only as good as the day the model picked. Show the day to a person when the sum is
 large.

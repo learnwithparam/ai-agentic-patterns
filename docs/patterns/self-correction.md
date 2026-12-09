@@ -74,7 +74,7 @@ Expect: the same two closing lines. The saved total for the pattern is 15<!-- fr
 
 Add `--case 2` for the other price list.
 
-**Fix if stuck:** A missing row means it failed each time. The line may be unclear. Show it to a person.
+**Fix if stuck:** A missing row means it failed each time. The line can be unclear. Show it to a person.
 
 ### Step 3: Read the numbers
 
@@ -108,7 +108,7 @@ The pattern is in `src/agentic_patterns/patterns/p17b_self_correction.py`. The p
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The check cannot see every error. A row can add up and still read the line wrong. Not
 every row is right in our run.

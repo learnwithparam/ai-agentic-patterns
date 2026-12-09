@@ -6,7 +6,7 @@
 of them repeat the same news.
 
 The first try lets the model decide on each forecast, and code sends at once. A night warning
-that could wait gets lost, since there is no place to hold it. The phone company also loses a
+that can wait gets lost, since there is no place to hold it. The phone company also loses a
 reply. The code tries again, and the farmer gets the same text twice.
 
 **Your goal:** Run both ways on the same job. Compare this count: wrong or missing texts. Then break the [guard](../glossary.md#c-guard) and watch the test fail.
@@ -117,14 +117,14 @@ The pattern is in `src/agentic_patterns/patterns/p58_outbox.py`. The promise tes
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The model still picks the level. A wrong level sends a wrong text, on time and only once. Test
 the levels on old forecasts before you trust them.
 
 A message is known by its area, hazard and level, with no date. The same warning on a later
-day would count as already sent. Add the date before you run this for real.
+day will count as already sent. Add the date before you run this for real.
 
-A new teammate should start quiet. Let it fill the outbox for a while before it may send.
+A new teammate must start quiet. Let it fill the outbox for a while before it can send.
 
 **Next:** Go to [Run an always-on teammate](always-on-teammate.md). It puts the parts on one loop.

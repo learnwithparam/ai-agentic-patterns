@@ -23,7 +23,7 @@ The experts post findings on a shared board. Each one reads the board before pos
 
 1. Each expert posts a label and a log line for each part.
 2. Code accepts a post only if it points at a real log time.
-3. Experts read the board and may change a label.
+3. Experts read the board and can change a label.
 4. The rounds stop when nothing changes, or at a fixed limit.
 
 For example, the water expert sees a pump running too long. Later the board shows a stuck roof vent. The
@@ -74,7 +74,7 @@ Expect: the same two closing lines. The saved total for the pattern is 14<!-- fr
 
 Add `--case 2` for the second fault.
 
-**Fix if stuck:** Experts may still disagree at the last round. The newest accepted label wins.
+**Fix if stuck:** Experts can still disagree at the last round. The newest accepted label wins.
 
 ### Step 3: Read the numbers
 
@@ -108,7 +108,7 @@ The pattern is in `src/agentic_patterns/patterns/p36_blackboard.py`. The promise
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** Rounds cost several times more calls and tokens. The code checks that a log time exists, not
 that it supports the label. Use a board when no single agent sees enough.

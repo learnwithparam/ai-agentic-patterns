@@ -109,9 +109,9 @@ The pattern is in `src/agentic_patterns/patterns/p14_knowledge_retrieval.py`. Th
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
-**Answer:** The guard checks the section name, not the figure. A person should still open the section for a
+**Answer:** The guard checks the section name, not the figure. A person must still open the section for a
 big decision. A short document needs no search at all, so send it whole.
 
 **Next:** Go to [Search until the answer is found](agentic-rag.md). One search is not always enough.

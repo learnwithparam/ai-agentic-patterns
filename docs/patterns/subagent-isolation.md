@@ -100,7 +100,7 @@ The subagents make more calls but use fewer tokens. Each helper reads one quote 
 agent reads all four again at every later request.
 
 This only pays off when the main agent has steps left. Each helper has its own instructions to
-pay for. A talk with only one question would cost more with helpers.
+pay for. A talk with only one question will cost more with helpers.
 
 Expect: the two numbers in the table are the totals saved in `docs/runs/subagent-isolation.json`.
 
@@ -125,7 +125,7 @@ The pattern is in `src/agentic_patterns/patterns/p53_subagent_isolation.py`. The
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** This pattern does not make the sums right. A subagent can price a quote wrong, and the main agent
 cannot check it. The agent can also pick the wrong mover with either version.
@@ -133,7 +133,7 @@ cannot check it. The agent can also pick the wrong mover with either version.
 The main agent only holds a short record. If a later question needs the small print, it must ask a
 helper again. That costs another call.
 
-Use it when the main agent runs for many steps, or when the text would crowd its [window](../glossary.md#c-window). For one
+Use it when the main agent runs for many steps, or when the text will crowd its [window](../glossary.md#c-window). For one
 short job, read the text directly.
 
 **Next:** Go to [Keep memory in files](file-memory.md). It keeps [facts](../glossary.md#c-fact) outside any one history.

@@ -109,11 +109,11 @@ The pattern is in `src/agentic_patterns/patterns/p32_plan_executor.py`. The prom
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** A fixed plan cannot react to surprises until a step fails. Use an agent loop when each move
 depends on what you saw last.
 
-Our rooms are a stand in. Your savings depend on how long the loop would run.
+Our rooms are a stand in. Your savings depend on how long the loop will run.
 
 **Next:** Go to [Reason with observations](react.md). It reads each result before the next move.

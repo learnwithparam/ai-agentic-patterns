@@ -2,7 +2,7 @@
 
 ## 1. Hook & Goal
 
-**The problem:** A museum has been given boxes of old photos. A model reads the note on the back of each one and
+**The problem:** A museum was given boxes of old photos. A model reads the note on the back of each one and
 writes a catalogue record. The job runs for a long time, and the process can be killed.
 
 The first try loops over the photos and saves the catalogue at the end. A kill near the end loses
@@ -116,7 +116,7 @@ The pattern is in `src/agentic_patterns/patterns/p55_long_running_harness.py`. T
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The kill is real, but its timing is chosen, so runs can be compared. The lab needs macOS or
 Linux. The parent process pays for the calls, so its count survives the kill.

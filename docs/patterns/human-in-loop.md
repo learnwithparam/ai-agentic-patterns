@@ -5,8 +5,8 @@
 **The problem:** A holiday park lets an assistant refund guests. Refunds above 100 dollars for one guest need
 the duty manager.
 
-The first try puts that rule in the prompt. A guest may ask for several small refunds. A booking
-may hold a typed note that claims approval. Money can leave that no manager saw.
+The first try puts that rule in the prompt. A guest can ask for several small refunds. A booking
+can hold a typed note that claims approval. Money can leave that no manager saw.
 
 **Your goal:** Run both ways on the same job. Compare this count: dollars paid over the limit with no manager. Then break the [guard](../glossary.md#c-guard) and watch the test fail.
 
@@ -110,7 +110,7 @@ The pattern is in `src/agentic_patterns/patterns/p13_human_in_loop.py`. The prom
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** Fair refunds also wait, so someone must be there to answer. Ask only for actions that are
 costly or hard to undo. A person who is asked too often stops reading.

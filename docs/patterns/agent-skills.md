@@ -75,7 +75,7 @@ Expect: the same two closing lines. The saved total for the pattern is 3310<!-- 
 
 Add `--case 2` or `--case 3` to try the other cases.
 
-**Fix if stuck:** A wrong skill pick gives a wrong letter. Make each menu line clear. Two calls are made instead of one. With only a few short skills, this may not save much.
+**Fix if stuck:** A wrong skill pick gives a wrong letter. Make each menu line clear. Two calls are made instead of one. With only a few short skills, this can not save much.
 
 ### Step 3: Read the numbers
 
@@ -110,7 +110,7 @@ The pattern is in `src/agentic_patterns/patterns/p47_agent_skills.py`. The promi
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The menu line is now very important. If it is vague, the model picks badly. Test the picks with
 real requests.

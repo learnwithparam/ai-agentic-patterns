@@ -109,7 +109,7 @@ The pattern is in `src/agentic_patterns/patterns/p09_learning_adaptation.py`. Th
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The list of fixes grows with each month. Remove old ones when a habit changes. A wrong fix will
 also be copied, so let people delete one.

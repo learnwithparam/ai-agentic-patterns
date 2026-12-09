@@ -109,9 +109,9 @@ The pattern is in `src/agentic_patterns/patterns/p24_workflow_orchestration.py`.
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
-**Answer:** Here a failing service stops before it acts. In real life it may act and then lose the
+**Answer:** Here a failing service stops before it acts. In real life it can act and then lose the
 reply. Then you also need a key that lets the other service spot repeats.
 
 A model call is not needed to keep order.

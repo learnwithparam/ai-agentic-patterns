@@ -6,7 +6,7 @@
 and seats. At the end they ask what the table can eat.
 
 The first try sends only the newest messages, to keep the cost low. The allergy was said long
-ago, so it is gone. The list then offers dishes that could make someone ill.
+ago, so it is gone. The list then offers dishes that can make someone ill.
 
 **Your goal:** Run both ways on the same job. Compare this count: wrong dishes in the answer. Then break the guard and watch the test fail.
 
@@ -77,7 +77,7 @@ Expect: the same two closing lines. The saved total for the pattern is 2<!-- fro
 
 Add `--case 2` or `--case 3` to try the other cases.
 
-**Fix if stuck:** A dish may still be wrong. Read the printed list to see what was noted. The model can miss an allergy in a reading. The guard cannot add what was never found.
+**Fix if stuck:** A dish can still be wrong. Read the printed list to see what was noted. The model can miss an allergy in a reading. The guard cannot add what was never found.
 
 ### Step 3: Read the numbers
 
@@ -111,9 +111,9 @@ The pattern is in `src/agentic_patterns/patterns/p08_memory_management.py`. The 
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** Each reading is one more model call. Keep only [facts](../glossary.md#c-fact) that matter for the job. A person with a bad
-allergy should still be asked again at the table.
+allergy must still be asked again at the table.
 
 **Next:** Go to [Learn from corrections](learning-adaptation.md). It keeps what a person fixes.

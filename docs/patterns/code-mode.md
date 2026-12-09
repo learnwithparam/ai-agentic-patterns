@@ -81,7 +81,7 @@ Add `--case 2` or `--case 3` to try the other cases.
 
 ### Step 3: Read the numbers
 
-There are three sets of bills. Code knows who should get a reminder and in which tone.
+There are three sets of bills. Code knows who will get a reminder and in which tone.
 Both versions pass through the same guard, so a miss is the only way to be wrong. A wrong
 set adds a penalty of 10000 to the tokens used. Lower is better.
 
@@ -115,7 +115,7 @@ The pattern is in `src/agentic_patterns/patterns/p51_code_mode.py`. The promise 
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** You cannot see each step as it happens. Keep actions that change things out of the sandbox. Let
 code check them after, as this lab does.

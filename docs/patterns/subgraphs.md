@@ -111,9 +111,9 @@ The pattern is in `src/agentic_patterns/patterns/p25_subgraphs.py`. The promise 
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
-**Answer:** The model can still miss a line or read it wrong. A person should check refused loans. Use a
-subgraph when the same steps repeat, or when their data should stay inside.
+**Answer:** The model can still miss a line or read it wrong. A person must check refused loans. Use a
+subgraph when the same steps repeat, or when their data must stay inside.
 
 **Next:** Go to [Share a blackboard](blackboard.md). It lets [agents](../glossary.md#c-agent) share what they find.

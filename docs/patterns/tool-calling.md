@@ -19,7 +19,7 @@ head. Some of its totals are wrong.
 
 <!-- /canvas -->
 
-Give the model a tool. This is a function it may ask your code to run.
+Give the model a tool. This is a function it can ask your code to run.
 
 1. The model reads the question and asks for a lookup or a total.
 2. Code runs it on the real records and sends back the result.
@@ -108,7 +108,7 @@ The pattern is in `src/agentic_patterns/patterns/p05_tool_calling.py`. The promi
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** A tool is only as good as its code and its short description. The model can still pick the
 wrong tool or the wrong filter.

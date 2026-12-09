@@ -109,7 +109,7 @@ The pattern is in `src/agentic_patterns/patterns/p50_tool_search.py`. The promis
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The search is now a point of failure. A tool that is never found is never used. Log the searches
 that find nothing.

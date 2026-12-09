@@ -100,7 +100,7 @@ Expect: the two numbers in the table are the totals saved in `docs/runs/generati
 ### Step 4: Break the guard
 
 Now break it. Open the pattern file and find `free_pitch`. Make it return the first pitch when
-it should return nothing. Then run the test:
+it will return nothing. Then run the test:
 
 ```bash
 uv run pytest tests/promises/test_generative_ui.py
@@ -116,7 +116,7 @@ The pattern is in `src/agentic_patterns/patterns/p64_generative_ui.py`. The prom
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** Code can stop bad tags, wrong prices and taken pitches. It cannot make the model pick every
 pitch that fits. A note is still the model's own words.

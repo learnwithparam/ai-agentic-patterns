@@ -111,7 +111,7 @@ The pattern is in `src/agentic_patterns/patterns/p10_mcp.py`. The promise test i
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** You now trust the server's words, and the model reads them. Connect only to servers you trust. A
 new tool can also change data, so check what each one does.

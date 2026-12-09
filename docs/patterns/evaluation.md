@@ -108,7 +108,7 @@ The pattern is in `src/agentic_patterns/patterns/p19a_evaluation.py`. The promis
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** A small gold set can miss things. Add each new failure to it. Equal scores let a change ship,
 so raise that bar if changes are risky.

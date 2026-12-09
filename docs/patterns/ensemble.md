@@ -111,7 +111,7 @@ The pattern is in `src/agentic_patterns/patterns/p42_ensemble.py`. The promise t
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** It costs three times the calls. Held cases need staff time, which our score does not count.
 

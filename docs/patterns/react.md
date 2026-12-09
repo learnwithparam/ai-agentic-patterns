@@ -111,9 +111,9 @@ The pattern is in `src/agentic_patterns/patterns/p34_react.py`. The promise test
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
-**Answer:** These trails are clear, with each record naming the next. A messy trail may treat the two
+**Answer:** These trails are clear, with each record naming the next. A messy trail can treat the two
 versions differently. That was not measured.
 
 Every turn sends the history again, so long trails cost more.

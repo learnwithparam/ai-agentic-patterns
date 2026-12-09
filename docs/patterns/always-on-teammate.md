@@ -25,7 +25,7 @@ This is an always-on agent. One loop holds five parts.
 1. An [inbox](../glossary.md#c-inbox): an event with a seen id is skipped.
 2. Timers: the model sets one, and it comes back later as a new event.
 3. An [outbox](../glossary.md#c-outbox) rule: one message to the parents for each child and topic.
-4. A permission check: only a listed person may collect a child.
+4. A permission check: only a listed person can collect a child.
 5. A trust line: an outside email never gets the door tool.
 
 For example, a note says to wake Leo later. The model sets a timer. When the time comes, the
@@ -80,7 +80,7 @@ Expect: the same two closing lines. The saved total for the pattern is 0<!-- fro
 
 The run prints each timer, skip and action. Add `--case 2` for a second day.
 
-**Fix if stuck:** The model may set no timer for a later duty. The run prints each timer, so look for it. Names must match the list. The door tool asks for a first name only.
+**Fix if stuck:** The model can set no timer for a later duty. The run prints each timer, so look for it. Names must match the list. The door tool asks for a first name only.
 
 ### Step 3: Read the numbers
 
@@ -114,7 +114,7 @@ The pattern is in `src/agentic_patterns/patterns/p61_always_on_teammate.py`. The
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** This lab keeps the inbox and timers in [memory](../glossary.md#c-memory) to stay short. The earlier pages show how to keep
 them on disk.

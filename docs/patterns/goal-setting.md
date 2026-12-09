@@ -106,7 +106,7 @@ The pattern is in `src/agentic_patterns/patterns/p11_goal_setting.py`. The promi
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** You must be able to write each goal as a test. A wish like "make it nice" cannot be
 checked this way.

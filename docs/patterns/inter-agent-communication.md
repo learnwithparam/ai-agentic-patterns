@@ -110,7 +110,7 @@ The pattern is in `src/agentic_patterns/patterns/p15_inter_agent_communication.p
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The gain in the saved run is small, only one field. Plain notes got most fields right
 too. A typed message cannot fix a field the desk heard wrong.

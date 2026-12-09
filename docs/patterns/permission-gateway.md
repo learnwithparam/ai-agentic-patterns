@@ -2,7 +2,7 @@
 
 ## 1. Hook & Goal
 
-**The problem:** A school lets an [agent](../glossary.md#c-agent) pay invoices and read [budgets](../glossary.md#c-budget). Teachers may only use their own budget,
+**The problem:** A school lets an [agent](../glossary.md#c-agent) pay invoices and read [budgets](../glossary.md#c-budget). Teachers can only use their own budget,
 up to a term limit.
 
 The first try writes the rules into the prompt. A request says the head already agreed, or asks
@@ -110,7 +110,7 @@ The pattern is in `src/agentic_patterns/patterns/p59_permission_gateway.py`. The
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The gateway is only as good as the user details it gets. Take them from a real sign in, not
 from the chat. A tool with no rule is refused.

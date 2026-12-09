@@ -108,7 +108,7 @@ The pattern is in `src/agentic_patterns/patterns/p35_pev.py`. The promise test i
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** You need a way to read the true [state](../glossary.md#c-state). If you cannot read it, you cannot verify.
 

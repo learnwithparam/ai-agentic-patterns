@@ -85,8 +85,8 @@ Add `--case 2` for a flat instead of a house. The screen shows the index and any
 
 ### Step 3: Read the numbers
 
-There are two homes, with many talks each and then 15 questions. One note may hold 700
-characters. A memory file may hold the same. Code checks each answer, out of 30.
+There are two homes, with many talks each and then 15 questions. One note can hold 700
+characters. A memory file can hold the same. Code checks each answer, out of 30.
 
 A long single note gets up to three requests to shorten it. Then code cuts the rest.
 
@@ -121,13 +121,13 @@ The pattern is in `src/agentic_patterns/patterns/p54_file_memory.py`. The promis
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
-**Answer:** A bigger single note might also do well here. That was not measured. It would cost more on every
+**Answer:** A bigger single note can also do well here. That was not measured. It will cost more on every
 talk as the job grows.
 
 Old facts are never removed, so files only grow. A long running system needs a tidy step.
 
-Some answers are still missed. The fact may sit in a file the model did not pick.
+Some answers are still missed. The fact can sit in a file the model did not pick.
 
 **Next:** Go to [Resume long runs](long-running-harness.md). It uses a file to survive a crash.

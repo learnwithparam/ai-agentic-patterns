@@ -109,7 +109,7 @@ The pattern is in `src/agentic_patterns/patterns/p21_exploration_discovery.py`. 
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The first try is not steady. On some runs the one big question finds every cause too. Run it more
 than once before you trust the gap. In our run each version missed a whole case at least once.

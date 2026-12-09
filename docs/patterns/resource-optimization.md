@@ -76,7 +76,7 @@ Expect: the same two closing lines. The saved total for the pattern is 4244<!-- 
 The run shows who filed each letter and how many tokens came from the cache. Try `--case 2`
 and `--case 3`.
 
-**Fix if stuck:** A short block is not cached. If the cache count stays at zero, the block may be too small. The cache fades after a quiet spell. The first call after that pays full price.
+**Fix if stuck:** A short block is not cached. If the cache count stays at zero, the block can be too small. The cache fades after a quiet spell. The first call after that pays full price.
 
 ### Step 3: Read the numbers
 
@@ -112,7 +112,7 @@ The pattern is in `src/agentic_patterns/patterns/p16_resource_optimization.py`. 
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The small model judges how hard a letter is. It can be sure and wrong. Check a sample of easy
 letters by hand.

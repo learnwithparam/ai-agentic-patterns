@@ -108,9 +108,9 @@ The pattern is in `src/agentic_patterns/patterns/p45_cellular_automata.py`. The 
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
-**Answer:** This job has an exact method, so code should do it. The model is still useful for reading
+**Answer:** This job has an exact method, so code must do it. The model is still useful for reading
 what the picker wants. Cellular rules suit grids. They do not suit open ended judgement.
 
 **Next:** Go to [Talk across agents with A2A](a2a-protocol.md). It talks to an [agent](../glossary.md#c-agent) that another company runs.

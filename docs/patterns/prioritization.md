@@ -72,7 +72,7 @@ Expect: the same two closing lines. The saved total for the pattern is 0<!-- fro
 
 The run prints the points for each job. Add `--case 2` for a second morning.
 
-**Fix if stuck:** A job missing from the model's facts drops off the list. Compare the count with your messages. The model may read a past leak as a current one. Check the facts when a rank looks odd.
+**Fix if stuck:** A job missing from the model's facts drops off the list. Compare the count with your messages. The model can read a past leak as a current one. Check the facts when a rank looks odd.
 
 ### Step 3: Read the numbers
 
@@ -106,7 +106,7 @@ The pattern is in `src/agentic_patterns/patterns/p20_prioritization.py`. The pro
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The rules are only as fair as you write them. A job with low points can wait for ever. The
 points for waiting days help, so watch the oldest job.

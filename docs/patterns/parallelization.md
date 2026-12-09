@@ -109,7 +109,7 @@ The pattern is in `src/agentic_patterns/patterns/p03_parallelization.py`. The pr
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** You pay for the same number of calls. You only save time. Your times will differ from
 ours, because the network changes.

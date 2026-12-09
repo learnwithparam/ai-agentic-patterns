@@ -110,10 +110,10 @@ The pattern is in `src/agentic_patterns/patterns/p41_graph_memory.py`. The promi
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** Building the graph costs one large call. In our run it used fewer calls but a few more tokens.
-Try pasting the notes first. A graph may pay off with many more questions about the same notes.
+Try pasting the notes first. A graph can pay off with many more questions about the same notes.
 Build it again when the notes change.
 
 **Next:** Go to [Connect tools over MCP](mcp.md). It lets an app find [tools](../glossary.md#c-tool) on a server.

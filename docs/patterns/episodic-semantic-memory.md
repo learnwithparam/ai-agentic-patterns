@@ -5,7 +5,7 @@
 **The problem:** A pet clinic keeps notes on a dog. Some notes say what is true now, like the food. Others say
 what happened, like a sick visit.
 
-The first try fetches notes that share words with the question. It may fetch old food, or miss
+The first try fetches notes that share words with the question. It can fetch old food, or miss
 some visits. Then the count and the answer are wrong.
 
 **Your goal:** Run both ways on the same job. Compare this count: correct answers about the pet. Then break the [guard](../glossary.md#c-guard) and watch the test fail.
@@ -76,7 +76,7 @@ Expect: the same two closing lines. The saved total for the pattern is 6<!-- fro
 
 Add `--case 2` or `--case 3` to try the other cases.
 
-**Fix if stuck:** A missing answer may mean the note was not sorted into either kind. New kinds of fact or event need to be added to the lists in the code.
+**Fix if stuck:** A missing answer can mean the note was not sorted into either kind. New kinds of fact or event need to be added to the lists in the code.
 
 ### Step 3: Read the numbers
 
@@ -110,7 +110,7 @@ The pattern is in `src/agentic_patterns/patterns/p37_episodic_semantic_memory.py
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** Sorting costs calls before anyone asks a question. It pays off when the notes are read many
 times. Keep the first notes too, so you can sort them again.

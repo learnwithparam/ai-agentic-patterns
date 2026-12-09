@@ -5,7 +5,7 @@
 **The problem:** A housing office wants a summary of tenant complaints. The text holds names, phone numbers
 and email addresses.
 
-The first try asks the model to leave them out. The summary may look clean. The details were
+The first try asks the model to leave them out. The summary can look clean. The details were
 already sent.
 
 **Your goal:** Run both ways on the same job. Compare this count: personal details sent to the model. Then break the [guard](../glossary.md#c-guard) and watch the test fail.
@@ -107,7 +107,7 @@ The pattern is in `src/agentic_patterns/patterns/p33_anonymization.py`. The prom
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** This is not full privacy. A name that is not on the list gets through. Flat numbers are left
 as they are, and a story can still point to a person. Check the law that applies to you.

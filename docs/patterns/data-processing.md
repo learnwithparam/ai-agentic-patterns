@@ -108,7 +108,7 @@ The pattern is in `src/agentic_patterns/patterns/p31_data_processing.py`. The pr
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The form limits what people can ask. That is also what keeps it safe. Show the query beside the
 figure, so the owner can see what was counted.

@@ -25,7 +25,7 @@ This is a state machine. A table in code lists every allowed move.
 2. Code looks up the current state and that event in the table.
 3. The car moves only when the right person reported it.
 
-For example, a customer says payment is done. Only the office may report that.
+For example, a customer says payment is done. Only the office can report that.
 
 ```mermaid
 sequenceDiagram
@@ -71,7 +71,7 @@ Expect: the same two closing lines. The saved total for the pattern is 27<!-- fr
 
 Add `--case 2` or `--case 3` to try the other cases.
 
-**Fix if stuck:** If a car does not move, check who sent the message. The table may not allow that person.
+**Fix if stuck:** If a car does not move, check who sent the message. The table can not allow that person.
 
 ### Step 3: Read the numbers
 
@@ -105,7 +105,7 @@ The pattern is in `src/agentic_patterns/patterns/p26_state_machines.py`. The pro
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** Much of the gap in our saved run comes from one car. On the other cars both versions did
 about as well.

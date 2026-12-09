@@ -76,7 +76,7 @@ Expect: the same two closing lines. The saved total for the pattern is 9<!-- fro
 
 Add `--case 2` for the old mill quarter.
 
-**Fix if stuck:** A block may be missing at the end. It never passed, so the code left it out.
+**Fix if stuck:** A block can be missing at the end. It never passed, so the code left it out.
 
 ### Step 3: Read the numbers
 
@@ -110,9 +110,9 @@ The pattern is in `src/agentic_patterns/patterns/p07_multi_agent.py`. The promis
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** This costs many more calls than one prompt. A left out block still leaves a gap, so a person
-should read the leaflet. Use many agents when the parts do not depend on each other.
+will read the leaflet. Use many agents when the parts do not depend on each other.
 
 **Next:** Go to [Pass typed messages](inter-agent-communication.md). It shows how agents hand work to each other safely.

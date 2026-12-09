@@ -5,7 +5,7 @@
 **The problem:** A garden shop answers questions from a short [fact](../glossary.md#c-fact) sheet. Some questions go past the sheet,
 such as a pet the sheet never names.
 
-The first try says to refer when unsure. The model can be sure when it should not be. It may
+The first try says to refer when unsure. The model can be sure when it must not be. It can
 turn a fact about cats into advice about dogs.
 
 **Your goal:** Run both ways on the same job. Compare this count: questions handled safely. Then break the [guard](../glossary.md#c-guard) and watch the test fail.
@@ -74,7 +74,7 @@ Expect: the same two closing lines. The saved total for the pattern is 9<!-- fro
 
 Add `--case 2` or `--case 3` for other customers.
 
-**Fix if stuck:** A question may go to staff although the sheet could answer it. The check is strict.
+**Fix if stuck:** A question can go to staff although the sheet can answer it. The check is strict.
 
 ### Step 3: Read the numbers
 
@@ -108,7 +108,7 @@ The pattern is in `src/agentic_patterns/patterns/p46_reflexive_metacognitive.py`
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** A person wrote the list of what each line covers. A big sheet needs a better way to keep it.
 The check does not prove the answer follows from the line.

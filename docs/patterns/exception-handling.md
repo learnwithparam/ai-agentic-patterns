@@ -77,7 +77,7 @@ Expect: the same two closing lines. The saved total for the pattern is 10<!-- fr
 
 The run prints each failure and what the code did. Try `--case 2` and `--case 3`.
 
-**Fix if stuck:** Your own system may not say which kind of failure it was. Then treat it as unknown. An unknown failure should go to a person, not into a loop.
+**Fix if stuck:** Your own system can not say which kind of failure it was. Then treat it as unknown. An unknown failure must go to a person, not into a loop.
 
 ### Step 3: Read the numbers
 
@@ -111,11 +111,11 @@ The pattern is in `src/agentic_patterns/patterns/p12_exception_handling.py`. The
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The look before booking needs a system that can answer it. If yours cannot, send a [message key](../glossary.md#c-message-key)
 with the booking.
 
-This lab retries at once. A real system should wait a little longer each time.
+This lab retries at once. A real system must wait a little longer each time.
 
 **Next:** Go to [Cut model cost](resource-optimization.md). It spends less on each job.

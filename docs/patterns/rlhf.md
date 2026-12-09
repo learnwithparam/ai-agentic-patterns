@@ -117,10 +117,10 @@ The pattern is in `src/agentic_patterns/patterns/p44_rlhf.py`. The promise test 
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The patients here are checks written in code. So the reward model can only learn what the code
-already knows. With real people, you would collect their picks.
+already knows. With real people, you will collect their picks.
 
 Training happens on your machine in under a second. The cost is in the practice texts.
 

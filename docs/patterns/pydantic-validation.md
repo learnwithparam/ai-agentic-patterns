@@ -108,7 +108,7 @@ The pattern is in `src/agentic_patterns/patterns/p22_pydantic_validation.py`. Th
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The checks only find fields that disagree. A record can agree with itself and still be
 wrong. That is why not every record is right in our run.

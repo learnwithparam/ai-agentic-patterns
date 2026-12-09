@@ -78,7 +78,7 @@ Expect: the same two closing lines. The saved total for the pattern is 3<!-- fro
 
 Add `--case 2` or `--case 3` to try the other cases.
 
-**Fix if stuck:** The model may click one spot again and again. Check that your screen shows a change. Our first screen had no cursor in the box, and the model got stuck there. Code stops after a set number of actions. Look at the printed actions to see where it stuck.
+**Fix if stuck:** The model can click one spot again and again. Check that your screen shows a change. Our first screen had no cursor in the box, and the model got stuck there. Code stops after a set number of actions. Look at the printed actions to see where it stuck.
 
 ### Step 3: Read the numbers
 
@@ -112,7 +112,7 @@ The pattern is in `src/agentic_patterns/patterns/p63_computer_use.py`. The promi
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The program here is drawn by code and is very plain. A real screen is busier and harder.
 The macro costs nothing to run. Use a real way in, such as a tool, when there is one.

@@ -110,9 +110,9 @@ The pattern is in `src/agentic_patterns/patterns/p49_mcp_server.py`. The promise
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
-**Answer:** Build tools around questions, not around tables. Every new kind of question may need a new field.
+**Answer:** Build tools around questions, not around tables. Every new kind of question can need a new field.
 Keep writes in separate tools, so you can check them.
 
 **Next:** Go to [Search a large tool set](tool-search.md). It helps when tools pile up.

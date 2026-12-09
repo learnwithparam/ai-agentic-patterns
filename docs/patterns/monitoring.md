@@ -78,7 +78,7 @@ Expect: the same two closing lines. The saved total for the pattern is 11<!-- fr
 
 The run prints each step of each chat. Try `--case 2` and `--case 3`.
 
-**Fix if stuck:** The helper may word its answer in a new way each run. The word check moves with it. The trace check does not. A price written in words is not caught. Add that rule if your helper does it.
+**Fix if stuck:** The helper can word its answer in a new way each run. The word check moves with it. The trace check does not. A price written in words is not caught. Add that rule if your helper does it.
 
 ### Step 3: Read the numbers
 
@@ -112,7 +112,7 @@ The pattern is in `src/agentic_patterns/patterns/p19b_monitoring.py`. The promis
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** A trace holds what customers typed. Keep it private and delete it in time.
 

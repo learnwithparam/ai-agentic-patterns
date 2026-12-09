@@ -108,7 +108,7 @@ The pattern is in `src/agentic_patterns/patterns/p40_meta_controller.py`. The pr
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** Results change from run to run, and a single run can come out level. A held listing still needs a
 person to finish it. The controller here is plain code, which is enough when rules are clear.

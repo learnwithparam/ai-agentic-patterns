@@ -106,7 +106,7 @@ The pattern is in `src/agentic_patterns/patterns/p02_routing.py`. The promise te
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** This makes two calls for each message, so it can be slower. It saves money only when the
 rules are long. With a few lines of rules, one prompt is fine.

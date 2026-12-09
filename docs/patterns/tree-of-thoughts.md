@@ -110,7 +110,7 @@ The pattern is in `src/agentic_patterns/patterns/p38_tree_of_thoughts.py`. The p
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** Search costs many more calls than one request. It does not promise a perfect plan.
 

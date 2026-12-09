@@ -71,7 +71,7 @@ Expect: the same two closing lines. The saved total for the pattern is 3<!-- fro
 
 Add `--case 2` or `--case 3` to try the other cases.
 
-**Fix if stuck:** Print the search words. A wrong book often means a wrong word was kept. This search only matches words. A smarter search may need less rewriting.
+**Fix if stuck:** Print the search words. A wrong book often means a wrong word was kept. This search only matches words. A smarter search can need less rewriting.
 
 ### Step 3: Read the numbers
 
@@ -105,7 +105,7 @@ The pattern is in `src/agentic_patterns/patterns/p29_query_rewriter.py`. The pro
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The rewrite adds one call to each search. It can also drop a word the reader still wants. Show
 people what you searched for, so they can fix it.

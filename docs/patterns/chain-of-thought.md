@@ -109,7 +109,7 @@ The pattern is in `src/agentic_patterns/patterns/p17a_chain_of_thought.py`. The 
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** Try the plain request first. Add the steps only when you can measure a gain. A reply that is
 forced into one number field gives the model no room to work.

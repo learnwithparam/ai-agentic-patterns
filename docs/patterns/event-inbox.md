@@ -85,7 +85,7 @@ Watch for the restart in both. Add `--case 2` for an early morning at the same s
 ### Step 3: Read the numbers
 
 There are two nights of alerts. The server restarts once in each, and some alerts are sent
-twice. Code counts messages that should not have gone, plus messages that never did.
+twice. Code counts messages that must not have gone, plus messages that never did.
 
 | Version | Wrong or missing messages |
 | --- | --- |
@@ -114,7 +114,7 @@ The pattern is in `src/agentic_patterns/patterns/p56_event_inbox.py`. The promis
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** A crash can also hit after the action and before the mark. Then the action runs again. The
 [outbox](../glossary.md#c-outbox) pattern deals with that.

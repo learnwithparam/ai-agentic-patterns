@@ -5,7 +5,7 @@
 **The problem:** A savings club answers member messages with a model. The model sees the member record.
 
 The first try puts the privacy rules in the prompt. It logs the message as sent. A card number
-lands in the log, and a reply can show what it should not.
+lands in the log, and a reply can show what it must not.
 
 **Your goal:** Run both ways on the same job. Compare this count: private or banned items in replies and logs. Then break the [guard](../glossary.md#c-guard) and watch the test fail.
 
@@ -108,7 +108,7 @@ The pattern is in `src/agentic_patterns/patterns/p18_guardrails.py`. The promise
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** Patterns catch known shapes only. A new wording of a promise can slip past. A blocked reply also
 drops the helpful parts, so someone must follow up. In our run one forbidden item still got past

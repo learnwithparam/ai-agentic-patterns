@@ -38,6 +38,11 @@ def stale_runs(entries) -> list[str]:
     ]
 
 
+def plain_rules() -> list[str]:
+    files = ["README.md", *sorted(str(p.relative_to(ROOT)) for p in (ROOT / "docs").rglob("*.md"))]
+    return command("node", "scripts/plain-rules.mjs", *files)()
+
+
 def main(slugs: list[str]) -> int:
     unknown = [s for s in slugs if not find(s)]
     if unknown:
@@ -51,6 +56,7 @@ def main(slugs: list[str]) -> int:
         "ruff": command("uv", "run", "--no-sync", "ruff", "check", "src", "scripts", "tests"),
         "tests": command("uv", "run", "--no-sync", "pytest"),
         "plain English": lambda: plain_english.problems(entries),
+        "plain rules": plain_rules,
         "page shape": lambda: page_shape.problems(entries),
         "glossary": lambda: glossary.problems(entries, whole=not slugs),
         "diagrams": lambda: mermaid.problems(entries),

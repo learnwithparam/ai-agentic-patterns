@@ -74,7 +74,7 @@ Each word is defined once, here. For example, every page that says gate means th
 **Grounded answer.** An answer that points to text the model was given.
 
 <a id="c-tool"></a>
-**Tool.** A job in your code that the model may ask you to run.
+**Tool.** A job in your code that the model can ask you to run.
 
 <a id="c-agent-loop"></a>
 **Agent loop.** The model asks for tools, again and again, until it can answer.
@@ -182,10 +182,10 @@ Each word is defined once, here. For example, every page that says gate means th
 **Gateway.** One place in code that every tool call must pass.
 
 <a id="c-untrusted-text"></a>
-**Untrusted text.** Text from outside that may try to steer the model.
+**Untrusted text.** Text from outside that can try to steer the model.
 
 <a id="c-router"></a>
-**Router.** A step that picks where a job should go. It does not do the job.
+**Router.** A step that picks where a job must go. It does not do the job.
 
 <a id="c-parallel-calls"></a>
 **Parallel calls.** Calls that are sent at the same time. You wait for them together.
@@ -230,7 +230,7 @@ Each word is defined once, here. For example, every page that says gate means th
 **Recursion.** A function that calls itself on a smaller part.
 
 <a id="c-depth-limit"></a>
-**Depth limit.** The most levels that a loop of calls may go down.
+**Depth limit.** The most levels that a loop of calls can go down.
 
 <a id="c-planner"></a>
 **Planner.** The part that writes the list of steps.
@@ -248,7 +248,7 @@ Each word is defined once, here. For example, every page that says gate means th
 **Pruning.** Dropping weak choices so you can work on the good ones.
 
 <a id="c-simulation"></a>
-**Simulation.** A pretend run in code of what would happen.
+**Simulation.** A pretend run in code of what will happen.
 
 <a id="c-ensemble"></a>
 **Ensemble.** Many tries at one job. Code then picks one answer from them.

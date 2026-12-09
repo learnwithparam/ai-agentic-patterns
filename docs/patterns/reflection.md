@@ -27,7 +27,7 @@ This is reflection. The model checks its own draft, then writes it again.
 4. The model rewrites the draft. This can happen two times.
 5. Every rewrite is judged, the last one too. The draft with the fewest failed rules wins.
 
-For example, a review may find an exclamation mark. The rewrite takes it out.
+For example, a review can find an exclamation mark. The rewrite takes it out.
 
 ```mermaid
 sequenceDiagram
@@ -110,7 +110,7 @@ The pattern is in `src/agentic_patterns/patterns/p04_reflection.py`. The promise
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The review is the model judging itself. It can miss things or complain about good text.
 When code can check a rule, let code check it.

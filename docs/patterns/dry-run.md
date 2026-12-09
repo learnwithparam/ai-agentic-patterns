@@ -2,7 +2,7 @@
 
 ## 1. Hook & Goal
 
-**The problem:** A club wants to clean its mailing list. Paid members must stay. Others may go only for clear
+**The problem:** A club wants to clean its mailing list. Paid members must stay. Others can go only for clear
 reasons.
 
 The first try asks the model which rows to remove, and removes them. One wrong pick deletes a
@@ -23,7 +23,7 @@ The model makes a [plan](../glossary.md#c-plan), and a dry run shows it first.
 
 1. The model lists the rows to remove.
 2. Code checks each row against the club's reasons.
-3. You see what would go and what is protected.
+3. You see what will go and what is protected.
 4. Only after your approval are the safe rows removed.
 
 For example, the plan includes someone who opened mail lately. The dry run marks that row as not removed
@@ -79,7 +79,7 @@ Add `--case 2` for the second list.
 
 ### Step 3: Read the numbers
 
-There are two lists, and each runs three times. Code counts members removed who should have
+There are two lists, and each runs three times. Code counts members removed who must have
 stayed. Lower is better.
 
 | Version | Members wrongly removed |
@@ -109,7 +109,7 @@ The pattern is in `src/agentic_patterns/patterns/p43_dry_run.py`. The promise te
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The gap in the saved run is four members over six runs. The dry run protects only against rules
 you wrote. A life member note, for one, needs a rule or a careful reader.

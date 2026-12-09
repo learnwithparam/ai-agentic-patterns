@@ -117,7 +117,7 @@ The pattern is in `src/agentic_patterns/patterns/p52_context_compaction.py`. The
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** These calls are short enough to send whole. The limit is small on purpose, so you can see the
 problem. If your whole history fits and costs little, send it all.

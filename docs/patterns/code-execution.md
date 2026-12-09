@@ -108,7 +108,7 @@ The pattern is in `src/agentic_patterns/patterns/p28_code_execution.py`. The pro
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** This sandbox stops mistakes, not attackers. Use a container or a virtual machine for code you do
 not trust. Never give the program your keys or files.

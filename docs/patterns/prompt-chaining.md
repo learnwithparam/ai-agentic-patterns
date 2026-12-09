@@ -80,7 +80,7 @@ Add `--case 2` for a garden wedding, or `--case 3` for a school fair.
 
 ### Step 3: Read the numbers
 
-The shop has three client messages. Each letter should hold four correct figures. Code counts the
+The shop has three client messages. Each letter must hold four correct figures. Code counts the
 figures that match the true order, out of 12.
 
 In this run the pattern did not win. One big prompt got every figure right too. On other runs it
@@ -114,7 +114,7 @@ The pattern is in `src/agentic_patterns/patterns/p01_prompt_chaining.py`. The pr
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The steps cost more calls than one prompt. They also take longer. Use a chain when you can check
 the work between steps. Skip it when one short prompt already passes your test.

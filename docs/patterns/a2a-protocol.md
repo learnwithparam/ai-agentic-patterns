@@ -5,7 +5,7 @@
 **The problem:** A shipper asks a freight partner for a price. The partner runs its own [agent](../glossary.md#c-agent). Some quotes
 need time, some need an answer, and some are refused.
 
-The first try sends the load and takes a price from the first reply. That reply may only be a
+The first try sends the load and takes a price from the first reply. That reply can only be a
 status note with a rough rate. The shipper then [plans](../glossary.md#c-plan) with the wrong figure.
 
 **Your goal:** Run both ways on the same job. Compare this count: correct quotes. Then break the [guard](../glossary.md#c-guard) and watch the test fail.
@@ -112,9 +112,9 @@ The pattern is in `src/agentic_patterns/patterns/p62_a2a_protocol.py`. The promi
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
-**Answer:** The model answers the partner's yes or no question, so check what it may promise. A real
+**Answer:** The model answers the partner's yes or no question, so check what it can promise. A real
 partner needs sign in and longer waits between checks. This lab has neither. It also
 does not use streams or push notices.
 

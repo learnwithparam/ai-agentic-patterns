@@ -5,7 +5,7 @@
 **The problem:** A caterer costs a wedding weekend. There are three meals and eight cost lines for each,
 from food to the bar.
 
-The first try asks one big question for the whole weekend. You might expect it to slip on some
+The first try asks one big question for the whole weekend. You can expect it to slip on some
 lines. In our run it did very well.
 
 **Your goal:** Run both ways on the same job. Compare this count: cost lines that are right. Then break the [guard](../glossary.md#c-guard) and watch the test fail.
@@ -112,7 +112,7 @@ The pattern is in `src/agentic_patterns/patterns/p17c_problem_decomposition.py`.
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The small questions used far more calls and tokens. They gave no clear gain here. Try one
 question first and measure it.

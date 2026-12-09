@@ -22,7 +22,7 @@ rules.
 Ask for a plan first, as data. Each job lists who does it and each dependency.
 
 1. The model lists every job, who does it, and what must be done first. It picks no days.
-2. Code checks the plan. No job may be missing and no jobs may wait in a circle.
+2. Code checks the plan. No job can be missing and no jobs can wait in a circle.
 3. Code tries days until every rule fits.
 
 For example, the oven cannot be lit before the gas check. The plan says so.
@@ -105,7 +105,7 @@ The pattern is in `src/agentic_patterns/patterns/p06_planning.py`. The promise t
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The code can only keep rules that are in the plan. If the model misreads the notes, the
 week can still be wrong.

@@ -5,7 +5,7 @@
 **The problem:** A florist orders roses for a week. Too many roses die in the cooler. Too few means lost
 sales.
 
-The first try asks for an order and sends it. Nobody checks what the order would do.
+The first try asks for an order and sends it. Nobody checks what the order will do.
 
 **Your goal:** Run both ways on the same job. Compare this count: dollars lost to waste and missed sales. Then break the [guard](../glossary.md#c-guard) and watch the test fail.
 
@@ -107,7 +107,7 @@ The pattern is in `src/agentic_patterns/patterns/p39_mental_loop.py`. The promis
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** Most of the gain in our run comes from one week. One week came out the same either way.
 

@@ -109,7 +109,7 @@ The pattern is in `src/agentic_patterns/patterns/p30_relevancy_check.py`. The pr
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** One check per notice means more calls and more waiting. In our run the first try missed the same
 question each time. It handled the others by itself. Use it when a wrong answer is costly.

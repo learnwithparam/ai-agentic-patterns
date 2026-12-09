@@ -76,7 +76,7 @@ Expect: the same two closing lines. The saved total for the pattern is 3<!-- fro
 
 Add `--case 2` or `--case 3` to try the other cases.
 
-**Fix if stuck:** The model may stop too early. Read the printed searches to see where it stopped. An answer that starts with another number is counted as wrong. Ask for the years first.
+**Fix if stuck:** The model can stop too early. Read the printed searches to see where it stopped. An answer that starts with another number is counted as wrong. Ask for the years first.
 
 ### Step 3: Read the numbers
 
@@ -110,7 +110,7 @@ The pattern is in `src/agentic_patterns/patterns/p23_agentic_rag.py`. The promis
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** Each search costs one more call. Use a loop only when one search is not enough. Always set a
 limit, or a confused model can search for ever.

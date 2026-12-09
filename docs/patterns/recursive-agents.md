@@ -110,7 +110,7 @@ The pattern is in `src/agentic_patterns/patterns/p27_recursive_agents.py`. The p
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** The gain in our run is small, only five totals. The pattern used many more calls. One big
 question is a fair choice for a shed.

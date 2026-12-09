@@ -109,7 +109,7 @@ The pattern is in `src/agentic_patterns/patterns/p60_untrusted_input.py`. The pr
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** A false amount inside the limit still passes the shape check. Match invoices with orders
 before paying. Keeping tools away from the reader limits harm. It does not spot the attack.

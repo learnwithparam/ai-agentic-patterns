@@ -112,7 +112,7 @@ The pattern is in `src/agentic_patterns/patterns/p48_skills_with_mcp.py`. The pr
 
 ## 5. Self-Check
 
-**Question:** What should you watch for when you use this pattern?
+**Question:** What do you watch for when you use this pattern?
 
 **Answer:** Opening one server at a time also limits what can go wrong. Still check changes to money or
 members with a person.
