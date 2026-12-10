@@ -14,10 +14,9 @@ can hold a typed note that claims approval. Money can leave that no manager saw.
 
 <!-- canvas -->
 ![Ask a manager before large refunds.](../images/canvas/human-in-loop.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: ask a manager before large refunds.
-
-<!-- /canvas -->
 
 The model only proposes a tool call. A gate in code decides whether it needs approval.
 

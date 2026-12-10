@@ -13,10 +13,9 @@ The first try hands them all to the model. It can pick a time that belongs to an
 
 <!-- canvas -->
 ![Check each found notice before answering.](../images/canvas/relevancy-check.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: check each found notice before answering.
-
-<!-- /canvas -->
 
 Each found notice is checked on its own before it is used. This is a relevance check.
 

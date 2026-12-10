@@ -14,10 +14,9 @@ length rule or lose a fact. Nobody sees it until a visitor does.
 
 <!-- canvas -->
 ![Split a tour leaflet across writer agents.](../images/canvas/multi-agent.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: split a tour leaflet across writer agents.
-
-<!-- /canvas -->
 
 The job is split. Each agent has one small task, and code checks each result.
 

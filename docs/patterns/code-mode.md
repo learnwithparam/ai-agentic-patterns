@@ -14,10 +14,9 @@ whole history again. The tokens pile up.
 
 <!-- canvas -->
 ![Write code that calls tools.](../images/canvas/code-mode.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: write code that calls tools.
-
-<!-- /canvas -->
 
 The model writes one program that calls the tools. This is code mode.
 

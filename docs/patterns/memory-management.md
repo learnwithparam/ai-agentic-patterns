@@ -14,10 +14,9 @@ ago, so it is gone. The list then offers dishes that can make someone ill.
 
 <!-- canvas -->
 ![Manage conversation memory.](../images/canvas/memory-management.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: manage conversation memory.
-
-<!-- /canvas -->
 
 Only the newest messages are sent. We call this the window. Before an old message leaves the
 window, the model reads it for allergies. Your code stores them as memory.

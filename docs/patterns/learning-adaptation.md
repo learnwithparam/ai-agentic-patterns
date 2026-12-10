@@ -14,10 +14,9 @@ never hears about the fix, so it makes the same mistake again.
 
 <!-- canvas -->
 ![Reuse past fixes when filing costs.](../images/canvas/learning-adaptation.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: reuse past fixes when filing costs.
-
-<!-- /canvas -->
 
 Each correction is saved. The next request shows the saved ones to the model.
 

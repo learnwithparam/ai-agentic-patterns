@@ -14,10 +14,9 @@ plan breaks rules.
 
 <!-- canvas -->
 ![Search several seating plans table by table.](../images/canvas/tree-of-thoughts.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: search several seating plans table by table.
-
-<!-- /canvas -->
 
 Grow a tree of choices. Each branch is one way to fill the next table.
 

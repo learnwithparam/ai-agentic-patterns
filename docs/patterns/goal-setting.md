@@ -13,10 +13,9 @@ The first try puts all the wishes in one request. The plan looks fine. It misses
 
 <!-- canvas -->
 ![Check a study plan against clear goals.](../images/canvas/goal-setting.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: check a study plan against clear goals.
-
-<!-- /canvas -->
 
 Write each wish as a goal check in code. A goal check says yes or no.
 

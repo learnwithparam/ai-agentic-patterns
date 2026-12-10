@@ -14,10 +14,9 @@ some visits. Then the count and the answer are wrong.
 
 <!-- canvas -->
 ![Separate events from facts.](../images/canvas/episodic-semantic-memory.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: separate events from facts.
-
-<!-- /canvas -->
 
 The notes are sorted into two kinds. A fact is true until it changes. An event happened once.
 

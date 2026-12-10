@@ -14,10 +14,9 @@ and button. One wrong tag reaches the customer as it is.
 
 <!-- canvas -->
 ![Generate screens from typed blocks.](../images/canvas/generative-ui.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: generate screens from typed blocks.
-
-<!-- /canvas -->
 
 This is a generated screen. The model picks the parts and code draws them.
 

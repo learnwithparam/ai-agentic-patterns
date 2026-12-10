@@ -14,10 +14,9 @@ sure. Several figures still come out wrong.
 
 <!-- canvas -->
 ![Run model code safely.](../images/canvas/code-execution.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: run model code safely.
-
-<!-- /canvas -->
 
 The model writes a short program. Your code runs it in a sandbox and checks the result.
 

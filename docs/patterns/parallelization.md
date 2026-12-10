@@ -14,10 +14,9 @@ any other text, so the waiting is wasted.
 
 <!-- canvas -->
 ![Run separate writing jobs at once.](../images/canvas/parallelization.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: run separate writing jobs at once.
-
-<!-- /canvas -->
 
 These are parallel calls. This is also called fan out.
 

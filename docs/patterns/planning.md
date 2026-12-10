@@ -14,10 +14,9 @@ rules.
 
 <!-- canvas -->
 ![Plan the week before picking any days.](../images/canvas/planning.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: plan the week before picking any days.
-
-<!-- /canvas -->
 
 Ask for a plan first, as data. Each job lists who does it and each dependency.
 

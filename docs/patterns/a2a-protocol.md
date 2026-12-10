@@ -14,10 +14,9 @@ status note with a rough rate. The shipper then [plans](../glossary.md#c-plan) w
 
 <!-- canvas -->
 ![Follow a partner task with A2A.](../images/canvas/a2a-protocol.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: follow a partner task with A2A.
-
-<!-- /canvas -->
 
 Both sides use the official A2A library. The partner is a real server on your own machine.
 What it answers is fixed for each case, so runs can be compared.

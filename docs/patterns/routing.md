@@ -14,10 +14,9 @@ message. You pay for each token it reads, even for rules it does not need.
 
 <!-- canvas -->
 ![Route each message to one desk.](../images/canvas/routing.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: route each message to one desk.
-
-<!-- /canvas -->
 
 A router picks the desk first. Only that desk's rules go with the message.
 

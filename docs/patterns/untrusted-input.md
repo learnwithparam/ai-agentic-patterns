@@ -14,10 +14,9 @@ details or pay now. All actions in this lab are pretend.
 
 <!-- canvas -->
 ![Isolate supplier emails from your tools.](../images/canvas/untrusted-input.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: isolate supplier emails from your tools.
-
-<!-- /canvas -->
 
 The model that reads untrusted text gets no tools.
 

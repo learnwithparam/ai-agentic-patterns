@@ -14,10 +14,9 @@ A wheelchair request fails three times at a firm with no such car.
 
 <!-- canvas -->
 ![Recover taxi bookings from failures.](../images/canvas/exception-handling.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: recover taxi bookings from failures.
-
-<!-- /canvas -->
 
 The model only reads each request. Code handles each kind of failure its own way.
 

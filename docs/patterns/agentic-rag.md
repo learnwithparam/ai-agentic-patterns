@@ -14,10 +14,9 @@ answer is then a guess or the wrong figure.
 
 <!-- canvas -->
 ![Search until the answer is found.](../images/canvas/agentic-rag.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: search until the answer is found.
-
-<!-- /canvas -->
 
 The model gets a search tool. It reads each result and decides what to search next. This is an
 agent loop.

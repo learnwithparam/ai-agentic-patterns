@@ -13,10 +13,9 @@ what else changed.
 
 <!-- canvas -->
 ![Score a prompt change on a gold set.](../images/canvas/evaluation.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: score a prompt change on a gold set.
-
-<!-- /canvas -->
 
 Every prompt change is scored on a gold set before it ships. The score is the gate.
 

@@ -13,10 +13,9 @@ costs many tokens.
 
 <!-- canvas -->
 ![Search a large tool set.](../images/canvas/tool-search.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: search a large tool set.
-
-<!-- /canvas -->
 
 The model gets one tool at first, a tool search. It finds tools by their words. Only those are
 loaded.

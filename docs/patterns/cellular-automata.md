@@ -13,10 +13,9 @@ longer way round.
 
 <!-- canvas -->
 ![Route a picker with cellular rules.](../images/canvas/cellular-automata.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: route a picker with cellular rules.
-
-<!-- /canvas -->
 
 Each floor square follows one cellular rule. The model only reads the request.
 

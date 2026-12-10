@@ -14,10 +14,9 @@ with the request, but the model still reads them. That costs many tokens.
 
 <!-- canvas -->
 ![Attach tools to skills.](../images/canvas/skills-with-mcp.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: attach tools to skills.
-
-<!-- /canvas -->
 
 Each skill owns one server. The model picks a skill, and your code opens only that server.
 

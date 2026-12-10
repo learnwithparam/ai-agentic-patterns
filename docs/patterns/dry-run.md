@@ -14,10 +14,9 @@ real member. Getting them back is hard.
 
 <!-- canvas -->
 ![Preview mailing list removals before applying.](../images/canvas/dry-run.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: preview mailing list removals before applying.
-
-<!-- /canvas -->
 
 The model makes a [plan](../glossary.md#c-plan), and a dry run shows it first.
 

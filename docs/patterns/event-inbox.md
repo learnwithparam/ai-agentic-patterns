@@ -15,10 +15,9 @@ will send them again, because the sensor was told they arrived.
 
 <!-- canvas -->
 ![Queue door alerts in an inbox.](../images/canvas/event-inbox.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: queue door alerts in an inbox.
-
-<!-- /canvas -->
 
 Each alert goes into an inbox on disk first. Only after that is it safe to say yes to the
 sensor. This lab has no real sensor, so it sends no reply.

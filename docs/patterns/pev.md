@@ -13,10 +13,9 @@ one knows.
 
 <!-- canvas -->
 ![Verify each step of a membership move.](../images/canvas/pev.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: verify each step of a membership move.
-
-<!-- /canvas -->
 
 This is plan, execute, verify. A verifier reads the real records after each step.
 

@@ -14,10 +14,9 @@ moves the rows. A notice covers the screen. Then the macro changes the wrong thi
 
 <!-- canvas -->
 ![Use a computer by its screen.](../images/canvas/computer-use.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: use a computer by its screen.
-
-<!-- /canvas -->
 
 This is computer use. The model reads a screenshot and asks for one action.
 

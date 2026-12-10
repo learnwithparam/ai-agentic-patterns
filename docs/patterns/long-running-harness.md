@@ -14,10 +14,9 @@ every record. The run starts again, and you pay for the same photos twice.
 
 <!-- canvas -->
 ![Resume a long run after a crash.](../images/canvas/long-running-harness.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: resume a long run after a crash.
-
-<!-- /canvas -->
 
 Plain code around the model keeps track of the work. This is a harness. The work runs in its
 own process.

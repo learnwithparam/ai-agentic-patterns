@@ -33,9 +33,13 @@ export const RULES = [
   { id: "semicolon", why: "Rule 8.1: no semicolons", test: /;/, message: () => "semicolon; write two sentences" },
   { id: "modal", why: "Rule 3.2: no should, would, may, might, could", test: /\b(?:should|would|may|might|could)\b/i, message: (m) => `"${m}"; use "must" for a requirement, "can" for a possibility, or state the fact` },
   { id: "perfect", why: "Rule 3.4: no has been, have been, had been", test: /\b(?:has|have|had) been\b/i, message: (m) => `"${m}"; use the simple past or simple present` },
-  { id: "filler", why: "House words: plain verbs, no filler", test: /\b(?:leverage|utilize|utilise|subsequently|approximately|simply|obviously|clearly|seamlessly|effortlessly|robust|functionality|ensure|prior to|in order to)\b/i, message: (m) => `"${m}"; use the plain word from docs/CLARITY.md` },
+  { id: "filler", why: "House words: plain verbs, no filler", test: /\b(?:leverage|utilize|utilise|subsequently|approximately|simply|obviously|clearly|seamlessly|effortlessly|robust|functionality|ensure|prior to|in order to|in the event that|due to the fact that)\b/i, message: (m) => `"${m}"; use the plain word from docs/CLARITY.md` },
+  { id: "dash", why: "CLARITY rule 1: no dashes, use a full stop", test: /[\u2013\u2014]/, message: () => "dash; use a full stop" },
+  { id: "length", why: "CLARITY rule 1: 25 words or fewer per sentence", test: null, message: (m) => `${m} words; split the sentence in two` },
   { id: "latin", why: "GR-6: no Latin abbreviations", test: /\b(?:e\.g\.|i\.e\.|etc\.)/i, message: (m) => `"${m}"; write "for example", "that is", or name the items` },
 ];
+
+const MAX_WORDS = 25;
 
 // Returns one problem per broken rule per sentence. Empty when the text passes.
 export function plainRuleProblems(markdown) {
@@ -43,6 +47,11 @@ export function plainRuleProblems(markdown) {
   // Inline code is an identifier or command, so it is replaced before the rules run.
   for (const sentence of proseSentences(markdown.replace(/`[^`\n]+`/g, "code"))) {
     for (const rule of RULES) {
+      if (rule.id === "length") {
+        const words = sentence.split(/\s+/).length;
+        if (words > MAX_WORDS) problems.push({ rule: rule.id, sentence, message: `${rule.message(words)} (${rule.why}): ${sentence}` });
+        continue;
+      }
       const found = rule.test.exec(sentence);
       if (found) problems.push({ rule: rule.id, sentence, message: `${rule.message(found[0])} (${rule.why}): ${sentence}` });
     }

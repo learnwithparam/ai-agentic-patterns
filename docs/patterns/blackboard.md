@@ -14,10 +14,9 @@ of another part can get the wrong label.
 
 <!-- canvas -->
 ![Diagnose a greenhouse on a shared blackboard.](../images/canvas/blackboard.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: diagnose a greenhouse on a shared blackboard.
-
-<!-- /canvas -->
 
 The experts post findings on a shared board. Each one reads the board before posting.
 

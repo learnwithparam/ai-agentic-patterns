@@ -14,10 +14,9 @@ head. Some of its totals are wrong.
 
 <!-- canvas -->
 ![Call tools to look up parcel facts.](../images/canvas/tool-calling.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: call tools to look up parcel facts.
-
-<!-- /canvas -->
 
 Give the model a tool. This is a function it can ask your code to run.
 

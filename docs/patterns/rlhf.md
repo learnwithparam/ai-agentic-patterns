@@ -13,10 +13,9 @@ The first try writes each message once. Some are too long or miss a rule.
 
 <!-- canvas -->
 ![Train a reward model from picked pairs.](../images/canvas/rlhf.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: train a reward model from picked pairs.
-
-<!-- /canvas -->
 
 This is the shape of reward training, kept very small. Claude is not trained. Its weights
 cannot be changed from here.

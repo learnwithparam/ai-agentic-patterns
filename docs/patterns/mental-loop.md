@@ -13,10 +13,9 @@ The first try asks for an order and sends it. Nobody checks what the order will 
 
 <!-- canvas -->
 ![Simulate each flower order before sending it.](../images/canvas/mental-loop.svg)
+<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: simulate each flower order before sending it.
-
-<!-- /canvas -->
 
 This is a simulation. Code runs the week in a pretend shop first.
 
