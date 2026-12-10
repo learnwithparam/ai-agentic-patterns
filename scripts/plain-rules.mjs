@@ -12,7 +12,8 @@ export function proseSentences(markdown) {
     if (paragraph.length === 0) return;
     const text = paragraph.join(" ").replace(/\s+/g, " ").trim();
     paragraph = [];
-    for (const sentence of text.split(/(?<=[.!?])\s+/)) if (/[A-Za-z]{2}/.test(sentence)) sentences.push(sentence.trim());
+    // A sentence may end with a closing quote, bracket or emphasis mark, as in: He said "it is done." Then...
+    for (const sentence of text.split(/(?<=[.!?]["'\u201d\u2019)\]*_]*)\s+/)) if (/[A-Za-z]{2}/.test(sentence)) sentences.push(sentence.trim());
   };
   for (const raw of markdown.replace(/```[\s\S]*?```/g, "").split("\n")) {
     const line = raw.trim();
