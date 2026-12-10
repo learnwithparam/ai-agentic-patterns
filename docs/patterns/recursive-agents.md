@@ -14,9 +14,9 @@ A total can slip.
 
 <!-- canvas -->
 ![Recurse through drawings to count shed parts.](../images/canvas/recursive-agents.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: recurse through drawings to count shed parts.
+<!-- /canvas -->
 
 This is recursion. One function reads a drawing, then calls itself for each part inside.
 

@@ -14,9 +14,9 @@ its working. The reply sounds sure, but the figure is often wrong.
 
 <!-- canvas -->
 ![Let code add up the sales.](../images/canvas/data-processing.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: let code add up the sales.
+<!-- /canvas -->
 
 The model only reads the question. It fills in a query. Plain code does the sum.
 

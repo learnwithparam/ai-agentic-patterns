@@ -14,9 +14,9 @@ such as a door code or an allergy can drop out on the way.
 
 <!-- canvas -->
 ![Pass a flower order as a typed message.](../images/canvas/inter-agent-communication.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: pass a flower order as a typed message.
+<!-- /canvas -->
 
 The desk agent fills one typed message as structured output. Later steps read its fields.
 

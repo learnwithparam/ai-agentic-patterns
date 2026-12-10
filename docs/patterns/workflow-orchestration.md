@@ -14,9 +14,9 @@ The tenant can pay twice, or a step never happens.
 
 <!-- canvas -->
 ![Run a workflow with a step journal.](../images/canvas/workflow-orchestration.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: run a workflow with a step journal.
+<!-- /canvas -->
 
 This is a workflow. Code owns the order and keeps a journal in SQLite.
 

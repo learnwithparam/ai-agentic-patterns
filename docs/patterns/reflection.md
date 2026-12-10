@@ -14,9 +14,9 @@ rules.
 
 <!-- canvas -->
 ![Review each draft against the house rules.](../images/canvas/reflection.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: review each draft against the house rules.
+<!-- /canvas -->
 
 This is reflection. The model checks its own draft, then writes it again.
 

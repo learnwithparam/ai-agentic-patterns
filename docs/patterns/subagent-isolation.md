@@ -15,9 +15,9 @@ carries all of that text into each later request, and you pay each time.
 
 <!-- canvas -->
 ![Isolate quote reading in subagents.](../images/canvas/subagent-isolation.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: isolate quote reading in subagents.
+<!-- /canvas -->
 
 The main agent does not read the quotes. It asks a helper about each one. The helper is a
 subagent. This split is called context isolation.

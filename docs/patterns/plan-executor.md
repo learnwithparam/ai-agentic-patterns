@@ -14,9 +14,9 @@ turn sends the whole history once more.
 
 <!-- canvas -->
 ![Plan all room steps before running them.](../images/canvas/plan-executor.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: plan all room steps before running them.
+<!-- /canvas -->
 
 Split the work between a planner and an executor.
 

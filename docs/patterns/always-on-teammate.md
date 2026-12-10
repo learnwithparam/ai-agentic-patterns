@@ -15,9 +15,9 @@ reach the parents twice.
 
 <!-- canvas -->
 ![Run an always-on nursery teammate.](../images/canvas/always-on-teammate.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: run an always-on nursery teammate.
+<!-- /canvas -->
 
 This is an always-on agent. One loop holds five parts.
 

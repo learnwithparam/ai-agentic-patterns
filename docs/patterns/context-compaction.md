@@ -14,9 +14,9 @@ the rest. The account number was said at the start, so it is gone.
 
 <!-- canvas -->
 ![Compact a long call history.](../images/canvas/context-compaction.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: compact a long call history.
+<!-- /canvas -->
 
 Old turns are not thrown away. They are first turned into notes. This is compaction.
 

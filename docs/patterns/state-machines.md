@@ -14,9 +14,9 @@ miss can leave every later answer wrong.
 
 <!-- canvas -->
 ![Control each repair job with a state table.](../images/canvas/state-machines.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: control each repair job with a state table.
+<!-- /canvas -->
 
 This is a state machine. A table in code lists every allowed move.
 

@@ -14,9 +14,9 @@ looks sensible. Some jobs are in the wrong place, and you must redo the sums to 
 
 <!-- canvas -->
 ![Rank plumber jobs by written rules.](../images/canvas/prioritization.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: rank plumber jobs by written rules.
+<!-- /canvas -->
 
 Split the reading from the ranking.
 

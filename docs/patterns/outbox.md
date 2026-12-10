@@ -15,9 +15,9 @@ reply. The code tries again, and the farmer gets the same text twice.
 
 <!-- canvas -->
 ![Send weather texts through an outbox.](../images/canvas/outbox.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: send weather texts through an outbox.
+<!-- /canvas -->
 
 The model cannot send. It only judges how bad the news is and writes the words. Code puts the
 text in an outbox.

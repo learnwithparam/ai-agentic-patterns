@@ -13,9 +13,9 @@ The first try cleans the whole list in one go and trusts it. Some rows are wrong
 
 <!-- canvas -->
 ![Correct failed rows using exact error notes.](../images/canvas/self-correction.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: correct failed rows using exact error notes.
+<!-- /canvas -->
 
 This is self-correction. Code finds errors that can be proven without the answer.
 

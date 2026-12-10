@@ -13,9 +13,9 @@ The first try asks once and sends the grade. Some grades are wrong, and the rent
 
 <!-- canvas -->
 ![Vote on car damage before charging anyone.](../images/canvas/ensemble.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: vote on car damage before charging anyone.
+<!-- /canvas -->
 
 This is an ensemble. Several calls grade the same note from different angles.
 

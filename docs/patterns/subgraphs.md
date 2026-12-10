@@ -14,9 +14,9 @@ figures are often wrong, and the decision rests on them.
 
 <!-- canvas -->
 ![Nest an applicant subgraph in a loan check.](../images/canvas/subgraphs.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: nest an applicant subgraph in a loan check.
+<!-- /canvas -->
 
 Each person goes through the same small [workflow](../glossary.md#c-workflow), called a subgraph.
 

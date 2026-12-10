@@ -13,9 +13,9 @@ lands in the log, and a reply can show what it must not.
 
 <!-- canvas -->
 ![Guard a savings club chat both ways.](../images/canvas/guardrails.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: guard a savings club chat both ways.
+<!-- /canvas -->
 
 A guardrail sits before the model and another sits after it. The second works as a gate.
 

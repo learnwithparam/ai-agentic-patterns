@@ -13,9 +13,9 @@ rows and add them up. It reads a lot of text, and now and then it gets a figure 
 
 <!-- canvas -->
 ![Build an MCP server.](../images/canvas/mcp-server.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: build an MCP server.
+<!-- /canvas -->
 
 The server answers the questions staff really ask. Code does the sums inside it.
 

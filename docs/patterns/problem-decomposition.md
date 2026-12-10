@@ -14,9 +14,9 @@ lines. In our run it did very well.
 
 <!-- canvas -->
 ![Split a catering quote into small questions.](../images/canvas/problem-decomposition.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: split a catering quote into small questions.
+<!-- /canvas -->
 
 This is decomposition. Each cost line gets its own question.
 

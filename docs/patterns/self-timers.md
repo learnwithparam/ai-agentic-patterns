@@ -15,9 +15,9 @@ even when nothing is new.
 
 <!-- canvas -->
 ![Set timers to chase unpaid fees.](../images/canvas/self-timers.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: set timers to chase unpaid fees.
+<!-- /canvas -->
 
 The model reads each message once and picks a day. Code keeps that day as a timer.
 

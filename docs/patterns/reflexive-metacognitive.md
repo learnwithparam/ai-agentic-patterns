@@ -14,9 +14,9 @@ turn a fact about cats into advice about dogs.
 
 <!-- canvas -->
 ![Quote the fact sheet or ask staff.](../images/canvas/reflexive-metacognitive.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: quote the fact sheet or ask staff.
+<!-- /canvas -->
 
 The [agent](../glossary.md#c-agent) must show a source quote, and code checks it.
 

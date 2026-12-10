@@ -14,9 +14,9 @@ question, so it must stay small. It fills up, and exact details fall out.
 
 <!-- canvas -->
 ![Keep memory in small files.](../images/canvas/file-memory.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: keep memory in small files.
+<!-- /canvas -->
 
 The notes are split into many small files. Each one is a memory file.
 

@@ -14,9 +14,9 @@ already sent.
 
 <!-- canvas -->
 ![Swap tenant details for placeholders.](../images/canvas/anonymization.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: swap tenant details for placeholders.
+<!-- /canvas -->
 
 A guardrail in code swaps each detail for a placeholder before the request.
 

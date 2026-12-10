@@ -14,9 +14,9 @@ It gets no nudge when it repeats itself. We wanted to see if reasons help.
 
 <!-- canvas -->
 ![Trace a lost parcel one record at a time.](../images/canvas/react.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: trace a lost parcel one record at a time.
+<!-- /canvas -->
 
 This is ReAct, an agent loop. The model gives a reason, uses a lookup tool and reads the result.
 

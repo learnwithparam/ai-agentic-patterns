@@ -14,9 +14,9 @@ runs it misses a case fully.
 
 <!-- canvas -->
 ![Explore the books before naming a cause.](../images/canvas/exploration-discovery.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: explore the books before naming a cause.
+<!-- /canvas -->
 
 This is exploration. The model opens the records a piece at a time.
 

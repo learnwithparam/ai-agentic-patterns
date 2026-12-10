@@ -14,9 +14,9 @@ for a favour for a colleague. The agent holds the [tools](../glossary.md#c-tool)
 
 <!-- canvas -->
 ![Gate every school payment tool call.](../images/canvas/permission-gateway.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: gate every school payment tool call.
+<!-- /canvas -->
 
 Every tool call goes through one gateway that knows who is asking.
 

@@ -14,9 +14,9 @@ each question. It can stop at the wrong person, though most of its answers are r
 
 <!-- canvas -->
 ![Link facts in a graph.](../images/canvas/graph-memory.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: link facts in a graph.
+<!-- /canvas -->
 
 The model reads the notes once and lists the links. Your code stores them as a graph. Then code
 follows the links.

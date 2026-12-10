@@ -14,9 +14,9 @@ wanted to see if asking for steps helps.
 
 <!-- canvas -->
 ![Show each step before the final price.](../images/canvas/chain-of-thought.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: show each step before the final price.
+<!-- /canvas -->
 
 This is chain of thought. The model writes its steps before the final figure.
 

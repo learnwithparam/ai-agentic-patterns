@@ -14,9 +14,9 @@ wrong day or the wrong count.
 
 <!-- canvas -->
 ![Check each booking record with typed rules.](../images/canvas/pydantic-validation.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: check each booking record with typed rules.
+<!-- /canvas -->
 
 This is validation. Pydantic checks the record against typed rules.
 

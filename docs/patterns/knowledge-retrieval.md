@@ -14,9 +14,9 @@ sent. The model cannot answer from text it did not get.
 
 <!-- canvas -->
 ![Answer from the right policy sections.](../images/canvas/knowledge-retrieval.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: answer from the right policy sections.
+<!-- /canvas -->
 
 Plain code picks the sections that share rare words with the question. This is retrieval. Both
 versions send the same amount of text.

@@ -14,9 +14,9 @@ letter looks great. But a figure can be wrong, and no one can tell by reading it
 
 <!-- canvas -->
 ![Chain prompts through a code check.](../images/canvas/prompt-chaining.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: chain prompts through a code check.
+<!-- /canvas -->
 
 The job is split into three steps. This is a prompt chain.
 

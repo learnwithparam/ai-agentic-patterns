@@ -14,9 +14,9 @@ That costs many tokens, and only one set of rules is used.
 
 <!-- canvas -->
 ![Load skills on demand.](../images/canvas/agent-skills.svg)
-<!-- /canvas -->
 
 > **Shows:** how the pattern works in one picture: load skills on demand.
+<!-- /canvas -->
 
 The model first sees a short menu. Each entry is a skill name and one line. It picks one, and
 only that skill is loaded.
